@@ -1,12 +1,12 @@
 {
-  "versionCode": 17,
-  "versionName": "1.0.17",
-  "notes": "• دکمه خروج از اکانت\n• نصب‌کننده ویندوز نسخه قبلی را تشخیص می‌دهد و به‌روزرسانی می‌کند\n• از این نسخه به بعد، آپدیت‌ها داخل خود برنامه می‌آیند",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/925721de2f67920114dcd4098ea1d66eb49e001e/Vitro.apk",
+  "versionCode": 19,
+  "versionName": "1.0.19",
+  "notes": "• پلیر کوچک کنار لیست: با انتخاب کانال یا فیلم، کنار لیست پخش می‌شود و می‌توانید بگردید\n• دکمه تمام‌صفحه و برگشت به حالت کوچک\n• بخش‌های ویژه Vitro در بالای لیست‌ها\n• نصب آپدیت ویندوز وقتی برنامه باز است دیگر خطا نمی‌دهد",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/85c34b5ad7b171082046996dadd2d575f3053e13/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/925721de2f67920114dcd4098ea1d66eb49e001e/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/925721de2f67920114dcd4098ea1d66eb49e001e/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/925721de2f67920114dcd4098ea1d66eb49e001e/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/85c34b5ad7b171082046996dadd2d575f3053e13/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/85c34b5ad7b171082046996dadd2d575f3053e13/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/85c34b5ad7b171082046996dadd2d575f3053e13/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
