@@ -9,3 +9,11 @@ This public repo only holds the Vitro app's installers and small config files. T
 - `mirrors.json`: other places the apps look for these files if GitHub is blocked.
 
 Edit the json files right here on github.com (pencil icon → Commit). Apps pick changes up within a few hours.
+- `featured.json`: our own sections shown first in Live / Movies / Series (only content we own or may share). Example:
+  ```json
+  { "categories": [
+      { "id": "vitro-live", "name": "ویژه Vitro", "kind": "LIVE",
+        "items": [ { "id": "1", "name": "Channel name", "url": "https://.../live.m3u8", "image": "https://.../logo.png" } ] },
+      { "id": "vitro-movies", "name": "فیلم‌های ویژه", "kind": "MOVIE", "m3u": "https://.../list.m3u" }
+  ] }
+  ```
