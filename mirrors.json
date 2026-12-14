@@ -1,0 +1,9 @@
+{
+  "mirrors": [
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/main/",
+    "https://godl.asia/vitro/",
+    "https://naviruvpn.com/vitro/"
+  ],
+  "naviru": "https://godl.asia/vitro?ref=",
+  "bot": "https://t.me/NaviruBot?start=vitro"
+}
