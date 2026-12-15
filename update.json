@@ -1,12 +1,12 @@
 {
-  "versionCode": 20,
-  "versionName": "1.0.20",
-  "notes": "• لودینگ اختصاصی Vitro هنگام باز شدن کانال و فیلم\n• گزارش دقیق‌تر پلیر برای رفع مشکل تصویر در ویندوز",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/410dd5fa3f0b6f8fba8daf6a636753b5c0961cad/Vitro.apk",
+  "versionCode": 21,
+  "versionName": "1.0.21",
+  "notes": "• رفع مشکل تصویر سیاه در پلیر ویندوز\n• رفع هنگ کوتاه هنگام باز کردن کانال و فیلم\n• لودینگ اختصاصی Vitro تا رسیدن اولین تصویر\n• حالت تصویر در تصویر: در اندروید با دکمه یا رفتن به صفحه اصلی، در ویندوز پنجره کوچک همیشه‌رو\n• استفاده از تنظیمات پراکسی سیستم برای به‌روزرسانی",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/03cf8b1a28ac7a2ed65ec8025cd39d6c1cc56d78/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/410dd5fa3f0b6f8fba8daf6a636753b5c0961cad/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/410dd5fa3f0b6f8fba8daf6a636753b5c0961cad/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/410dd5fa3f0b6f8fba8daf6a636753b5c0961cad/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/03cf8b1a28ac7a2ed65ec8025cd39d6c1cc56d78/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/03cf8b1a28ac7a2ed65ec8025cd39d6c1cc56d78/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/03cf8b1a28ac7a2ed65ec8025cd39d6c1cc56d78/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
