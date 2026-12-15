@@ -1,12 +1,12 @@
 {
-  "versionCode": 24,
-  "versionName": "1.0.24",
-  "notes": "• تصویر کانال‌های زنده در ویندوز درست شد\n• دکمه بررسی به‌روزرسانی حالا اگر به سرور وصل نشود همین را می‌گوید\n• آدرس پشتیبان جدید برای به‌روزرسانی\n• ثبت جزئیات بیشتر برای پیدا کردن مشکل بسته شدن برنامه هنگام پخش فیلم",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a2390b9b8a5e6a364d65007c7e6e2b24a32180b6/Vitro.apk",
+  "versionCode": 25,
+  "versionName": "1.0.25",
+  "notes": "• رفع بسته شدن برنامه هنگام پخش فیلم و سریال با کیفیت بالا در ویندوز\n• دکمه تصویر در تصویر روی پلیر کوچک\n• لیست قسمت‌ها زیر پلیر کوچک برای سریال‌ها\n• کانال بعد و قبل در پلیر کوچک برای پخش زنده",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/8364ea824acbaed4033fe3c842a2af0c5c060cfa/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a2390b9b8a5e6a364d65007c7e6e2b24a32180b6/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a2390b9b8a5e6a364d65007c7e6e2b24a32180b6/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a2390b9b8a5e6a364d65007c7e6e2b24a32180b6/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/8364ea824acbaed4033fe3c842a2af0c5c060cfa/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/8364ea824acbaed4033fe3c842a2af0c5c060cfa/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/8364ea824acbaed4033fe3c842a2af0c5c060cfa/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
