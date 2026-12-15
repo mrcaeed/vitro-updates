@@ -1,12 +1,12 @@
 {
-  "versionCode": 23,
-  "versionName": "1.0.23",
-  "notes": "• رفع اصلی مشکل تصویر سیاه در ویندوز\n• رفع بسته شدن ناگهانی برنامه هنگام پخش فیلم و سریال\n• دکمه‌های پنجره تصویر در تصویر برای فیلم و سریال",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/857cb19d28198b35298e4f5ebad80ff5c761da25/Vitro.apk",
+  "versionCode": 24,
+  "versionName": "1.0.24",
+  "notes": "• تصویر کانال‌های زنده در ویندوز درست شد\n• دکمه بررسی به‌روزرسانی حالا اگر به سرور وصل نشود همین را می‌گوید\n• آدرس پشتیبان جدید برای به‌روزرسانی\n• ثبت جزئیات بیشتر برای پیدا کردن مشکل بسته شدن برنامه هنگام پخش فیلم",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a2390b9b8a5e6a364d65007c7e6e2b24a32180b6/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/857cb19d28198b35298e4f5ebad80ff5c761da25/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/857cb19d28198b35298e4f5ebad80ff5c761da25/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/857cb19d28198b35298e4f5ebad80ff5c761da25/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a2390b9b8a5e6a364d65007c7e6e2b24a32180b6/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a2390b9b8a5e6a364d65007c7e6e2b24a32180b6/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a2390b9b8a5e6a364d65007c7e6e2b24a32180b6/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
