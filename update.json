@@ -1,12 +1,12 @@
 {
-  "versionCode": 22,
-  "versionName": "1.0.22",
-  "notes": "• دکمه‌های پنجره تصویر در تصویر برای فیلم و سریال: ۱۰ ثانیه جلو و عقب، پخش و توقف، قسمت بعد و قبل\n• رفع مشکل تصویر سیاه در پلیر ویندوز و لودینگ اختصاصی Vitro",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/06d2b8f72e44a21a3ea68c0cbf5cd15bea8cb063/Vitro.apk",
+  "versionCode": 23,
+  "versionName": "1.0.23",
+  "notes": "• رفع اصلی مشکل تصویر سیاه در ویندوز\n• رفع بسته شدن ناگهانی برنامه هنگام پخش فیلم و سریال\n• دکمه‌های پنجره تصویر در تصویر برای فیلم و سریال",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/857cb19d28198b35298e4f5ebad80ff5c761da25/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/06d2b8f72e44a21a3ea68c0cbf5cd15bea8cb063/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/06d2b8f72e44a21a3ea68c0cbf5cd15bea8cb063/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/06d2b8f72e44a21a3ea68c0cbf5cd15bea8cb063/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/857cb19d28198b35298e4f5ebad80ff5c761da25/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/857cb19d28198b35298e4f5ebad80ff5c761da25/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/857cb19d28198b35298e4f5ebad80ff5c761da25/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
