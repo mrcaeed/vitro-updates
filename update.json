@@ -1,12 +1,12 @@
 {
-  "versionCode": 19,
-  "versionName": "1.0.19",
-  "notes": "• پلیر کوچک کنار لیست: با انتخاب کانال یا فیلم، کنار لیست پخش می‌شود و می‌توانید بگردید\n• دکمه تمام‌صفحه و برگشت به حالت کوچک\n• بخش‌های ویژه Vitro در بالای لیست‌ها\n• نصب آپدیت ویندوز وقتی برنامه باز است دیگر خطا نمی‌دهد",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/85c34b5ad7b171082046996dadd2d575f3053e13/Vitro.apk",
+  "versionCode": 20,
+  "versionName": "1.0.20",
+  "notes": "• لودینگ اختصاصی Vitro هنگام باز شدن کانال و فیلم\n• گزارش دقیق‌تر پلیر برای رفع مشکل تصویر در ویندوز",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/410dd5fa3f0b6f8fba8daf6a636753b5c0961cad/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/85c34b5ad7b171082046996dadd2d575f3053e13/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/85c34b5ad7b171082046996dadd2d575f3053e13/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/85c34b5ad7b171082046996dadd2d575f3053e13/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/410dd5fa3f0b6f8fba8daf6a636753b5c0961cad/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/410dd5fa3f0b6f8fba8daf6a636753b5c0961cad/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/410dd5fa3f0b6f8fba8daf6a636753b5c0961cad/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
