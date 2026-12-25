@@ -1,12 +1,12 @@
 {
-  "versionCode": 28,
-  "versionName": "1.0.28",
-  "notes": "• رفع بسته شدن برنامه هنگام عوض کردن کانال، فیلم یا قسمت در ویندوز\n• نمایش روان‌تر و کم‌مصرف‌تر تصویر\n• به‌روزرسانی سریع‌تر (اول از آدرس‌های اصلی بررسی می‌شود)",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/fc46d69517c828c94557ff60f8136c5bd7b63df1/Vitro.apk",
+  "versionCode": 29,
+  "versionName": "1.0.29",
+  "notes": "• دکمه‌های ۱۰ ثانیه جلو و عقب درست شد\n• نوار زمان فیلم: با کلیک یا کشیدن ماوس هر جای فیلم بروید\n• نمایش زمان فعلی و کل فیلم زیر پلیر",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/03820dcc74775314998d941c47529db71ede533a/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/fc46d69517c828c94557ff60f8136c5bd7b63df1/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/fc46d69517c828c94557ff60f8136c5bd7b63df1/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/fc46d69517c828c94557ff60f8136c5bd7b63df1/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/03820dcc74775314998d941c47529db71ede533a/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/03820dcc74775314998d941c47529db71ede533a/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/03820dcc74775314998d941c47529db71ede533a/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
