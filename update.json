@@ -1,12 +1,12 @@
 {
-  "versionCode": 29,
-  "versionName": "1.0.29",
-  "notes": "• دکمه‌های ۱۰ ثانیه جلو و عقب درست شد\n• نوار زمان فیلم: با کلیک یا کشیدن ماوس هر جای فیلم بروید\n• نمایش زمان فعلی و کل فیلم زیر پلیر",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/03820dcc74775314998d941c47529db71ede533a/Vitro.apk",
+  "versionCode": 30,
+  "versionName": "1.0.30",
+  "notes": "• پنل تنظیمات پخش: سرعت پخش، زبان صدا، زیرنویس، حالت نمایش تصویر و تایمر خواب\n• کنترل صدا با چرخ ماوس (تا ۱۵۰٪)\n• دابل‌کلیک روی تصویر برای تمام‌صفحه در ویندوز\n• میان‌برهای کیبورد: F تمام‌صفحه، M بی‌صدا، S زیرنویس، N و P قسمت بعد و قبل، [ و ] سرعت\n• کارت «قسمت بعد» در پایان هر قسمت با شمارش معکوس\n• دکمه «چی ببینم؟» برای پیشنهاد تصادفی یک فیلم یا سریال خوب\n• Ctrl+F برای جست‌وجو از هر جای برنامه",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/fbd6006560114a840a7144066350b0d7c56f2c12/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/03820dcc74775314998d941c47529db71ede533a/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/03820dcc74775314998d941c47529db71ede533a/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/03820dcc74775314998d941c47529db71ede533a/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/fbd6006560114a840a7144066350b0d7c56f2c12/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/fbd6006560114a840a7144066350b0d7c56f2c12/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/fbd6006560114a840a7144066350b0d7c56f2c12/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
