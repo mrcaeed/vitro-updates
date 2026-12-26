@@ -1,12 +1,12 @@
 {
-  "versionCode": 47,
-  "versionName": "1.0.47",
-  "notes": "• همگام‌سازی بین دستگاه‌ها: علاقه‌مندی‌ها، ادامه تماشا (همان دقیقه)، کانال‌های اخیر و جست‌وجوهای اخیر روی همه دستگاه‌هایی که یک اکانت دارند یکی می‌شود\n• اطلاعات روی خود دستگاه رمزگذاری می‌شود و رمز اکانت هرگز ارسال نمی‌شود\n• بدون اینترنت هم کار می‌کند و بعداً خودش به‌روز می‌شود",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/2825b55faac62c76710c2d89f357d82cf7199669/Vitro.apk",
+  "versionCode": 50,
+  "versionName": "1.0.50",
+  "notes": "• ظاهر جدید گوشی (Holo): منوی شیشه‌ای شناور، کارت ادامه تماشا با کادر ساعت، تاریخ و هوا، پیشنهاد امشب، بازی‌های امروز\n• پایداری بیشتر در اینترنت ضعیف: اگر پخش قطع شود، پلیر خودش دوباره وصل می‌شود و از همان دقیقه ادامه می‌دهد\n• بافر بیشتر برای پخش روان‌تر، تلاش دوباره خودکار برای دریافت لیست و اطلاعات\n• اگر اینترنت قطع باشد، لیست ذخیره‌شده کار می‌کند و بعداً خودش به‌روز می‌شود",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0bc153cefd757d70404260e81e21204c63709472/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/2825b55faac62c76710c2d89f357d82cf7199669/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/2825b55faac62c76710c2d89f357d82cf7199669/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/2825b55faac62c76710c2d89f357d82cf7199669/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0bc153cefd757d70404260e81e21204c63709472/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0bc153cefd757d70404260e81e21204c63709472/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0bc153cefd757d70404260e81e21204c63709472/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
