@@ -2,7 +2,7 @@
 
 This public repo only holds the Vitro app's installers and small config files. The source code is private.
 
-- **Download (latest):** [Android APK](https://raw.githubusercontent.com/mrcaeed/vitro-updates/files/Vitro.apk) · Windows installer: from the website (the in-app updater downloads it in parts from the `files` branch)
+- **Download (latest):** [Android APK](https://raw.githubusercontent.com/mrcaeed/vitro-updates/files/Vitro.apk) · [Windows installer](https://github.com/mrcaeed/vitro-updates/releases/latest/download/Vitro-Setup.exe) (the in-app updater downloads it in parts from the `files` branch)
 - `update.json`: written automatically by the build; the apps read it to offer in-app updates.
 - `notices.json`: push notifications to all apps. Add an item with a new unique `id`.
 - `partners.json`: the "خرید اکانت" page.
@@ -17,3 +17,8 @@ Edit the json files right here on github.com (pencil icon → Commit). Apps pick
       { "id": "vitro-movies", "name": "فیلم‌های ویژه", "kind": "MOVIE", "m3u": "https://.../list.m3u" }
   ] }
   ```
+
+## Website
+
+`docs/` is the website (Persian at `/`, English at `/en/`), served by GitHub Pages. Do not edit it directly: change the texts in `site/build.py`, then run `python3 site/build.py`.
+The download buttons point at the newest release, which `.github/workflows/release.yml` makes from every new `update.json`.

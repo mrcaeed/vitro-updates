@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vitroplayer.com/sitemap.xml
