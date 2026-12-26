@@ -1,12 +1,12 @@
 {
-  "versionCode": 45,
-  "versionName": "1.0.45",
-  "notes": "• جست‌وجوی صوتی: دکمه میکروفون در صفحه جست‌وجو یا دکمه میکروفون ریموت، به زبانی که در اپ انتخاب کرده‌ای\n• «شبیه به جست‌وجوی تو»: اگر اسم را کمی اشتباه بگویی یا فارسی بگویی و اسم در لیست انگلیسی باشد، باز هم پیدا می‌شود\n• اگر دستگاه میکروفون نداشته باشد، پیام «میکروفون وصل نیست» نشان داده می‌شود",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9736908cf6ce97df989bd1c2ec475e69cf0b88d5/Vitro.apk",
+  "versionCode": 47,
+  "versionName": "1.0.47",
+  "notes": "• همگام‌سازی بین دستگاه‌ها: علاقه‌مندی‌ها، ادامه تماشا (همان دقیقه)، کانال‌های اخیر و جست‌وجوهای اخیر روی همه دستگاه‌هایی که یک اکانت دارند یکی می‌شود\n• اطلاعات روی خود دستگاه رمزگذاری می‌شود و رمز اکانت هرگز ارسال نمی‌شود\n• بدون اینترنت هم کار می‌کند و بعداً خودش به‌روز می‌شود",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/2825b55faac62c76710c2d89f357d82cf7199669/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9736908cf6ce97df989bd1c2ec475e69cf0b88d5/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9736908cf6ce97df989bd1c2ec475e69cf0b88d5/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9736908cf6ce97df989bd1c2ec475e69cf0b88d5/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/2825b55faac62c76710c2d89f357d82cf7199669/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/2825b55faac62c76710c2d89f357d82cf7199669/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/2825b55faac62c76710c2d89f357d82cf7199669/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
