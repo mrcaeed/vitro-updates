@@ -36,3 +36,13 @@ test("relay refuses other sites", async () => {
   assert.equal((await call("https://other.example")).status, 403);
   assert.equal((await call("https://vitro.example")).status, 400);
 });
+
+test("serves the page from the repo without an assets binding", async (t) => {
+  const asked = [];
+  t.mock.method(globalThis, "fetch", async (url) => { asked.push(String(url)); return new Response("ok"); });
+  const get = (path) => worker.fetch(new Request("https://vitro.example" + path), {});
+  assert.match((await get("/")).headers.get("content-type"), /text\/html/);
+  assert.match((await get("/app.js")).headers.get("content-type"), /javascript/);
+  assert.equal((await get("/x/../../secret")).status, 404);
+  assert.deepEqual(asked.map((u) => u.split("/").pop()), ["index.html", "app.js"]);
+});

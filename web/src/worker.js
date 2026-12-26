@@ -16,6 +16,24 @@ const reply = (status, body) => new Response(JSON.stringify(body), {
 const isIp = (host) => /^\d+(\.\d+){3}$/.test(host) || host.startsWith("[");
 const isLocal = (host) => !host.includes(".") || /\.(local|internal|localhost)$/.test(host);
 
+// Without an assets binding (pasted into the dashboard), the page comes from this repo.
+const SOURCE = "https://raw.githubusercontent.com/mrcaeed/vitro-updates/main/web/public";
+const TYPES = {
+  html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8",
+  svg: "image/svg+xml", png: "image/png", woff2: "font/woff2", webmanifest: "application/manifest+json",
+};
+
+async function page(pathname) {
+  const name = pathname === "/" ? "index.html" : pathname.slice(1);
+  const type = TYPES[name.match(/^[\w-]+\.(\w+)$/)?.[1]];
+  if (!type) return reply(404, { error: "not_found" });
+  const file = await fetch(`${SOURCE}/${name}`, { cf: { cacheEverything: true, cacheTtl: 300 } });
+  if (!file.ok) return reply(file.status === 404 ? 404 : 502, { error: "page" });
+  return new Response(file.body, {
+    headers: { "content-type": type, "cache-control": "public, max-age=300", "x-content-type-options": "nosniff" },
+  });
+}
+
 /** Builds the player_api.php address, or returns { error }. */
 export function target(body) {
   const { server, username, password, action = "", params = {} } = body ?? {};
@@ -39,7 +57,8 @@ export default {
   async fetch(request, env) {
     const here = new URL(request.url);
     if (here.pathname !== "/api/xtream") {
-      return here.pathname.startsWith("/api/") ? reply(404, { error: "not_found" }) : env.ASSETS.fetch(request);
+      if (here.pathname.startsWith("/api/")) return reply(404, { error: "not_found" });
+      return env.ASSETS ? env.ASSETS.fetch(request) : page(here.pathname);
     }
     if (request.method !== "POST") return reply(405, { error: "method" });
     // Only our own page may use the relay.
