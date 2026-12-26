@@ -17,3 +17,4 @@ Edit the json files right here on github.com (pencil icon → Commit). Apps pick
       { "id": "vitro-movies", "name": "فیلم‌های ویژه", "kind": "MOVIE", "m3u": "https://.../list.m3u" }
   ] }
   ```
+- `web/`: the Vitro web test page for iPhone (a Cloudflare Worker, free plan). `npm run dev` in that folder runs it, `npm test` checks it. The Worker relays only an account's lists, never video, and keeps no logs.
