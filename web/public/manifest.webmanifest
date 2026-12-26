@@ -1,0 +1,9 @@
+{
+  "name": "Vitro",
+  "short_name": "Vitro",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#061218",
+  "theme_color": "#061218",
+  "icons": [{ "src": "icon.png", "sizes": "180x180", "type": "image/png" }]
+}
