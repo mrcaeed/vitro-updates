@@ -1,12 +1,12 @@
 {
-  "versionCode": 41,
-  "versionName": "1.0.41",
-  "notes": "• ظاهر جدید Holo برای تلویزیون: منوی شیشه‌ای بالا و پس‌زمینه نئونی\n• «ادامه تماشا» اول صفحه: سریال، فیلم و کانال زنده با هم\n• ساعت، تاریخ شمسی و هواشناسی کنار کارت بزرگ (شهر را در تنظیمات عوض کن)\n• بازی‌های امروز با نتیجه زنده؛ با یک کلیک کانال‌های ورزشی خودت باز می‌شود\n• «الان روی کانال‌هایت»: برنامه در حال پخش از راهنمای برنامه لیست\n• پیشنهاد تصادفی برای امشب",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7ad947b0c7e09fdd6a56c4173bbc58a2b99b428c/Vitro.apk",
+  "versionCode": 43,
+  "versionName": "1.0.43",
+  "notes": "• بازی‌های امروز: شبکه پخش هر بازی از لیست خودت، و «به‌زودی روی …» برای بازی‌هایی که هنوز شروع نشده\n• اگر منبع نتایج یا هواشناسی در دسترس نباشد، به‌جایش کانال‌های ورزشی و آخرین اطلاعات نشان داده می‌شود و بعد خودش برمی‌گردد\n• ردیف «تازه اضافه‌شده» با برچسب «جدید» برای چیزهایی که از دفعه قبل اضافه شده\n• «قسمت‌های جدید برای تو»: قسمت‌های بعدی سریال‌هایی که دنبال می‌کنی\n• آپدیت در پس‌زمینه دانلود می‌شود و وقتی آماده شد، دکمه «آپدیت آماده است» روی صفحه می‌آید",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7a915f0e5bfba108c52d091ef03f8016ab3c79ce/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7ad947b0c7e09fdd6a56c4173bbc58a2b99b428c/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7ad947b0c7e09fdd6a56c4173bbc58a2b99b428c/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7ad947b0c7e09fdd6a56c4173bbc58a2b99b428c/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7a915f0e5bfba108c52d091ef03f8016ab3c79ce/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7a915f0e5bfba108c52d091ef03f8016ab3c79ce/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7a915f0e5bfba108c52d091ef03f8016ab3c79ce/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
