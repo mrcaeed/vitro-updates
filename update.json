@@ -1,12 +1,12 @@
 {
-  "versionCode": 43,
-  "versionName": "1.0.43",
-  "notes": "• بازی‌های امروز: شبکه پخش هر بازی از لیست خودت، و «به‌زودی روی …» برای بازی‌هایی که هنوز شروع نشده\n• اگر منبع نتایج یا هواشناسی در دسترس نباشد، به‌جایش کانال‌های ورزشی و آخرین اطلاعات نشان داده می‌شود و بعد خودش برمی‌گردد\n• ردیف «تازه اضافه‌شده» با برچسب «جدید» برای چیزهایی که از دفعه قبل اضافه شده\n• «قسمت‌های جدید برای تو»: قسمت‌های بعدی سریال‌هایی که دنبال می‌کنی\n• آپدیت در پس‌زمینه دانلود می‌شود و وقتی آماده شد، دکمه «آپدیت آماده است» روی صفحه می‌آید",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7a915f0e5bfba108c52d091ef03f8016ab3c79ce/Vitro.apk",
+  "versionCode": 45,
+  "versionName": "1.0.45",
+  "notes": "• جست‌وجوی صوتی: دکمه میکروفون در صفحه جست‌وجو یا دکمه میکروفون ریموت، به زبانی که در اپ انتخاب کرده‌ای\n• «شبیه به جست‌وجوی تو»: اگر اسم را کمی اشتباه بگویی یا فارسی بگویی و اسم در لیست انگلیسی باشد، باز هم پیدا می‌شود\n• اگر دستگاه میکروفون نداشته باشد، پیام «میکروفون وصل نیست» نشان داده می‌شود",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9736908cf6ce97df989bd1c2ec475e69cf0b88d5/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7a915f0e5bfba108c52d091ef03f8016ab3c79ce/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7a915f0e5bfba108c52d091ef03f8016ab3c79ce/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7a915f0e5bfba108c52d091ef03f8016ab3c79ce/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9736908cf6ce97df989bd1c2ec475e69cf0b88d5/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9736908cf6ce97df989bd1c2ec475e69cf0b88d5/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9736908cf6ce97df989bd1c2ec475e69cf0b88d5/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
