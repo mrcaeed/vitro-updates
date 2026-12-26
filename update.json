@@ -1,12 +1,12 @@
 {
-  "versionCode": 33,
-  "versionName": "1.0.33",
-  "notes": "• کنترل‌های پلیر به جهت استاندارد (چپ به راست) برگشت\n• قلب قرمز روی هر فیلم، سریال و کانالی که در علاقه‌مندی‌هاست، در همه لیست‌ها\n• قلب‌ها همان لحظه با زدن به‌روز می‌شوند",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/09ca0d9b53cab0fb7e6e1f088bc323f21b4181e9/Vitro.apk",
+  "versionCode": 35,
+  "versionName": "1.0.35",
+  "notes": "• ۸ زبان: English، فارسی، العربية، Türkçe، Русский، Español، Français، Deutsch (دکمه زبان بالای صفحه و در تنظیمات)\n• لوگو و آیکون جدید شیشه‌ای و باکیفیت برای گوشی و تلویزیون\n• انتقال وای‌فای بین دستگاه‌ها حتی با VPN روشن کار می‌کند\n• صفحه گوشی دیگر زیر نوارهای اندروید نمی‌رود\n• دکمه‌های پلیر بالای نوار زمان، دکمه چرخش تصویر و ضربدر برای پنل تنظیمات پخش\n• مرتب شدن دکمه‌های صفحه تنظیمات در گوشی",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/463c9da9f4e6c781b57cde74fe8b7af3c6e8e3c6/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/09ca0d9b53cab0fb7e6e1f088bc323f21b4181e9/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/09ca0d9b53cab0fb7e6e1f088bc323f21b4181e9/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/09ca0d9b53cab0fb7e6e1f088bc323f21b4181e9/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/463c9da9f4e6c781b57cde74fe8b7af3c6e8e3c6/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/463c9da9f4e6c781b57cde74fe8b7af3c6e8e3c6/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/463c9da9f4e6c781b57cde74fe8b7af3c6e8e3c6/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
