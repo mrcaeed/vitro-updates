@@ -10,7 +10,6 @@ LEAGUES = [  # (espn path, display name, weight, extra channel keywords)
     ("soccer/uefa.champions", "Champions League", 10, ["champions", "bein"]),
     ("soccer/eng.1", "Premier League", 9, ["premier", "bein", "sky"]),
     ("soccer/esp.1", "La Liga", 9, ["laliga", "la liga", "bein"]),
-    ("soccer/irn.1", "Iran Pro League", 8, ["varzesh", "ورزش", "irib"]),
     ("soccer/ita.1", "Serie A", 7, ["serie", "bein"]),
     ("soccer/ger.1", "Bundesliga", 7, ["bundesliga", "sky"]),
     ("soccer/fra.1", "Ligue 1", 6, ["ligue", "bein"]),
