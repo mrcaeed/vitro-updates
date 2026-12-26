@@ -21,11 +21,12 @@ const message = (e) => e.code === "upstream" ? `سرور درخواست را ر�
 
 let account = null;
 let info = {};
+let user = {};
 let kind = "live";
 let rows = [];
 let shown = PAGE;
 let loadId = 0;
-let results = store.get("vitro.results") ?? {};
+let results = store.get("vitro.results2") ?? {};
 
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -33,11 +34,13 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-async function api(action = "", params = {}, who = account) {
-  const res = await fetch("/api/xtream", {
+const api = (action = "", params = {}, who = account) => post("/api/xtream", { ...who, action, params });
+
+async function post(path, body) {
+  const res = await fetch(path, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ ...who, action, params }),
+    body: JSON.stringify(body),
   });
   const text = await res.text();
   let data;
@@ -52,6 +55,7 @@ async function login(who) {
   if (String(data?.user_info?.auth) !== "1") throw { code: "login" };
   account = who;
   info = data.server_info ?? {};
+  user = data.user_info ?? {};
   store.set("vitro.account", who);
   delete results.login;
   $("login").hidden = true;
@@ -74,7 +78,7 @@ $("form").addEventListener("submit", async (e) => {
 
 $("logout").addEventListener("click", () => {
   store.drop("vitro.account");
-  store.drop("vitro.results");
+  store.drop("vitro.results2");
   location.reload();
 });
 
@@ -134,31 +138,46 @@ $("category").addEventListener("change", openCategory);
 $("search").addEventListener("input", () => { shown = PAGE; draw(); });
 $("more").addEventListener("click", () => { shown += PAGE; draw(); });
 
-// ---- Playing: three ways, each reported ----
-function openItem(row) {
+// ---- Playing: first a check of what the server sends, then the ways to play ----
+let openId = 0;
+
+async function openItem(row) {
+  const id = ++openId;
   const ext = extOf(row);
   const key = `${kind}.${ext}`;
-  const plain = playUrl(account.server, account, kind, row.stream_id, ext);
+  const at = kind;
+  const plain = (e) => playUrl(account.server, account, at, row.stream_id, e);
   // Many servers have https without announcing it, so the default port is worth a try.
   const secure = secureBase(account, info) ?? `https://${new URL(account.server).hostname}`;
   $("title").textContent = row.name || "—";
-  $("videoState").textContent = "";
-  const methods = [];
-
-  if (safariPlays(ext)) {
-    const inline = el("button", { className: "go", textContent: "۱. پخش داخل همین صفحه" });
-    inline.addEventListener("click", () => playInline(playUrl(secure, account, kind, row.stream_id, ext), key));
-    methods.push(el("div", { className: "method" }, inline, el("p", { textContent: "بهترین حالت است. نتیجه‌اش خودکار ثبت می‌شود." })));
-    methods.push(method("۲. پخش در صفحه جدا", "پلیر خود آیفون باز می‌شود. بعد برگرد اینجا.", plain, `${key}.safari`));
-  } else {
-    methods.push(el("p", { className: "note", textContent: `Safari فایل ${ext} را پخش نمی‌کند، پس این یکی فقط با VLC باز می‌شود.` }));
-  }
-  methods.push(method("۳. پخش با VLC", "اپ رایگان VLC باید روی آیفون نصب باشد.", vlcUrl(plain), `${key}.vlc`));
-  $("methods").replaceChildren(...methods);
+  $("videoState").textContent = "در حال بررسی این پخش… تا نیم دقیقه طول می‌کشد.";
+  $("methods").replaceChildren();
   $("sheet").showModal();
+
+  let seen = {};
+  try {
+    seen = await post("/api/check", { ...account, kind: at, id: String(row.stream_id), ext, secure });
+    for (const [name, r] of Object.entries(seen)) {
+      results[`check ${at} ${name}`] = [r.kind, r.status, r.codecs, r.parts && `parts=${r.parts}`, r.hops, r.cors && "cors"].filter(Boolean).join(" ");
+    }
+  } catch (e) { results[`check ${at}`] = `failed ${e.code ?? "network"}`; }
+  store.set("vitro.results2", results);
+  report();
+  if (id !== openId || !$("sheet").open) return;
+  $("videoState").textContent = "بررسی شد. حالا روش‌های زیر را امتحان کن.";
+
+  const vlc = plain(at === "live" ? "ts" : ext);
+  const methods = [method("۱. پخش با VLC", "اپ رایگان VLC باید روی آیفون نصب باشد.", vlcUrl(vlc), `${at}.${at === "live" ? "ts" : ext}.vlc`, vlc)];
+  if (safariPlays(ext)) {
+    const inline = el("button", { className: "go", textContent: "۲. پخش داخل همین صفحه" });
+    inline.addEventListener("click", () => playInline(playUrl(secure, account, at, row.stream_id, ext), key));
+    methods.push(el("div", { className: "method" }, inline, el("p", { textContent: "نتیجه‌اش خودکار ثبت می‌شود." })));
+    methods.push(method("۳. پخش در صفحه جدا", "پلیر خود آیفون باز می‌شود. بعد برگرد اینجا.", plain(ext), `${key}.safari`));
+  }
+  $("methods").replaceChildren(...methods);
 }
 
-function method(label, hint, href, key) {
+function method(label, hint, href, key, copy) {
   const link = el("a", { className: "go", textContent: label, href, rel: "noreferrer" });
   if (href.startsWith("http")) link.target = "_blank";
   link.addEventListener("click", stopVideo);
@@ -171,8 +190,16 @@ function method(label, hint, href, key) {
     });
     return b;
   });
-  return el("div", { className: "method" }, link, el("p", { textContent: hint }),
-    el("div", { className: "ask" }, el("span", { textContent: "پخش شد؟" }), ...answers));
+  const box = el("div", { className: "method" }, link, el("p", { textContent: hint }));
+  if (copy) {
+    const b = el("button", { className: "copy", textContent: "اگر VLC خالی باز شد: کپی لینک پخش" });
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(copy); b.textContent = "کپی شد. در VLC: ‏Browse، بعد Open Network Stream"; } catch { b.textContent = "کپی نشد"; }
+    });
+    box.append(b);
+  }
+  box.append(el("div", { className: "ask" }, el("span", { textContent: "پخش شد؟" }), ...answers));
+  return box;
 }
 
 const video = $("video");
@@ -210,12 +237,12 @@ function stopVideo() {
 video.addEventListener("timeupdate", () => { if (video.currentTime > 0) inlineDone(video.videoWidth ? "yes" : "sound-only"); });
 video.addEventListener("error", () => { if (video.hasAttribute("src")) inlineDone(`error-${video.error?.code ?? 0}`); });
 $("close").addEventListener("click", () => $("sheet").close());
-$("sheet").addEventListener("close", stopVideo);
+$("sheet").addEventListener("close", () => { openId++; stopVideo(); });
 
 // ---- Report: no server name, no account ----
 function save(key, value) {
   results[key] = value;
-  store.set("vitro.results", results);
+  store.set("vitro.results2", results);
   report();
 }
 
@@ -225,6 +252,7 @@ function report() {
   const lines = [
     `iOS ${ios}, Safari ${browser}, home screen: ${navigator.standalone ? "yes" : "no"}`,
     `server: ${new URL(account.server).protocol.slice(0, -1)}, https port: ${info.https_port || "none"}`,
+    `formats: ${[].concat(user.allowed_output_formats ?? "?").join(",")}, connections: ${user.active_cons ?? "?"}/${user.max_connections ?? "?"}`,
     ...Object.entries(results).map(([k, v]) => `${k}: ${v}`),
   ];
   $("summary").textContent = lines.join("\n");
