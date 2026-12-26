@@ -1,12 +1,12 @@
 {
-  "versionCode": 37,
-  "versionName": "1.0.37",
-  "notes": "• منوی کناری تلویزیون جمع‌وجور شد و همه گزینه‌ها دیده می‌شوند\n• گزینه جدید «آخرین دیده‌شده‌ها» در منو\n• ۸ زبان: English، فارسی، العربية، Türkçe، Русский، Español، Français، Deutsch (دکمه زبان بالای صفحه و در تنظیمات)\n• لوگو و آیکون جدید شیشه‌ای و باکیفیت برای گوشی و تلویزیون\n• انتقال وای‌فای بین دستگاه‌ها حتی با VPN روشن کار می‌کند\n• صفحه گوشی دیگر زیر نوارهای اندروید نمی‌رود\n• دکمه‌های پلیر بالای نوار زمان، دکمه چرخش تصویر و ضربدر برای پنل تنظیمات پخش\n• مرتب شدن دکمه‌های صفحه تنظیمات در گوشی",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a4a62c6b0671f9ba9bb34f15bd3e876089c9baad/Vitro.apk",
+  "versionCode": 41,
+  "versionName": "1.0.41",
+  "notes": "• ظاهر جدید Holo برای تلویزیون: منوی شیشه‌ای بالا و پس‌زمینه نئونی\n• «ادامه تماشا» اول صفحه: سریال، فیلم و کانال زنده با هم\n• ساعت، تاریخ شمسی و هواشناسی کنار کارت بزرگ (شهر را در تنظیمات عوض کن)\n• بازی‌های امروز با نتیجه زنده؛ با یک کلیک کانال‌های ورزشی خودت باز می‌شود\n• «الان روی کانال‌هایت»: برنامه در حال پخش از راهنمای برنامه لیست\n• پیشنهاد تصادفی برای امشب",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7ad947b0c7e09fdd6a56c4173bbc58a2b99b428c/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a4a62c6b0671f9ba9bb34f15bd3e876089c9baad/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a4a62c6b0671f9ba9bb34f15bd3e876089c9baad/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a4a62c6b0671f9ba9bb34f15bd3e876089c9baad/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7ad947b0c7e09fdd6a56c4173bbc58a2b99b428c/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7ad947b0c7e09fdd6a56c4173bbc58a2b99b428c/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7ad947b0c7e09fdd6a56c4173bbc58a2b99b428c/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
