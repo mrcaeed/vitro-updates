@@ -1,4 +1,4 @@
-import { parseAccount, playUrl, safariPlays, secureBase, vlcUrl } from "./account.js";
+import { parseAccount, playUrl, safariPlays, secureBase, vlcPlainUrl, vlcUrl } from "./account.js?v=3";
 
 const $ = (id) => document.getElementById(id);
 const PAGE = 60;
@@ -152,6 +152,7 @@ async function openItem(row) {
   $("title").textContent = row.name || "—";
   $("videoState").textContent = "در حال بررسی این پخش… تا نیم دقیقه طول می‌کشد.";
   $("methods").replaceChildren();
+  $("seen").hidden = true;
   $("sheet").showModal();
 
   let seen = {};
@@ -164,10 +165,14 @@ async function openItem(row) {
   store.set("vitro.results2", results);
   report();
   if (id !== openId || !$("sheet").open) return;
-  $("videoState").textContent = "بررسی شد. حالا روش‌های زیر را امتحان کن.";
+  // Shown in the sheet too, so one screenshot carries the answer.
+  $("seen").textContent = $("summary").textContent;
+  $("seen").hidden = false;
+  $("videoState").textContent = "جواب سرور:";
 
   const vlc = plain(at === "live" ? "ts" : ext);
-  const methods = [method("۱. پخش با VLC", "اپ رایگان VLC باید روی آیفون نصب باشد.", vlcUrl(vlc), `${at}.${at === "live" ? "ts" : ext}.vlc`, vlc)];
+  const methods = [method("۱. پخش با VLC", "اپ رایگان VLC باید روی آیفون نصب باشد.", vlcUrl(vlc), `${at}.${at === "live" ? "ts" : ext}.vlc`, vlc),
+    method("۱ب. پخش با VLC، لینک دوم", "اگر VLC با دکمه بالا خالی باز شد، این را بزن.", vlcPlainUrl(vlc), `${at}.${at === "live" ? "ts" : ext}.vlc2`)];
   if (safariPlays(ext)) {
     const inline = el("button", { className: "go", textContent: "۲. پخش داخل همین صفحه" });
     inline.addEventListener("click", () => playInline(playUrl(secure, account, at, row.stream_id, ext), key));
@@ -250,6 +255,7 @@ function report() {
   const ios = navigator.userAgent.match(/(?:iPhone )?OS (\d+[_.]\d+)/)?.[1].replace("_", ".") ?? "?";
   const browser = navigator.userAgent.match(/Version\/([\d.]+)/)?.[1] ?? "?";
   const lines = [
+    "Vitro test 3",
     `iOS ${ios}, Safari ${browser}, home screen: ${navigator.standalone ? "yes" : "no"}`,
     `server: ${new URL(account.server).protocol.slice(0, -1)}, https port: ${info.https_port || "none"}`,
     `formats: ${[].concat(user.allowed_output_formats ?? "?").join(",")}, connections: ${user.active_cons ?? "?"}/${user.max_connections ?? "?"}`,

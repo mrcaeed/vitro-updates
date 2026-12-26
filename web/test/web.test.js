@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker, { describe, target, tsCodecs } from "../src/worker.js";
-import { parseAccount, playUrl, safariPlays, secureBase, vlcUrl } from "../public/account.js";
+import { parseAccount, playUrl, safariPlays, secureBase, vlcPlainUrl, vlcUrl } from "../public/account.js";
 
 const acc = { server: "http://tv.example.com:8080", username: "a b", password: "p&1" };
 
@@ -20,6 +20,7 @@ test("builds play addresses", () => {
   const url = playUrl(acc.server, acc, "live", 7, "m3u8");
   assert.equal(url, "http://tv.example.com:8080/live/a%20b/p%261/7.m3u8");
   assert.equal(new URL(vlcUrl(url)).searchParams.get("url"), url);
+  assert.equal(new URL(vlcPlainUrl(url)).href, "vlc://tv.example.com:8080/live/a%20b/p%261/7.m3u8");
   assert.ok(safariPlays("MP4") && !safariPlays("mkv"));
 });
 
@@ -43,7 +44,7 @@ test("serves the page from the repo without an assets binding", async (t) => {
   t.mock.method(globalThis, "fetch", async (url) => { asked.push(String(url)); return new Response("ok"); });
   const get = (path) => worker.fetch(new Request("https://vitro.example" + path), {});
   assert.match((await get("/")).headers.get("content-type"), /text\/html/);
-  assert.match((await get("/app.js")).headers.get("content-type"), /javascript/);
+  assert.match((await get("/app.js?v=3")).headers.get("content-type"), /javascript/);
   assert.equal((await get("/x/../../secret")).status, 404);
   assert.deepEqual(asked.map((u) => u.split("/").pop()), ["index.html", "app.js"]);
 });

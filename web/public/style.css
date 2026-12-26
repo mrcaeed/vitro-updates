@@ -53,3 +53,4 @@ video{width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;display:bl
 .ask button{background:var(--glass);border-radius:12px;padding:0 18px}
 .ask [aria-pressed=true]{background:#fff;color:#04211c}
 .copy{background:none;color:var(--accent);font-size:14.5px;text-decoration:underline;text-align:start}
+.seen{background:rgb(0 0 0/.3);border-radius:14px;padding:12px;font-size:12.5px}
