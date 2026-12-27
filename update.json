@@ -1,12 +1,12 @@
 {
-  "versionCode": 53,
-  "versionName": "7.0",
-  "notes": "• کیفیت خودکار مثل یوتیوب: وقتی اینترنت ضعیف شود، پلیر به نسخه سبک‌تر همان کانال (مثلاً HD به SD) می‌رود و وقتی اینترنت بهتر شد، دوباره کیفیت بالاتر را برمی‌گرداند\n• برای لینک‌هایی که چند کیفیت دارند، کیفیت با سرعت اینترنت خودش بالا و پایین می‌رود\n• گزینه «کیفیت» در تنظیمات پلیر: خودکار، بالا، متوسط، پایین",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9705745fa0423a3f2f18774e65cd78241afa023b/Vitro.apk",
+  "versionCode": 56,
+  "versionName": "7.3",
+  "notes": "• رفع مشکل پنجره آپدیت در تلویزیون: حالا دکمه‌ها با ریموت انتخاب می‌شوند و کلیک به صفحه پشتش نمی‌رود. این پنجره دیگر روی فیلم در حال پخش باز نمی‌شود\n• ظاهر جدید ویندوز (Holo): منوی شیشه‌ای بالا، کارت ادامه تماشا با کادر ساعت، تاریخ و هوا، پیشنهاد امشب، بازی‌های امروز\n• در ویندوز، وقتی ماوس روی پوستر یا دکمه می‌رود، کمی بالا می‌آید و نور می‌گیرد",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/73aa58ec14c6aadb78bd23bd584e0bc82352b327/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9705745fa0423a3f2f18774e65cd78241afa023b/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9705745fa0423a3f2f18774e65cd78241afa023b/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9705745fa0423a3f2f18774e65cd78241afa023b/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/73aa58ec14c6aadb78bd23bd584e0bc82352b327/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/73aa58ec14c6aadb78bd23bd584e0bc82352b327/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/73aa58ec14c6aadb78bd23bd584e0bc82352b327/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
