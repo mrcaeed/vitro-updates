@@ -1,12 +1,12 @@
 {
-  "versionCode": 33,
-  "versionName": "1.0.33",
-  "notes": "• کنترل‌های پلیر به جهت استاندارد (چپ به راست) برگشت\n• قلب قرمز روی هر فیلم، سریال و کانالی که در علاقه‌مندی‌هاست، در همه لیست‌ها\n• قلب‌ها همان لحظه با زدن به‌روز می‌شوند",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/09ca0d9b53cab0fb7e6e1f088bc323f21b4181e9/Vitro.apk",
+  "versionCode": 82,
+  "versionName": "7.6",
+  "notes": "• منوی بالا: یک نوار شیشه‌ای پهن که از کنار لوگو شروع می‌شود، اسم هر بخش زیر آیکونش، و فلش چپ و راست اگر جا نشود. ساعت و آب‌وهوا جدا در کنار آن\n• فیلم و سریال: پوسترهای کوچک‌تر تا ردیف کامل با اسم‌ها دیده شود؛ جست‌وجو و فیلترها در یک ردیف باریک\n• صفحه اصلی: دو اسلایدشو کوچک‌تر و هم‌اندازه\n• پلیر: فلش راست ۱۰ ثانیه جلو، فلش چپ ۱۰ ثانیه عقب؛ با نگه داشتن، تندتر جلو و عقب می‌رود. دکمه‌ها با اولین فشار ریموت کار می‌کنند\n• دکمه Back در پخش فقط یک مرحله برمی‌گردد (به صفحهٔ همان سریال) و لیست سر جایش می‌ماند\n• صفحهٔ سریال و فیلم: نشانه از اول روی دکمهٔ پخش است\n• تلویزیون: دور دکمهٔ انتخاب‌شده حاشیهٔ روشن و واضح\n• تلویزیون: تصویر در تصویر حذف شد (روی گوشی و کامپیوتر می‌ماند)\n• سریال: اگر قسمت‌ها دریافت نشد، پیام خطا و دکمهٔ «دوباره امتحان کن»",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0c42bd0eb7b782cb13c4f69d9e76bc9ce557ca6a/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/09ca0d9b53cab0fb7e6e1f088bc323f21b4181e9/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/09ca0d9b53cab0fb7e6e1f088bc323f21b4181e9/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/09ca0d9b53cab0fb7e6e1f088bc323f21b4181e9/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0c42bd0eb7b782cb13c4f69d9e76bc9ce557ca6a/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0c42bd0eb7b782cb13c4f69d9e76bc9ce557ca6a/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0c42bd0eb7b782cb13c4f69d9e76bc9ce557ca6a/Vitro-Setup.exe.part2"
   ],
   "force": false
 }

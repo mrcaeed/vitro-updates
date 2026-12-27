@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vitro</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#061218">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vitro">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="icon.svg" alt="" width="34" height="34"><b>Vitro</b><span class="tag">تست آیفون</span>
+  <button id="logout" class="quiet" hidden>خروج</button>
+</header>
+
+<main id="login">
+  <h1>با اکانت خودت وارد شو</h1>
+  <form id="form" class="glass">
+    <label for="server">آدرس سرور یا لینک کامل لیست</label>
+    <input id="server" dir="ltr" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="http://example.com:8080" required>
+    <label for="user">نام کاربری</label>
+    <input id="user" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="username">
+    <label for="pass">رمز عبور</label>
+    <input id="pass" dir="ltr" type="password" autocomplete="current-password">
+    <button class="main" id="enter">ورود</button>
+    <p id="error" class="error" role="alert"></p>
+  </form>
+  <p class="note">اکانت فقط روی همین گوشی ذخیره می‌شود. برای گرفتن لیست‌ها از واسطه Vitro رد می‌شود، ولی آنجا ذخیره یا ثبت نمی‌شود.</p>
+</main>
+
+<main id="home" hidden>
+  <div class="tabs" role="group" aria-label="بخش">
+    <button data-kind="live" aria-pressed="true">پخش زنده</button>
+    <button data-kind="movie" aria-pressed="false">فیلم‌ها</button>
+  </div>
+  <label class="sr" for="category">دسته</label>
+  <select id="category"></select>
+  <label class="sr" for="search">جست‌وجو</label>
+  <input id="search" type="search" placeholder="جست‌وجو در این دسته">
+  <p id="status" class="note" role="status"></p>
+  <ul id="list"></ul>
+  <button id="more" class="glass wide" hidden>بیشتر</button>
+  <section class="glass" id="report">
+    <h2>نتیجه تست</h2>
+    <pre id="summary" dir="ltr"></pre>
+    <button class="main" id="copy">کپی نتیجه</button>
+  </section>
+</main>
+
+<dialog id="sheet" aria-labelledby="title">
+  <div class="top"><h2 id="title" dir="auto"></h2><button id="close" class="quiet">بستن</button></div>
+  <video id="video" controls playsinline hidden></video>
+  <p id="videoState" class="note" role="status"></p>
+  <div id="methods"></div>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
