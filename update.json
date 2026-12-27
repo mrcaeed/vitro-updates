@@ -1,12 +1,12 @@
 {
-  "versionCode": 57,
-  "versionName": "7.4",
-  "notes": "• رفع مشکل پنجره آپدیت در تلویزیون: حالا دکمه‌ها با ریموت انتخاب می‌شوند و کلیک به صفحه پشتش نمی‌رود. این پنجره دیگر روی فیلم در حال پخش باز نمی‌شود\n• ظاهر جدید ویندوز (Holo): منوی شیشه‌ای بالا، کارت ادامه تماشا با کادر ساعت، تاریخ و هوا، پیشنهاد امشب، بازی‌های امروز\n• در ویندوز، وقتی ماوس روی پوستر یا دکمه می‌رود، کمی بالا می‌آید و نور می‌گیرد",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c10440bf9a84719ad12b95aaa134f0ad17a1e4bc/Vitro.apk",
+  "versionCode": 69,
+  "versionName": "7.5",
+  "notes": "• صفحه اصلی: دو اسلایدشو. کارت بزرگ فیلم و سریال‌های تازه را نشان می‌دهد و کارت کناری آخرین فیلم و سریال‌هایی که دیده‌ای. هر دو دکمه قبلی و بعدی دارند و با ماوس و ریموت کلیک می‌شوند. آب‌وهوا کوچک شده و کنار ساعت بالای صفحه رفته است\n• تلویزیون: پیام «آپدیت آماده است» حالا پنجره‌ای وسط صفحه است که همه‌چیز پشتش قفل می‌شود. دکمه «الان آپدیت کن» با ریموت انتخاب می‌شود\n• تلویزیون: نوار بالا روی صفحه جا می‌شود و با لوگو هم‌پوشانی ندارد\n• منو: آیکون‌های شیشه‌ای سبز اختصاصی Vitro\n• تنظیمات: بخش تازه «قند شکن» با لینک خرید اتصال مخصوص Vitro از سایت Naviru",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/b53c32b4cec377c3a379420f6659b67465ffe877/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c10440bf9a84719ad12b95aaa134f0ad17a1e4bc/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c10440bf9a84719ad12b95aaa134f0ad17a1e4bc/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c10440bf9a84719ad12b95aaa134f0ad17a1e4bc/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/b53c32b4cec377c3a379420f6659b67465ffe877/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/b53c32b4cec377c3a379420f6659b67465ffe877/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/b53c32b4cec377c3a379420f6659b67465ffe877/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
