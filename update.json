@@ -1,12 +1,12 @@
 {
-  "versionCode": 129,
-  "versionName": "7.21",
-  "notes": "• تلویزیون: بالا رفتن در صفحهٔ اصلی هم روان شد و با زدن تند بالا، انتخاب دیگر به منوی اکانت نمی‌پرد\n• بعد از برگشتن از پلیر، انتخاب روی همان کانال یا فیلم در «ادامهٔ تماشا» برمی‌گردد\n• اگر سرور اکانت را تأیید نکند، فقط همین گفته می‌شود",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/aa46044a61e4f315ac43d376fa181c9d7577900b/Vitro.apk",
+  "versionCode": 131,
+  "versionName": "7.22",
+  "notes": "• بعد از برگشتن از پلیر، انتخاب دقیقاً روی همان کارت در همان ردیف برمی‌گردد (حتی اگر آن سریال در دو ردیف باشد)",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0149278ccbc16794ccb4e636f48ed0cbfef09eee/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/aa46044a61e4f315ac43d376fa181c9d7577900b/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/aa46044a61e4f315ac43d376fa181c9d7577900b/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/aa46044a61e4f315ac43d376fa181c9d7577900b/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0149278ccbc16794ccb4e636f48ed0cbfef09eee/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0149278ccbc16794ccb4e636f48ed0cbfef09eee/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0149278ccbc16794ccb4e636f48ed0cbfef09eee/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
