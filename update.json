@@ -1,12 +1,12 @@
 {
-  "versionCode": 124,
-  "versionName": "7.19",
-  "notes": "• تلویزیون خیلی سبک‌تر شد: وقتی کاری نمی‌کنید صفحه بی‌دلیل از نو کشیده نمی‌شود، پس‌زمینه یک بار ساخته می‌شود و اسم‌های طولانی فقط یک بار حرکت می‌کنند\n• وقتی پیام خطا روی تصویر است، فقط «تلاش دوباره» و «بازگشت» کار می‌کنند\n• سریال و فیلمی که از «ادامهٔ تماشا» باز می‌شود، اگر سرور آدرس قدیمی را نشناسد، خودش آدرس تازه را می‌گیرد",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ece602891d278229345dc0aee0111ce4e9beaa89/Vitro.apk",
+  "versionCode": 127,
+  "versionName": "7.20",
+  "notes": "• اگر سرور وضعیت اکانت را تأیید نکند، برنامه همین را می‌گوید (نه پیام VPN)\n• بعد از برگشتن از پلیر، انتخاب روی همان کانال یا فیلم می‌ماند",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7d0a4603b3ad12ae1ddcf7725954827a046405c1/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ece602891d278229345dc0aee0111ce4e9beaa89/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ece602891d278229345dc0aee0111ce4e9beaa89/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ece602891d278229345dc0aee0111ce4e9beaa89/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7d0a4603b3ad12ae1ddcf7725954827a046405c1/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7d0a4603b3ad12ae1ddcf7725954827a046405c1/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7d0a4603b3ad12ae1ddcf7725954827a046405c1/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
