@@ -1,12 +1,12 @@
 {
-  "versionCode": 127,
-  "versionName": "7.20",
-  "notes": "• اگر سرور وضعیت اکانت را تأیید نکند، برنامه همین را می‌گوید (نه پیام VPN)\n• بعد از برگشتن از پلیر، انتخاب روی همان کانال یا فیلم می‌ماند",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7d0a4603b3ad12ae1ddcf7725954827a046405c1/Vitro.apk",
+  "versionCode": 129,
+  "versionName": "7.21",
+  "notes": "• تلویزیون: بالا رفتن در صفحهٔ اصلی هم روان شد و با زدن تند بالا، انتخاب دیگر به منوی اکانت نمی‌پرد\n• بعد از برگشتن از پلیر، انتخاب روی همان کانال یا فیلم در «ادامهٔ تماشا» برمی‌گردد\n• اگر سرور اکانت را تأیید نکند، فقط همین گفته می‌شود",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/aa46044a61e4f315ac43d376fa181c9d7577900b/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7d0a4603b3ad12ae1ddcf7725954827a046405c1/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7d0a4603b3ad12ae1ddcf7725954827a046405c1/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/7d0a4603b3ad12ae1ddcf7725954827a046405c1/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/aa46044a61e4f315ac43d376fa181c9d7577900b/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/aa46044a61e4f315ac43d376fa181c9d7577900b/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/aa46044a61e4f315ac43d376fa181c9d7577900b/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
