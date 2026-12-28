@@ -1,12 +1,12 @@
 {
-  "versionCode": 83,
-  "versionName": "7.7",
-  "notes": "• فیلم و سریال: پوسترهای کوچک‌تر تا دو ردیف کامل با اسم‌ها روی تلویزیون دیده شود؛ فیلترها جمع‌وجورتر\n• علاقه‌مندی‌ها: نوار جست‌وجوی باریک\n• اسلایدشو: «★ 0» برای عنوان‌های بی‌امتیاز نشان داده نمی‌شود و متن روی پوسترهای روشن خواناتر است\n• تلویزیون: دور دکمهٔ انتخاب‌شده حاشیهٔ سفید با رنگ ملایم، بدون سایهٔ تیره",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/cd5ba1d45f5bf884cfa9025068af7e0bdd39d22f/Vitro.apk",
+  "versionCode": 86,
+  "versionName": "7.8",
+  "notes": "• زنده: باز کردن شبکه‌ها دیگر برنامه را قفل نمی‌کند و نمی‌بندد (لیست‌های بزرگ ۹۰۰۰ کانالی)\n• پخش: اگر سرور فیلم یا سریالی را نداد، به‌جای چرخیدن بی‌پایان، پیام خطا و دکمهٔ «تلاش دوباره» می‌آید\n• منوی بالا: طرح تازهٔ «زبانه با خط نور»؛ ساعت و هوا ساده و بدون قاب\n• دکمهٔ Back: از هر بخش به خانه برمی‌گردد؛ در خانه می‌پرسد «می‌خواهید Vitro را ببندید؟»\n• تلویزیون: حاشیهٔ طلایی و واضح دور گزینه‌ای که انتخاب شده\n• کیبورد فقط وقتی باز می‌شود که روی کادر OK بزنید، نه با رد شدن از رویش\n• زنده، فیلم و سریال: جست‌وجو کنار لیست دسته‌ها؛ گزینه‌های «همه جا» حذف شد و هر بخش فقط خودش را می‌گردد\n• بازی‌های امروز: انتخاب ورزش (فوتبال، بسکتبال، والیبال)، اول فوتبال\n• عکس پروفایل برای هر اکانت، در تنظیمات و موقع ساختن اکانت\n• آب‌وهوا: انتخاب شهر از جدول، بدون تایپ\n• تم تیره واقعاً تیره‌تر شد\n• قند شکن: کادر جمع‌وجورتر و آدرس سایت نوشته شده تا روی گوشی باز کنید\n• بعد از Back، نشانه روی همان پوستری برمی‌گردد که باز کرده بودید؛ دو ردیف کامل پوستر با اسم",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a8dda22b8a135059076fc2c6181f5445d2a44605/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/cd5ba1d45f5bf884cfa9025068af7e0bdd39d22f/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/cd5ba1d45f5bf884cfa9025068af7e0bdd39d22f/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/cd5ba1d45f5bf884cfa9025068af7e0bdd39d22f/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a8dda22b8a135059076fc2c6181f5445d2a44605/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a8dda22b8a135059076fc2c6181f5445d2a44605/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/a8dda22b8a135059076fc2c6181f5445d2a44605/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
