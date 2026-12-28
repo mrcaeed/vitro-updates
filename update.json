@@ -1,12 +1,12 @@
 {
-  "versionCode": 103,
-  "versionName": "7.13",
-  "notes": "• هواشناسی صفحهٔ اصلی دیگر کادر مستطیلی ندارد: فقط گوی سه‌بعدی و ساعت و دمای برجسته",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c842789406a3c2c7870d9273db57d7f2630b67a9/Vitro.apk",
+  "versionCode": 105,
+  "versionName": "7.14",
+  "notes": "• پیام خطای پخش در پلیر کوچک خوانا شد\n• وقتی سرور پخشی را نمی‌دهد، ویترو خودش چند آزمایش می‌کند و نتیجه را (بدون رمز و آدرس) ثبت می‌کند تا علت پیدا شود",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/cb6405667496ec01dba989499fe7158d6713c5a7/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c842789406a3c2c7870d9273db57d7f2630b67a9/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c842789406a3c2c7870d9273db57d7f2630b67a9/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c842789406a3c2c7870d9273db57d7f2630b67a9/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/cb6405667496ec01dba989499fe7158d6713c5a7/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/cb6405667496ec01dba989499fe7158d6713c5a7/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/cb6405667496ec01dba989499fe7158d6713c5a7/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
