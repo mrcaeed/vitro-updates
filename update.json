@@ -1,12 +1,12 @@
 {
-  "versionCode": 101,
-  "versionName": "7.12",
-  "notes": "• هواشناسی تازه: گوی شیشه‌ای سه‌بعدی (آفتابی، ابری، بارانی، برفی، رعد و برق، شب) با ساعت و دمای برجسته\n• وقتی هوای شهرتان بارانی یا برفی است، روی صفحهٔ اصلی باران یا برف می‌بارد (در تنظیمات خاموش‌شدنی)\n• «ادامهٔ تماشا» و «قسمت‌های جدید»: پوسترها عمودی و کامل؛ کانال‌های زنده هم‌اندازهٔ پوسترها با لوگوی بزرگ؛ برچسب «سریال»، «فیلم» و «زنده» روی هر کارت\n• وقتی سرور پخشی را نمی‌دهد، ویترو وضعیت اکانت را می‌پرسد و ساده می‌گوید: منقضی، مسدود، اتصال‌ها پر، یا مشکل از سرور\n• ویندوز: خطای سرور (مثل 404) فوراً نشان داده می‌شود",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/3285c14de887b5cfce2c6d23ed57f890f3b22ff0/Vitro.apk",
+  "versionCode": 103,
+  "versionName": "7.13",
+  "notes": "• هواشناسی صفحهٔ اصلی دیگر کادر مستطیلی ندارد: فقط گوی سه‌بعدی و ساعت و دمای برجسته",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c842789406a3c2c7870d9273db57d7f2630b67a9/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/3285c14de887b5cfce2c6d23ed57f890f3b22ff0/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/3285c14de887b5cfce2c6d23ed57f890f3b22ff0/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/3285c14de887b5cfce2c6d23ed57f890f3b22ff0/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c842789406a3c2c7870d9273db57d7f2630b67a9/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c842789406a3c2c7870d9273db57d7f2630b67a9/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c842789406a3c2c7870d9273db57d7f2630b67a9/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
