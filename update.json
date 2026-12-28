@@ -1,12 +1,12 @@
 {
-  "versionCode": 119,
-  "versionName": "7.18",
-  "notes": "• رفع قفل شدن برنامه هنگام پایین رفتن در صفحهٔ اصلی تا بخش «بازی‌های امروز» (۷.۱۷)\n• آپدیت از همان بار اول نصب را باز می‌کند\n• دکمهٔ بک دیگر دو بار حساب نمی‌شود؛ در پیام بستن «نه» از قبل انتخاب شده\n• تم جدید «مشکی»؛ سبز و روشن همان‌طور ماندند\n• بازی‌های امروز: فقط شبکه‌های واقعی آن بازی از لیست خودتان (تا ۵ تا)",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/f56f816820e38e43f7a2ef9333662dcb36f06710/Vitro.apk",
+  "versionCode": 124,
+  "versionName": "7.19",
+  "notes": "• تلویزیون خیلی سبک‌تر شد: وقتی کاری نمی‌کنید صفحه بی‌دلیل از نو کشیده نمی‌شود، پس‌زمینه یک بار ساخته می‌شود و اسم‌های طولانی فقط یک بار حرکت می‌کنند\n• وقتی پیام خطا روی تصویر است، فقط «تلاش دوباره» و «بازگشت» کار می‌کنند\n• سریال و فیلمی که از «ادامهٔ تماشا» باز می‌شود، اگر سرور آدرس قدیمی را نشناسد، خودش آدرس تازه را می‌گیرد",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ece602891d278229345dc0aee0111ce4e9beaa89/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/f56f816820e38e43f7a2ef9333662dcb36f06710/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/f56f816820e38e43f7a2ef9333662dcb36f06710/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/f56f816820e38e43f7a2ef9333662dcb36f06710/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ece602891d278229345dc0aee0111ce4e9beaa89/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ece602891d278229345dc0aee0111ce4e9beaa89/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ece602891d278229345dc0aee0111ce4e9beaa89/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
