@@ -1,12 +1,12 @@
 {
-  "versionCode": 131,
-  "versionName": "7.22",
-  "notes": "• بعد از برگشتن از پلیر، انتخاب دقیقاً روی همان کارت در همان ردیف برمی‌گردد (حتی اگر آن سریال در دو ردیف باشد)",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0149278ccbc16794ccb4e636f48ed0cbfef09eee/Vitro.apk",
+  "versionCode": 133,
+  "versionName": "7.23",
+  "notes": "• بعد از برگشتن از پلیر، انتخاب دقیقاً روی همان کارت در همان ردیف برمی‌گردد (حتی اگر آن سریال در دو ردیف باشد)\n• شمارهٔ فصل و قسمت همیشه به زبان برنامه نوشته می‌شود\n• پخش کمی سریع‌تر شروع می‌شود",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/e64393d7e87abd9b20e47bef395c6e42ad9a122d/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0149278ccbc16794ccb4e636f48ed0cbfef09eee/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0149278ccbc16794ccb4e636f48ed0cbfef09eee/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/0149278ccbc16794ccb4e636f48ed0cbfef09eee/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/e64393d7e87abd9b20e47bef395c6e42ad9a122d/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/e64393d7e87abd9b20e47bef395c6e42ad9a122d/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/e64393d7e87abd9b20e47bef395c6e42ad9a122d/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
