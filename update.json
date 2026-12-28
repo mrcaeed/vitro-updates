@@ -1,12 +1,12 @@
 {
-  "versionCode": 95,
-  "versionName": "7.10",
-  "notes": "• پخش سریع‌تر: تصویر زودتر شروع می‌شود\n• اگر سرور پخشی را ندهد (مثلاً خطای 404)، به‌جای ۱۶ ثانیه ماندن روی «در حال باز کردن»، چند ثانیه‌ای پیام خطا نشان داده می‌شود\n• صفحهٔ اصلی: ستون تازهٔ «از علاقه‌مندی‌ها» با ۱۰ مورد تصادفی؛ کادر ساعت و هواشناسی کوچک‌تر شد\n• بازی‌های امروز: هر ۱۰ دقیقه به‌روز می‌شود و لیگ‌ها و ورزش‌های بیشتری دارد\n• ویندوز: لوگوی ویترو روی پنجره، نوار پایین و نصب‌کننده",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/52f5d52eb14b31f26f4e97461e442a98f721e846/Vitro.apk",
+  "versionCode": 98,
+  "versionName": "7.11",
+  "notes": "• پوسترها: وقتی روی یک فیلم یا سریال می‌روید، اسم کاملش زیر پوستر آرام حرکت می‌کند\n• آپدیت با اینترنت ضعیف: اگر دانلود قطع شود، خودش از همان‌جا ادامه می‌دهد و دوباره تلاش می‌کند",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/018c19b0f139a01ebff2fd81f852108bb054f250/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/52f5d52eb14b31f26f4e97461e442a98f721e846/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/52f5d52eb14b31f26f4e97461e442a98f721e846/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/52f5d52eb14b31f26f4e97461e442a98f721e846/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/018c19b0f139a01ebff2fd81f852108bb054f250/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/018c19b0f139a01ebff2fd81f852108bb054f250/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/018c19b0f139a01ebff2fd81f852108bb054f250/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
