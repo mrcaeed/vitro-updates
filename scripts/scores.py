@@ -39,6 +39,40 @@ LEAGUES = [  # (espn path, display name, weight, extra channel keywords)
     ("hockey/nhl", "NHL", 1, ["nhl"]),
 ]
 
+# Who shows each competition around the world (rights holders, as channel names usually appear in IPTV
+# lists). Vitro only shows the ones it finds in the user's own live list, and checks the channel guide too.
+TV = {
+    "World Cup": ["beIN Sports", "IRIB Varzesh", "IRIB 3", "BBC One", "ITV", "FOX", "Telemundo", "TRT"],
+    "Champions League": ["beIN Sports", "TNT Sports", "Canal+", "Sky Sport", "Movistar", "Amazon Prime", "CBS Sports", "Paramount+"],
+    "Premier League": ["beIN Sports", "Sky Sports", "TNT Sports", "Canal+", "SuperSport", "NBC", "Peacock", "DAZN"],
+    "La Liga": ["beIN Sports", "Movistar", "DAZN", "Premier Sports", "ESPN"],
+    "Serie A": ["beIN Sports", "DAZN", "Sky Sport", "TNT Sports", "Abu Dhabi Sports"],
+    "Bundesliga": ["Sky Sport", "DAZN", "Sky Sports", "ESPN"],
+    "Ligue 1": ["beIN Sports", "Ligue 1+", "DAZN"],
+    "Europa League": ["beIN Sports", "TNT Sports", "Canal+", "RTL", "Sky Sport"],
+    "Conference League": ["beIN Sports", "TNT Sports", "Canal+", "Sky Sport"],
+    "AFC Champions League": ["SSC", "Thmanyah", "IRIB Varzesh", "Abu Dhabi Sports"],
+    "AFC Asian Cup": ["beIN Sports", "IRIB Varzesh", "IRIB 3", "SSC"],
+    "FA Cup": ["BBC One", "TNT Sports", "beIN Sports"],
+    "League Cup": ["Sky Sports", "beIN Sports"],
+    "Copa del Rey": ["beIN Sports", "Movistar", "RTVE"],
+    "Coppa Italia": ["Mediaset", "Italia 1", "beIN Sports"],
+    "Süper Lig": ["beIN Sports", "TRT Spor"],
+    "Saudi Pro League": ["SSC", "Thmanyah"],
+    "Persian Gulf Pro League": ["IRIB Varzesh", "IRIB 3", "IRIB Navad"],
+    "UAE Pro League": ["Abu Dhabi Sports", "Dubai Sports"],
+    "Qatar Stars League": ["Alkass"],
+    "Liga Portugal": ["Sport TV", "BTV", "DAZN"],
+    "Eredivisie": ["ESPN", "Ziggo Sport"],
+    "Scottish Premiership": ["Sky Sports", "Premier Sports"],
+    "Championship": ["Sky Sports"],
+    "Africa Cup of Nations": ["beIN Sports", "SuperSport", "Canal+"],
+    "NBA": ["NBA TV", "ESPN", "TNT", "beIN Sports"],
+    "EuroLeague": ["DAZN", "Sky Sport"],
+    "NFL": ["NFL Network", "DAZN", "Sky Sports", "ESPN", "FOX", "CBS"],
+    "NHL": ["NHL Network", "Sportsnet", "TSN", "ESPN"],
+}
+
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=20) as r:
@@ -78,7 +112,14 @@ for path, name, weight, kw in LEAGUES:
             if "home" not in teams or "away" not in teams: continue
             start = ms(ev["date"])
             if not (now.timestamp() * 1000 - 20 * 3600e3 < start < now.timestamp() * 1000 + 30 * 3600e3): continue
-            out.append({"league": name, "state": state, "detail": detail, "start": start,
+            tv = []
+            for b in comp.get("broadcasts", []) or []:
+                tv += [n for n in b.get("names", []) if n]
+            for g in comp.get("geoBroadcasts", []) or []:
+                n = (g.get("media") or {}).get("shortName")
+                if n: tv.append(n)
+            tv = list(dict.fromkeys(tv + TV.get(name, [])))
+            out.append({"tv": tv, "league": name, "state": state, "detail": detail, "start": start,
                         "home": teams["home"], "away": teams["away"], "weight": weight, "keywords": kw})
         time.sleep(0.3)
 
