@@ -1,12 +1,12 @@
 {
-  "versionCode": 91,
-  "versionName": "7.9",
-  "notes": "• ویندوز: پنجرهٔ شناور (تصویر در تصویر) کامل شد. اگر وسط پخش برنامه را کوچک کنید، فیلم در یک پنجرهٔ کوچک همیشه‌رو ادامه پیدا می‌کند، مثلاً وقتی بازی می‌کنید\n• پنجرهٔ شناور: دکمهٔ بستن (×)، تمام‌صفحه، برگشت به برنامه، و سه اندازهٔ کوچک، متوسط و بزرگ. با کشیدن لبه‌ها هم اندازه‌اش عوض می‌شود و می‌شود جابه‌جایش کرد\n• ویندوز: همهٔ تغییرات تازهٔ نسخهٔ تلویزیون (منوی جدید، جست‌وجو، عکس پروفایل، انتخاب شهر، تم تیره و بقیه)\n• عکس پروفایل: دایرهٔ رنگی پشت عکس انتخاب‌شده حذف شد و عکس‌های بیشتری اضافه شد\n• آپدیت روی تلویزیون: متن تغییرات در کادر کوچک اسکرول می‌خورد تا دکمه‌ها همیشه دیده شوند؛ اگر اجازهٔ نصب لازم باشد، صفحهٔ همان تنظیم باز می‌شود\n• آپدیت: پنجرهٔ بزرگ وسط صفحه؛ «بعداً» فقط دو بار، بعد از آن باید آپدیت کرد. اگر دانلود به‌خاطر اینترنت نشد، می‌شود بدون آپدیت ادامه داد\n• صفحهٔ اصلی: دو اسلایدشوی «جدیدترین» و «ادامهٔ تماشا» عمودی و هم‌شکل پوستر شدند تا عکس‌ها کامل و باکیفیت دیده شوند؛ هواشناسی کنارشان آمد",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/17f6c5d8b127a4dc32e447bfcc68e5d30fd6f935/Vitro.apk",
+  "versionCode": 95,
+  "versionName": "7.10",
+  "notes": "• پخش سریع‌تر: تصویر زودتر شروع می‌شود\n• اگر سرور پخشی را ندهد (مثلاً خطای 404)، به‌جای ۱۶ ثانیه ماندن روی «در حال باز کردن»، چند ثانیه‌ای پیام خطا نشان داده می‌شود\n• صفحهٔ اصلی: ستون تازهٔ «از علاقه‌مندی‌ها» با ۱۰ مورد تصادفی؛ کادر ساعت و هواشناسی کوچک‌تر شد\n• بازی‌های امروز: هر ۱۰ دقیقه به‌روز می‌شود و لیگ‌ها و ورزش‌های بیشتری دارد\n• ویندوز: لوگوی ویترو روی پنجره، نوار پایین و نصب‌کننده",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/52f5d52eb14b31f26f4e97461e442a98f721e846/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/17f6c5d8b127a4dc32e447bfcc68e5d30fd6f935/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/17f6c5d8b127a4dc32e447bfcc68e5d30fd6f935/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/17f6c5d8b127a4dc32e447bfcc68e5d30fd6f935/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/52f5d52eb14b31f26f4e97461e442a98f721e846/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/52f5d52eb14b31f26f4e97461e442a98f721e846/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/52f5d52eb14b31f26f4e97461e442a98f721e846/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
