@@ -49,14 +49,14 @@ def ms(iso):
 
 now = datetime.datetime.now(datetime.timezone.utc)
 days = sorted({(now + datetime.timedelta(hours=h)).strftime("%Y%m%d") for h in (-8, 0, 16)})
-out, seen = [], set()
+out, seen, src = [], set(), {}
 for path, name, weight, kw in LEAGUES:
     for d in days:
         try:
             data = get(f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={d}")
         except Exception as e:
-            print("skip", path, d, e); continue
-        print(path, d, len(data.get("events", [])))
+            print("skip", path, d, e); src[path + "@" + d] = "err"; continue
+        print(path, d, len(data.get("events", []))); src[path + "@" + d] = len(data.get("events", []))
         for ev in data.get("events", []):
             if ev["id"] in seen: continue
             seen.add(ev["id"])
@@ -84,5 +84,5 @@ for path, name, weight, kw in LEAGUES:
 
 out.sort(key=lambda m: ({"in": 0, "pre": 1}.get(m["state"], 2), -m["weight"], m["start"]))
 with open("scores.json", "w", encoding="utf-8") as f:
-    json.dump({"updatedAt": int(time.time() * 1000), "matches": out[:80]}, f, ensure_ascii=False, separators=(",", ":"))
+    json.dump({"updatedAt": int(time.time() * 1000), "matches": out[:80], "sources": src}, f, ensure_ascii=False, separators=(",", ":"))
 print(len(out), "matches")
