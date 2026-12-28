@@ -1,12 +1,12 @@
 {
-  "versionCode": 111,
-  "versionName": "7.16",
-  "notes": "• پخش روان‌تر: ذخیرهٔ پخش بیشتر شد تا کانال‌های زنده و فیلم‌ها با لرزش اینترنت وسط پخش گیر نکنند\n• بعد از جلو یا عقب زدن، دکمهٔ وسط ریموت پخش را ادامه می‌دهد و دیگر آن را متوقف نمی‌کند",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/85d452215952a098961b049db6dbc37ed07f7b85/Vitro.apk",
+  "versionCode": 116,
+  "versionName": "7.17",
+  "notes": "• آپدیت: دکمهٔ «به‌روزرسانی» از همان بار اول نصب را باز می‌کند\n• دکمهٔ بک دیگر دو بار حساب نمی‌شود و پیام «می‌خواهید ببندید؟» بی‌موقع نمی‌آید؛ در آن پیام «نه» از قبل انتخاب شده\n• باز شدن برنامه روان‌تر: لیست کانال‌ها و فیلم‌ها سبک‌تر خوانده می‌شود\n• تلویزیون: بالا و پایین رفتن در منوها نرم و پیوسته شد\n• تم جدید «مشکی»؛ تم سبز و روشن همان‌طور که بودند ماندند\n• بازی‌های امروز: فقط شبکه‌هایی از لیست خودتان که واقعاً آن بازی را پخش می‌کنند (تا ۵ شبکه)؛ دیگر حدس نمی‌زند",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c57707efa35c6aa1ac592e071e94aefb9ef8a53b/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/85d452215952a098961b049db6dbc37ed07f7b85/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/85d452215952a098961b049db6dbc37ed07f7b85/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/85d452215952a098961b049db6dbc37ed07f7b85/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c57707efa35c6aa1ac592e071e94aefb9ef8a53b/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c57707efa35c6aa1ac592e071e94aefb9ef8a53b/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/c57707efa35c6aa1ac592e071e94aefb9ef8a53b/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
