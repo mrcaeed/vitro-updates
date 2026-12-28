@@ -1,7 +1,8 @@
 name: Today's scores
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # GitHub runs schedules late (often hours), so each run keeps refreshing for ~5.5 h itself
+    - cron: "7 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,18 +12,24 @@ concurrency:
 jobs:
   scores:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - run: python3 scripts/scores.py
-      - name: Commit if changed
+      - name: Refresh every 10 minutes
         run: |
           git config user.name "vitro-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add scores.json
-          git diff --cached --quiet && exit 0
-          git commit -qm "Update scores"
-          git pull -q --rebase origin main
-          git push -q origin HEAD:main
+          end=$(( $(date +%s) + 330*60 ))
+          while :; do
+            git pull -q --rebase origin main || true
+            python3 scripts/scores.py || true
+            git add scores.json
+            if ! git diff --cached --quiet; then
+              git commit -qm "Update scores"
+              for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+            fi
+            [ $(( $(date +%s) + 600 )) -gt $end ] && break
+            sleep 600
+          done

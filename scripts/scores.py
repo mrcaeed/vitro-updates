@@ -15,7 +15,28 @@ LEAGUES = [  # (espn path, display name, weight, extra channel keywords)
     ("soccer/fra.1", "Ligue 1", 6, ["ligue", "bein"]),
     ("soccer/uefa.europa", "Europa League", 6, ["europa", "bein"]),
     ("soccer/afc.champions", "AFC Champions League", 7, ["afc", "varzesh", "ورزش"]),
+    ("soccer/eng.fa", "FA Cup", 7, ["fa cup", "bein", "sky"]),
+    ("soccer/eng.league_cup", "League Cup", 6, ["carabao", "sky"]),
+    ("soccer/esp.copa_del_rey", "Copa del Rey", 6, ["copa", "bein"]),
+    ("soccer/ita.coppa_italia", "Coppa Italia", 5, ["coppa", "bein"]),
+    ("soccer/uefa.europa.conf", "Conference League", 5, ["conference", "bein"]),
+    ("soccer/tur.1", "Süper Lig", 6, ["super lig", "bein", "trt", "turk"]),
+    ("soccer/ksa.1", "Saudi Pro League", 6, ["saudi", "ssc", "roshn"]),
+    ("soccer/irn.1", "Persian Gulf Pro League", 8, ["varzesh", "ورزش", "iran"]),
+    ("soccer/uae.1", "UAE Pro League", 4, ["abu dhabi", "dubai"]),
+    ("soccer/qat.1", "Qatar Stars League", 4, ["alkass", "kass"]),
+    ("soccer/por.1", "Liga Portugal", 5, ["sport tv", "benfica"]),
+    ("soccer/ned.1", "Eredivisie", 4, ["eredivisie", "ziggo", "espn"]),
+    ("soccer/sco.1", "Scottish Premiership", 3, ["sky", "scot"]),
+    ("soccer/bel.1", "Belgian Pro League", 3, ["belg"]),
+    ("soccer/eng.2", "Championship", 3, ["sky", "championship"]),
+    ("soccer/caf.nations", "Africa Cup of Nations", 6, ["africa", "bein", "can"]),
+    ("soccer/afc.asian.cup", "AFC Asian Cup", 8, ["asian cup", "varzesh", "ورزش"]),
+    ("soccer/fifa.friendly", "Friendly", 3, ["friendly"]),
     ("basketball/nba", "NBA", 3, ["nba", "basket"]),
+    ("basketball/euroleague", "EuroLeague", 2, ["euroleague", "basket"]),
+    ("football/nfl", "NFL", 2, ["nfl"]),
+    ("hockey/nhl", "NHL", 1, ["nhl"]),
 ]
 
 def get(url):
@@ -35,6 +56,7 @@ for path, name, weight, kw in LEAGUES:
             data = get(f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={d}")
         except Exception as e:
             print("skip", path, d, e); continue
+        print(path, d, len(data.get("events", [])))
         for ev in data.get("events", []):
             if ev["id"] in seen: continue
             seen.add(ev["id"])
@@ -62,5 +84,5 @@ for path, name, weight, kw in LEAGUES:
 
 out.sort(key=lambda m: ({"in": 0, "pre": 1}.get(m["state"], 2), -m["weight"], m["start"]))
 with open("scores.json", "w", encoding="utf-8") as f:
-    json.dump({"updatedAt": int(time.time() * 1000), "matches": out[:40]}, f, ensure_ascii=False, separators=(",", ":"))
+    json.dump({"updatedAt": int(time.time() * 1000), "matches": out[:80]}, f, ensure_ascii=False, separators=(",", ":"))
 print(len(out), "matches")
