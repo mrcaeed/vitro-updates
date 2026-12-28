@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: scores
   cancel-in-progress: false
@@ -33,3 +34,8 @@ jobs:
             [ $(( $(date +%s) + 600 )) -gt $end ] && break
             sleep 600
           done
+      - name: Start the next run (scheduled runs come hours late)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run scores.yml --ref main --repo ${{ github.repository }}
