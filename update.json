@@ -1,12 +1,12 @@
 {
-  "versionCode": 137,
-  "versionName": "7.24",
-  "notes": "• بعد از برگشتن از پلیر، انتخاب دقیقاً روی همان کارت در همان ردیف برمی‌گردد (حتی اگر آن سریال در دو ردیف باشد)\n• شمارهٔ فصل و قسمت همیشه به زبان برنامه نوشته می‌شود\n• پخش کمی سریع‌تر شروع می‌شود\n• زدن «خانه» وقتی در صفحه اصلی هستی، صفحه را به بالا می‌برد\n• بالا رفتن سریع با کنترل روی همان بخشی که بازه می‌نشیند\n• اگر حافظهٔ دستگاه برای آپدیت کافی نباشد، برنامه همین را می‌گوید\n• فایل آپدیتِ نصب‌شده خودکار پاک می‌شود تا جا نگیرد",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9897e60b11e4472b259f33d94c123f715ae9c2f7/Vitro.apk",
+  "versionCode": 143,
+  "versionName": "7.25",
+  "notes": "• اگر آدرس سرور اکانت را عوض کنی، همهٔ کانال‌ها، فیلم‌ها و «ادامهٔ تماشا» فوراً با آدرس جدید پخش می‌شوند (حتی قبل از تازه شدن لیست)\n• برنامه خیلی سبک‌تر و کوچک‌تر شد و سریع‌تر باز می‌شود\n• منوی صفحه اصلی روی تلویزیون نرم‌تر حرکت می‌کند: پس‌زمینه یک بار ساخته می‌شود و اسلایدها موقع حرکت با کنترل عوض نمی‌شوند\n• وقتی اضافه کردن اکانت نشد، برنامه دقیق‌تر می‌گوید چرا\n• اگر اکانتی را پاک کنی و دوباره همان را اضافه کنی، علاقه‌مندی‌ها و سابقهٔ تماشا برمی‌گردند",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ee7c837616214677fb52715e3c27ba2dd034e275/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9897e60b11e4472b259f33d94c123f715ae9c2f7/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9897e60b11e4472b259f33d94c123f715ae9c2f7/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/9897e60b11e4472b259f33d94c123f715ae9c2f7/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ee7c837616214677fb52715e3c27ba2dd034e275/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ee7c837616214677fb52715e3c27ba2dd034e275/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ee7c837616214677fb52715e3c27ba2dd034e275/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
