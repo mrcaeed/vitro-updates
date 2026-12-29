@@ -1,12 +1,12 @@
 {
-  "versionCode": 157,
-  "versionName": "7.28",
-  "notes": "• هواشناسی از راهی گرفته می‌شود که روی اینترنت ایران هم باز است\n• تا وقتی وضعیت هوا برسد، جای گوی هواشناسی خالی نمی‌ماند\n• ویترو اتصال‌های بی‌کار به سرور را زود می‌بندد تا اکانت‌های تک‌کاربره درگیر نشوند",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/151481ee864ed1b68ea565f4f7375f3a43c69e42/Vitro.apk",
+  "versionCode": 166,
+  "versionName": "7.29",
+  "notes": "• شب‌ها هواشناسی به‌جای خورشید و «آفتابی»، ماه و «صاف» نشان می‌دهد\n• عکس پوسترها هم اتصال‌های بی‌کار به سرور را زود می‌بندند تا اکانت‌های تک‌کاربره درگیر نشوند\n• اگر سرور اکانت را رد کند، ویترو جزئیات بیشتری (بدون رمز) ثبت می‌کند تا علت معلوم شود\n• صفحهٔ ورود اکانت روی تلویزیون جمع‌وجورتر شد و لوگوی ویترو کنارش آمد\n• کیبورد موقع وارد کردن آدرس، نام کاربری و رمز دیگر کلمه‌ها را عوض نمی‌کند و حروف را یکی‌یکی پاک می‌کند؛ دکمهٔ «بعدی» به خانهٔ بعد می‌رود و کیبورد رمز ردیف عدد دارد\n• اگر سرور اکانت را رد کند، ویترو دیگر پشت‌سرهم با نام‌های مختلف درخواست نمی‌فرستد و درخواست‌های هم‌زمان به سرور کمتر شد\n• بعد از خطای سرور، ویترو دیگر پشت‌سرهم دوباره درخواست نمی‌فرستد و برای بررسی، پخش آزمایشی باز نمی‌کند (روی اکانت تک‌کاربره هر کدام یک بیننده حساب می‌شد)\n• ویترو درخواست‌هایش به سرور را یکی‌یکی و با فاصله می‌فرستد، صفحهٔ خانه کمتر از سرور می‌پرسد، و اگر سرور چیزی را رد کند، یک و نیم دقیقه به آن استراحت می‌دهد تا اکانت یا اینترنت خانه بلاک نشود",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ecb008b88143bc16ee0b45712a80024e071b2739/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/151481ee864ed1b68ea565f4f7375f3a43c69e42/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/151481ee864ed1b68ea565f4f7375f3a43c69e42/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/151481ee864ed1b68ea565f4f7375f3a43c69e42/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ecb008b88143bc16ee0b45712a80024e071b2739/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ecb008b88143bc16ee0b45712a80024e071b2739/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ecb008b88143bc16ee0b45712a80024e071b2739/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
