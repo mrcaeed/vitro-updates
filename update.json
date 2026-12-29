@@ -1,12 +1,12 @@
 {
-  "versionCode": 143,
-  "versionName": "7.25",
-  "notes": "• اگر آدرس سرور اکانت را عوض کنی، همهٔ کانال‌ها، فیلم‌ها و «ادامهٔ تماشا» فوراً با آدرس جدید پخش می‌شوند (حتی قبل از تازه شدن لیست)\n• برنامه خیلی سبک‌تر و کوچک‌تر شد و سریع‌تر باز می‌شود\n• منوی صفحه اصلی روی تلویزیون نرم‌تر حرکت می‌کند: پس‌زمینه یک بار ساخته می‌شود و اسلایدها موقع حرکت با کنترل عوض نمی‌شوند\n• وقتی اضافه کردن اکانت نشد، برنامه دقیق‌تر می‌گوید چرا\n• اگر اکانتی را پاک کنی و دوباره همان را اضافه کنی، علاقه‌مندی‌ها و سابقهٔ تماشا برمی‌گردند",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ee7c837616214677fb52715e3c27ba2dd034e275/Vitro.apk",
+  "versionCode": 148,
+  "versionName": "7.26",
+  "notes": "• صفحه اصلی روی تلویزیون آرام‌تر است: اسلایدها بدون محو شدنِ سنگین عوض می‌شوند\n• اگر سرور لیست را ندهد یا خالی بفرستد، لیست قبلی پاک نمی‌شود\n• اگر سرور نوع درخواست ویترو را قبول نکند، برنامه خودش چند حالت رایج دیگر را امتحان می‌کند و همان که کار کرد را نگه می‌دارد",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/3ad5408a96dcae1e21cf518cf0a454cc49e78815/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ee7c837616214677fb52715e3c27ba2dd034e275/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ee7c837616214677fb52715e3c27ba2dd034e275/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/ee7c837616214677fb52715e3c27ba2dd034e275/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/3ad5408a96dcae1e21cf518cf0a454cc49e78815/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/3ad5408a96dcae1e21cf518cf0a454cc49e78815/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/3ad5408a96dcae1e21cf518cf0a454cc49e78815/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
