@@ -1,12 +1,12 @@
 {
-  "versionCode": 152,
-  "versionName": "7.27",
-  "notes": "• اگر سرور لیست را ندهد یا خالی بفرستد، لیست قبلی پاک نمی‌شود\n• حافظهٔ عکس‌های پوستر روی تلویزیون محدود شد تا جا برای آپدیت بماند\n• صفحه اصلی روی تلویزیون آرام‌تر است: اسلایدها بدون محو شدنِ سنگین عوض می‌شوند\n• کادر هواشناسی همیشه با همان طرح سه‌بعدی جدید نشان داده می‌شود (حتی وقتی ادامهٔ تماشا خالی است)\n• هواشناسی مطمئن‌تر شد: آخرین وضعیت هوا ذخیره می‌شود و با عوض کردن صفحه درخواستش نیمه‌کاره قطع نمی‌شود\n• برگشتن از فیلم دیگر پنجرهٔ «بستن برنامه» را باز نمی‌کند\n• اگر لیست ذخیره‌شده خالی باشد، برنامه خودش آن را دوباره می‌گیرد",
-  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/1a6d4e28f58d1255c5f3530a0ac276923a84dfc4/Vitro.apk",
+  "versionCode": 157,
+  "versionName": "7.28",
+  "notes": "• هواشناسی از راهی گرفته می‌شود که روی اینترنت ایران هم باز است\n• تا وقتی وضعیت هوا برسد، جای گوی هواشناسی خالی نمی‌ماند\n• ویترو اتصال‌های بی‌کار به سرور را زود می‌بندد تا اکانت‌های تک‌کاربره درگیر نشوند",
+  "apk": "https://raw.githubusercontent.com/mrcaeed/vitro-updates/151481ee864ed1b68ea565f4f7375f3a43c69e42/Vitro.apk",
   "exeParts": [
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/1a6d4e28f58d1255c5f3530a0ac276923a84dfc4/Vitro-Setup.exe.part0",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/1a6d4e28f58d1255c5f3530a0ac276923a84dfc4/Vitro-Setup.exe.part1",
-    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/1a6d4e28f58d1255c5f3530a0ac276923a84dfc4/Vitro-Setup.exe.part2"
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/151481ee864ed1b68ea565f4f7375f3a43c69e42/Vitro-Setup.exe.part0",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/151481ee864ed1b68ea565f4f7375f3a43c69e42/Vitro-Setup.exe.part1",
+    "https://raw.githubusercontent.com/mrcaeed/vitro-updates/151481ee864ed1b68ea565f4f7375f3a43c69e42/Vitro-Setup.exe.part2"
   ],
   "force": false
 }
