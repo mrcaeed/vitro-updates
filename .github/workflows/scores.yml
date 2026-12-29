@@ -26,7 +26,9 @@ jobs:
           while :; do
             git pull -q --rebase origin main || true
             python3 scripts/scores.py || true
-            git add scores.json
+            # Weather for the app (Open-Meteo isn't reachable on many Iranian connections): every 30 minutes
+            n=$(( ${n:-0} + 1 )); if [ $(( n % 3 )) -eq 1 ]; then python3 scripts/weather.py || true; fi
+            git add scores.json weather.json 2>/dev/null || git add scores.json
             if ! git diff --cached --quiet; then
               git commit -qm "Update scores"
               for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

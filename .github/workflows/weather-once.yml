@@ -1,0 +1,17 @@
+name: Weather (once)
+on:
+  push:
+    paths: [scripts/weather.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "vitro-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/weather.py
+          git add weather.json && git commit -qm "Update weather" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
