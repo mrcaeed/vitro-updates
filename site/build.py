@@ -152,14 +152,48 @@ def install(t):
     return f'<div class="inst i4"><div class="uni"><i class="ring r-a"></i><i class="ring r-b"></i><svg class="pr" viewBox="0 0 200 200"><defs><linearGradient id="pg"><stop stop-color="#4fe3ff"/><stop offset="1" stop-color="#b07bff"/></linearGradient></defs><circle cx="100" cy="100" r="95"/><circle class="go2" cx="100" cy="100" r="95"/></svg><div class="iorb"><i class="lq"><u></u><u></u></i>{orb}<i class="gl"></i></div>{sat}</div><div class="sps">{stp}</div></div>'
 
 
-def stories(t, a):
+# when each step of the tutorial videos starts, and the length
+STEPS = {"android-tv": [0, 6, 12, 18, 25, 30, 38], "xtream-m3u": [0, 6.5, 12, 17, 22, 29, 35, 42], "buffering": [0, 5.5, 11, 16, 22, 26.5, 31.5, 36.5, 44.5]}
+
+
+def captions(t, key):
+    """What the video shows, step by step, in the words of the guide itself."""
+    b = [x[1] for x in t["guides"][key]["body"]]
+    cut = lambda s: re.split(r"(?<=[.؟?!])\s+", s)
+    if key == "android-tv":
+        wifi, *rest = cut(b[2][0])
+        out = [*b[0][0], wifi, " ".join(rest)]
+    elif key == "xtream-m3u":
+        out = ["Xtream: " + cut(b[0][0])[0], "M3U: " + cut(b[1][0])[0], *b[2][0], cut(b[3][0])[0]]
+    else:
+        out = [*b[0][0], *b[1][0], cut(b[2][0])[0]]
+    assert len(out) == len(STEPS[key]) - 1 and all(out), (t["path"], key)
+    return out
+
+
+def vtt(t, key):
+    at = lambda x: f"00:{int(x // 60):02d}:{x % 60:06.3f}"
+    S = STEPS[key]
+    return "WEBVTT\n\n" + "\n".join(f"{at(a)} --> {at(b)}\n{c}\n" for a, b, c in zip(S, S[1:], captions(t, key)))
+
+
+def tutorial(t, lang, key, a, later=False):
+    S = STEPS[key]; n = S[-1]
+    seg = "".join(f'<i style="flex:{y - x:g}"><u></u></i>' for x, y in zip(S, S[1:]))
+    cap = "".join(f'<p{" class=on" if not i else ""}><small>{fa(t, str(i + 1))}</small><span>{e(c)}</span></p>' for i, c in enumerate(captions(t, key)))
+    tr = f'<track kind="captions" srclang="{lang}" label="{e(t["name"] if "name" in t else lang)}" src="{a}vid/{key}.{lang}.vtt">' if OUT == DOCS else ""
+    return f'''<figure class="vtu" data-s="{" ".join(f"{x:g}" for x in S)}"><div class="ttv"><video playsinline muted preload="none" width="1280" height="720" {"data-" if later else ""}poster="{a}vid/{key}.jpg" src="{a}vid/{key}.mp4">{tr}</video><button class="ttp" aria-label="{e(t["gb"][1])}">{use("play")}</button></div><div class="ttc" aria-live="polite">{cap}</div><div class="ttb"><button class="ttk" aria-label="{e(t["gb"][1])}">{use("play")}{use("pause")}</button><div class="tts" role="slider" tabindex="0" aria-label="{e(t["gb"][1])}" aria-valuemin="0" aria-valuemax="{n:g}" aria-valuenow="0">{seg}</div><time>0:00 / {int(n // 60)}:{int(n % 60):02d}</time><button class="ttf" aria-label="Fullscreen">{use("fs")}</button></div></figure>'''
+
+
+def stories(t, a, lang):
     """The guides as story cards: one page per section, showing its heading and first lines."""
     first = lambda b: b[0][0] if isinstance(b[0], list) else b[0]
     cards = ""
     for (g, x), pic in zip(t["guides"].items(), ("tv", "list", "net")):
         pages = "".join(f'<div class="q4p"><h4><small>{fa(t, str(i + 1))}</small>{e(h)}</h4><p>{e(first(b))}</p></div>' for i, (h, b) in enumerate(x["body"]))
-        cards += f'''<div class="q4c k-{pic}" data-g="{g}"><div class="q4n"><i class="q4a"></i><i class="q4a b"></i><i class="q4r"></i><div class="q4o"><img src="{a}{asset("st-" + pic + ".webp")}" alt="" loading="lazy" width="230"></div><i class="q4w"></i><div class="q4b">{"<i><u></u></i>" * len(x["body"])}</div><div class="q4h"><span>{use(x["i"])}</span><b>{e(x["h"])}</b></div><strong class="q4k">{e(x["h"])}</strong>{pages}<a class="go qgo" href="guide/{g}/{IX}">{use("play")}<span>{e(t["gb"][0])}</span></a></div></div>'''
-    return f'<div class="qg q4">{cards}</div>'
+        cards += f'''<div class="q4c k-{pic}" data-g="{g}"><div class="q4n"><i class="q4a"></i><i class="q4a b"></i><i class="q4r"></i><div class="q4o"><img src="{a}{asset("st-" + pic + ".webp")}" alt="" loading="lazy" width="230"></div><i class="q4w"></i><div class="q4b">{"<i><u></u></i>" * len(x["body"])}</div><div class="q4h"><span>{use(x["i"])}</span><b>{e(x["h"])}</b></div><strong class="q4k">{e(x["h"])}</strong>{pages}<a class="go qgo" data-tut="{g}" href="guide/{g}/{IX}">{use("play")}<span>{e(t["gb"][1])}</span></a><a class="qgl" href="guide/{g}/{IX}">{e(t["gb"][0])}</a></div></div>'''
+    dl = "".join(f'<dialog class="ttd" id="tut-{g}" aria-label="{e(x["h"])}"><button class="ttx" aria-label="×">{use("x")}</button><h3>{e(x["h"])}</h3>{tutorial(t, lang, g, a, True)}</dialog>' for g, x in t["guides"].items())
+    return f'<div class="qg q4">{cards}</div>{dl}'
 
 
 def words(s):
@@ -211,7 +245,7 @@ def page(lang):
 <div class="say"><h1><b class="lh">{e(t["h1"])}</b><span>{e(t["h1s"])}</span></h1><div class="pill g"><span>Xtream</span><i>/</i><span>M3U</span></div><div class="dls">{dls}</div></div></div>
 <section id="features" class="fv"><div class="w"><h2>{e(T1["f"][0])}</h2><p class="sub">{e(T1["f"][1])}</p></div><div class="stg">{feat}</div></section>
 <section class="w" id="download"><h2>{e(T1["d"][0])}</h2><p class="sub">{e(T1["d"][1])}</p>{install(t)}<p class="ver">{e(t["ver"])} <span data-version>{fa(t, VERSION)}</span></p></section>
-<section class="w" id="guide"><h2>{e(t["gh"])}</h2>{stories(t, a)}</section>
+<section class="w" id="guide"><h2>{e(t["gh"])}</h2>{stories(t, a, lang)}</section>
 <section class="w faq" id="faq"><h2>{e(T1["q"])}</h2>{assistant(t)}</section>
 <div class="w"><aside class="nv g"><div><h3>{e(nh)}</h3><p>{e(np)}</p></div><a href="{NAVIRU}" rel="noopener">{e(nb)}</a></aside></div>
 </main>
@@ -219,7 +253,7 @@ def page(lang):
 <script type="application/json" id="strings">{j(st)}</script>
 <script src="{a}{asset("app.js")}" defer></script>
 <script src="{a}{asset("remote.js")}" defer></script>
-<script src="{a}{asset("scenes.js")}" defer></script><script src="{a}{asset("orb.js")}" defer></script><script src="{a}{asset("stories.js")}" defer></script><script src="{a}{asset("voice.js")}" defer></script>{f'<script src="{a}{asset("intro.js")}" defer></script>' if NEXT else ""}
+<script src="{a}{asset("scenes.js")}" defer></script><script src="{a}{asset("orb.js")}" defer></script><script src="{a}{asset("stories.js")}" defer></script><script src="{a}{asset("voice.js")}" defer></script><script src="{a}{asset("tutorial.js")}" defer></script>{f'<script src="{a}{asset("intro.js")}" defer></script>' if NEXT else ""}
 {menu(a)}
 </body>
 </html>
@@ -235,11 +269,13 @@ def guide(lang, key):
             body += "<ol>" + "".join(f"<li>{e(i)}</li>" for i in x) + "</ol>" if isinstance(x, list) else f"<p>{e(x)}</p>"
     lds = [{"@context": "https://schema.org", "@type": "Article", "headline": g["h"], "description": g["s"], "inLanguage": lang, "image": SITE + "assets/og.jpg",
             "mainEntityOfPage": SITE + t["path"] + path, "about": {"@id": SITE + "#app"}, "author": {"@type": "Organization", "name": "Vitro"}, "publisher": {"@type": "Organization", "name": "Vitro", "logo": SITE + "assets/icon.png"}},
+           {"@context": "https://schema.org", "@type": "VideoObject", "name": g["h"], "description": g["s"], "inLanguage": lang, "thumbnailUrl": f"{SITE}assets/vid/{key}.jpg", "contentUrl": f"{SITE}assets/vid/{key}.mp4", "uploadDate": "2026-12-30T00:00:00+00:00", "duration": f"PT{round(STEPS[key][-1])}S"},
            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Vitro", "item": SITE + t["path"]}, {"@type": "ListItem", "position": 2, "name": g["h"], "item": SITE + t["path"] + path}]}]
     foots = foot(t, lang, home)
     return head(t, lang, path, g["h"] + " | Vitro", g["s"], up, lds, kind="article") + f"""<canvas id="gl" aria-hidden="true"></canvas>
-{top(lang, home + IX, up, path, 3)}<main class="w"><article class="art g"><p class="crumb"><a href="{home}{IX}">Vitro</a> / {e(t["gh"])}</p><h1>{e(g["h"])}</h1><p>{e(g["lead"])}</p>{body}<a class="go" href="{home}{IX}#download">{use("down")}{e(t["dlk"])}</a></article></main>
+{top(lang, home + IX, up, path, 3)}<main class="w"><article class="art g"><p class="crumb"><a href="{home}{IX}">Vitro</a> / {e(t["gh"])}</p><h1>{e(g["h"])}</h1><p>{e(g["lead"])}</p>{tutorial(t, lang, key, up + "assets/")}{body}<a class="go" href="{home}{IX}#download">{use("down")}{e(t["dlk"])}</a></article></main>
 {foots}
+<script src="{up}assets/{asset("tutorial.js")}" defer></script>
 {menu(up + "assets/")}
 </body>
 </html>
@@ -261,7 +297,7 @@ def llms():
 if __name__ == "__main__":
     if OUT != DOCS:
         shutil.copytree(DOCS / "assets", OUT / "assets", dirs_exist_ok=True)
-    (OUT / "assets").mkdir(parents=True, exist_ok=True)
+    (OUT / "assets/vid").mkdir(parents=True, exist_ok=True)
     urls = []
     for lang, t in T.items():
         for path, text in [("", page(lang))] + [(f"guide/{k}/", guide(lang, k)) for k in t["guides"]]:
@@ -269,8 +305,10 @@ if __name__ == "__main__":
             p.mkdir(parents=True, exist_ok=True)
             (p / "index.html").write_text(text)
             urls.append((path, SITE + t["path"] + path))
+        for k in STEPS:
+            (OUT / f"assets/vid/{k}.{lang}.vtt").write_text(vtt(t, k))
     (OUT / "assets/icon.svg").write_text(ICON)
-    for f in ("style.css", "app.js", "remote.js", "scenes.js", "orb.js", "stories.js", "voice.js", "menu.js", "scene.js", "stats.js", "intro.js", "ic-tv.webp", "ic-phone.webp", "ic-win.webp", "st-tv.webp", "st-list.webp", "st-net.webp"):
+    for f in ("style.css", "app.js", "remote.js", "scenes.js", "orb.js", "stories.js", "voice.js", "tutorial.js", "menu.js", "scene.js", "stats.js", "intro.js", "ic-tv.webp", "ic-phone.webp", "ic-win.webp", "st-tv.webp", "st-list.webp", "st-net.webp"):
         shutil.copy(HERE / f, OUT / "assets" / f)
     (OUT / "assets/style.css").write_text(armour((HERE / "style.css").read_text()))
     if OUT == DOCS:
