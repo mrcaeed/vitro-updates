@@ -8,7 +8,8 @@ let tint = [.25, .6, .7], mx = 0, my = 0, tx = 0, ty = 0;
 
 /* ---------- the television ---------- */
 const tv = $('#tv'), scr = $('#scr'), v = $('#vid'), pv = $('#pvid'), stage = $('#stage');
-const C = L.ch, src = c => L.a + 'tv/' + c.f + '.mp4', Q = ['240p', '480p', '720p', 'Full HD'];
+const lite = matchMedia('(pointer:coarse),(max-width:860px)').matches; // phones and tablets: smaller 30 fps clips, fewer frames for the slow effects
+const C = L.ch, src = (c, small) => L.a + 'tv/' + c.f + (small ? '-p' : lite ? '-m' : '') + '.mp4', Q = ['240p', '480p', '720p', 'Full HD'];
 let ch = 0, pc = 1, weak = false, cc = false, pip = true, q = 3, seekOff = 0, tok = 0, want = true;
 const isFa = D.lang === 'fa', num = n => isFa ? String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(n);
 const clock = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, z = x => String(x).padStart(2, '0'); return (h ? h + ':' : '') + z(m) + ':' + z(s % 60); };
@@ -32,7 +33,7 @@ async function tune(n, first) {
   t0 = v.currentTime; tv.classList.remove('load', 'boot'); loops = 0; lastT = 0; state();
   for (let i = 1; i <= (weak ? 1 : 3); i++) { await wait(380); if (my !== tok) return; setQ(i); }
 }
-function mini() { const c = C[pc]; pv.poster = L.a + 'tv/' + c.f + '-s.jpg'; pv.src = src({ f: c.f + '-p' }); $('#pn').textContent = L.pn; if (pip && want) { const r = pv.play(); r && r.catch(() => {}); } }
+function mini() { const c = C[pc]; pv.poster = L.a + 'tv/' + c.f + '-s.jpg'; pv.src = src(c, true); $('#pn').textContent = L.pn; if (pip && want) { const r = pv.play(); r && r.catch(() => {}); } }
 let loops = 0, lastT = 0;
 const now = () => pos[ch] + loops * (v.duration || 0) + v.currentTime;
 v.addEventListener('timeupdate', () => { if (v.currentTime + .4 < lastT) loops++; lastT = v.currentTime; bar(); });
@@ -86,15 +87,19 @@ const rg = $('#spd'); function spdSet() { spd = +rg.value; rg.style.setProperty(
 rg.addEventListener('input', spdSet); spdSet();
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
 if (matchMedia('(hover:hover)').matches) $$('.card').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px'); }));
-let seen = true, pxSeen = false; const io = new IntersectionObserver(es => es.forEach(e => { if (e.target === stage) { seen = e.isIntersecting; if (want) { if (seen || pxSeen) v.play().catch(() => {}); if (!seen) pv.pause(); else if (pip) pv.play().catch(() => {}); } } else if (e.target === px) { pxSeen = e.isIntersecting; if (pxSeen && want) v.play().catch(() => {}); } if (want && !seen && !pxSeen) v.pause(); }), { threshold: [0, .12], rootMargin: '45% 0px' });
+let seen = true, pxSeen = false; const io = new IntersectionObserver(es => es.forEach(e => { if (e.target === stage) { seen = e.isIntersecting; if (want) { if (seen || pxSeen) v.play().catch(() => {}); if (!seen) pv.pause(); else if (pip) pv.play().catch(() => {}); } } else if (e.target === px) { pxSeen = e.isIntersecting; if (pxSeen && want) v.play().catch(() => {}); } if (want && !seen && !pxSeen) v.pause(); }), { threshold: [0, .12], rootMargin: lite ? '4% 0px' : '45% 0px' });
 [stage, px].forEach(e => io.observe(e));
+// nothing moves in a part of the page that nobody sees
+const rest = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('zz', !e.isIntersecting)), { rootMargin: '8% 0px' }); $$('main>*').forEach(e => rest.observe(e));
 const shown = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); shown.unobserve(e.target); } }), { threshold: .12 }); $$('.rv').forEach(e => shown.observe(e));
 let f = 0, st = performance.now(), sc = 0;
 const vh = () => innerHeight || 1, was = {}, css = (n, x) => { if (was[n] !== x) tv.style.setProperty(n, was[n] = x); };
-function frame() {
+let fl = 0;
+function frame(n) {
+  if (lite && !still) { if (n - fl < 28) return void requestAnimationFrame(frame); fl = n; }
   f++; const t = still ? 8 : (performance.now() - st) / 1000 + 8; tx = lerp(tx, mx, .06); ty = lerp(ty, my, .06); sc = lerp(sc, scrollY / vh(), .14);
-  if (seen) { const k = clamp(sc * 1.15), sway = still ? 0 : Math.sin(t * .5) * 1.2; css('--ry', (tx * 5 + sway).toFixed(2) + 'deg'); css('--rx', (-ty * 3.5 + k * 16).toFixed(2) + 'deg'); css('--ex', k.toFixed(3)); if (f % 4 === 0) light(); }
-  if (pxSeen && f % 3 === 0) pixel();
+  if (seen) { const k = clamp(sc * 1.15), sway = still ? 0 : Math.sin(t * .5) * 1.2; css('--ry', (tx * 5 + sway).toFixed(2) + 'deg'); css('--rx', (-ty * 3.5 + k * 16).toFixed(2) + 'deg'); css('--ex', k.toFixed(3)); if (f % (lite ? 9 : 4) === 0) light(); }
+  if (pxSeen && f % (lite ? 2 : 3) === 0) pixel();
   if (!still) requestAnimationFrame(frame);
 }
 if (still) { frame(); addEventListener('scroll', frame, { passive: true }); setInterval(light, 400); } else requestAnimationFrame(frame);
@@ -106,7 +111,7 @@ if (dev) $$(`[data-dev=${dev}]`).forEach(b => b.classList.add('mine'));
 // the 3D icons turn towards the pointer, and sway by themselves on a phone
 $$('.d').forEach(b => b.addEventListener('click', () => { b.classList.remove('got'); void b.offsetWidth; b.classList.add('got'); }));
 const dv = $$('.dv').map((e, i) => ({ e, i, f: 2, x: 0, y: 0, s: -1 })); if (dv.length && !still) { let cx = -1, cy = 0; addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { cx = e.clientX; cy = e.clientY; } }, { passive: true }); const spot = () => { for (const d of dv) { const r = d.e.getBoundingClientRect(); d.x = r.left + r.width / 2; d.y = r.top + r.height / 2; } }; spot(); addEventListener('scroll', spot, { passive: true }); addEventListener('resize', spot); setTimeout(spot, 1500);
-  const turn = n => { for (const d of dv) { if (d.y < -80 || d.y > innerHeight + 80) continue; const sway = 5 + 3.4 * Math.sin(n / 1500 + d.i * 1.4), to = cx < 0 ? sway : 5 + clamp((cx - d.x) / 260, -1, 1) * 5; d.f += (to - d.f) * .1; const k = Math.round(clamp(d.f, 0, 10)); if (k !== d.s) d.e.style.setProperty('--f', d.s = k); } requestAnimationFrame(turn); }; requestAnimationFrame(turn); }
+  let tn = 0; const turn = n => { if (n - tn < 30) return void requestAnimationFrame(turn); tn = n; for (const d of dv) { if (d.y < -80 || d.y > innerHeight + 80) continue; const sway = 5 + 3.4 * Math.sin(n / 1500 + d.i * 1.4), to = cx < 0 ? sway : 5 + clamp((cx - d.x) / 260, -1, 1) * 5; d.f += (to - d.f) * .19; const k = Math.round(clamp(d.f, 0, 10)); if (k !== d.s) d.e.style.setProperty('--f', d.s = k); } requestAnimationFrame(turn); }; requestAnimationFrame(turn); }
 const say2 = $('#say'); if (say2 && !still) { let i = 0; const type = async () => { for (;;) { const s = L.say[i++ % L.say.length]; for (let k = 1; k <= s[0].length; k++) { say2.textContent = s[0].slice(0, k); await wait(65); } $('#sayr').textContent = s[1]; $('#sayr').classList.add('on'); await wait(2400); $('#sayr').classList.remove('on'); await wait(300); } }; type(); }
 fetch('https://raw.githubusercontent.com/mrcaeed/vitro-updates/main/update.json').then(r => r.json()).then(j => { if (/^[\d.]+$/.test(j.versionName)) $$('[data-version]').forEach(e => e.textContent = num(j.versionName)); }).catch(() => {});
 })();
