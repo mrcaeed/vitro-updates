@@ -1,1 +1,13 @@
-{ "notices": [] }
+{
+ "notices": [
+  {
+   "id": "c-test-174",
+   "title": "پیام آزمایشی",
+   "body": "این پیام فقط روی نسخهٔ آزمایشی دیده می‌شود.",
+   "url": "https://vitroplayer.com/",
+   "minVersion": 174,
+   "maxVersion": 174,
+   "until": 1798660736206
+  }
+ ]
+}
