@@ -29,11 +29,21 @@ def ver(f):
 
 
 def armour(css):
-    """Dark-mode extensions repaint pages with plain rules (black boxes on hover, dull text). Marking every colour as important keeps ours."""
+    """Dark-mode extensions repaint pages with important rules (black boxes on hover, dull text). Marking every colour as important and lifting every selector keeps ours."""
     keep = []
     css = re.sub(r"@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", lambda m: keep.append(m[0]) or f"@@{len(keep) - 1}@@", css)
     css = re.sub(r"([{;]\s*(?:color|background|background-color|-webkit-background-clip|background-clip|background-size|background-position|background-repeat)\s*:)([^;}!]+)(?=[;}])", r"\1\2!important", css)
     css = "body *,body ::before,body ::after{color:inherit!important;background-color:transparent!important}\n" + css
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+
+    def lift(m):
+        # an id that is never on the page lifts every rule above the extension's own important rules, all by the same amount
+        if m[2].lstrip().startswith(("@", "from", "to")):
+            return m[0]
+        parts = [x.strip() for x in re.split(r",(?![^(]*\))", m[2])]
+        return m[1] + ",".join(re.sub(r"^(\*|[a-zA-Z][\w-]*)?", r"\g<0>:not(#_)", x, count=1) for x in parts) + "{"
+
+    css = re.sub(r"(^|[{};]|@@)(\s*[^{};@]+)\{", lift, css)
     return re.sub(r"@@(\d+)@@", lambda m: keep[int(m[1])], css)
 
 
