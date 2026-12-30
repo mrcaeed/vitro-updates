@@ -10,7 +10,7 @@ let tint = [.25, .6, .7], mx = 0, my = 0, tx = 0, ty = 0;
 const tv = $('#tv'), scr = $('#scr'), v = $('#vid'), pv = $('#pvid'), stage = $('#stage');
 const C = L.ch, src = c => L.a + 'tv/' + c.f + '.mp4', Q = ['240p', '480p', '720p', 'Full HD'];
 let ch = 0, pc = 1, weak = false, cc = false, pip = true, q = 3, seekOff = 0, tok = 0, want = true;
-const num = n => rtl ? String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(n);
+const isFa = D.lang === 'fa', num = n => isFa ? String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(n);
 const clock = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, z = x => String(x).padStart(2, '0'); return (h ? h + ':' : '') + z(m) + ':' + z(s % 60); };
 const setQ = n => { q = n; $('#q').textContent = Q[n]; tv.dataset.q = n; };
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -24,7 +24,7 @@ async function tune(n, first) {
   $$('.th').forEach((b, i) => { const on = i % C.length === ch; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   const s = $('#chs'), b = $$('.th', s)[ch]; s.scrollTo({ left: b.offsetLeft - s.clientWidth / 2 + b.clientWidth / 2, top: b.offsetTop - s.clientHeight / 2 + b.clientHeight / 2, behavior: 'smooth' });
   $('#cn').textContent = c.n; $('#cd').textContent = c.d; tv.classList.toggle('islive', !!c.live); $('#ld').textContent = c.live ? L.load[0] : L.load[1];
-  const tick = setInterval(() => { p = Math.min(p + 3 + Math.random() * 9, 97); $('#pc').textContent = num(Math.round(p)) + (rtl ? '٪' : '%'); $('#ring').style.setProperty('--p', p); }, 60);
+  const tick = setInterval(() => { p = Math.min(p + 3 + Math.random() * 9, 97); $('#pc').textContent = num(Math.round(p)) + (isFa ? '٪' : '%'); $('#ring').style.setProperty('--p', p); }, 60);
   v.poster = L.a + 'tv/' + c.f + '.jpg'; v.src = src(c); v.load(); if (want) go();
   mini();
   await Promise.all([wait(first ? 1100 : 620), Promise.race([new Promise(r => v.addEventListener('loadeddata', r, { once: true })), wait(6000)])]);

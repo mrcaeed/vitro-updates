@@ -22,6 +22,38 @@ Vitro (ویترو) is a free IPTV player app for Android 6+, Android TV / Google
 - [How to install an IPTV player on Android TV](https://vitroplayer.com/en/guide/android-tv/): Install Vitro on an Android TV or box with a browser or USB stick, then sign in with a 6-digit code.
 - [Xtream or M3U: the difference, and how to add a list](https://vitroplayer.com/en/guide/xtream-m3u/): What Xtream Codes details and M3U links are, and how to add either one to Vitro.
 - [Why does IPTV keep buffering?](https://vitroplayer.com/en/guide/buffering/): Common reasons IPTV stops and buffers, and simple steps for smoother playback on a TV, phone or computer.
+- [Vitro | Android, Android TV ve Windows için akıllı ve ücretsiz IPTV oynatıcı](https://vitroplayer.com/tr/)
+- [Android TV’ye IPTV oynatıcı nasıl kurulur?](https://vitroplayer.com/tr/guide/android-tv/): Vitro’yu tarayıcı ya da USB bellekle Android TV’ye veya kutuya kurun, 6 haneli kodla giriş yapın.
+- [Xtream mi M3U mu: farkı ve liste ekleme](https://vitroplayer.com/tr/guide/xtream-m3u/): Xtream Codes bilgileri ve M3U bağlantısı nedir, ikisi Vitro’ya nasıl eklenir?
+- [IPTV neden donuyor?](https://vitroplayer.com/tr/guide/buffering/): IPTV’nin durmasının ve donmasının yaygın nedenleri, TV, telefon ve bilgisayarda daha akıcı oynatma için basit adımlar.
+- [Vitro | مشغل IPTV ذكي ومجاني لأندرويد وAndroid TV وويندوز](https://vitroplayer.com/ar/)
+- [طريقة تثبيت مشغل IPTV على Android TV](https://vitroplayer.com/ar/guide/android-tv/): ثبّت Vitro على تلفزيون أو جهاز Android TV بالمتصفح أو ذاكرة USB، ثم سجّل الدخول برمز من 6 أرقام.
+- [الفرق بين Xtream وM3U وطريقة إضافة القائمة](https://vitroplayer.com/ar/guide/xtream-m3u/): ما بيانات Xtream Codes وروابط M3U، وكيف تضيف أيًا منهما إلى Vitro.
+- [لماذا يتقطع IPTV؟](https://vitroplayer.com/ar/guide/buffering/): الأسباب الشائعة لتوقف IPTV وتقطعه، وخطوات بسيطة لتشغيل أكثر سلاسة على التلفزيون والهاتف والكمبيوتر.
+- [Vitro | Умный бесплатный IPTV-плеер для Android, Android TV и Windows](https://vitroplayer.com/ru/)
+- [Как установить IPTV-плеер на Android TV](https://vitroplayer.com/ru/guide/android-tv/): Установите Vitro на телевизор или приставку Android TV через браузер или флешку и войдите по коду из 6 цифр.
+- [Xtream или M3U: в чём разница и как добавить список](https://vitroplayer.com/ru/guide/xtream-m3u/): Что такое данные Xtream Codes и ссылки M3U и как добавить их в Vitro.
+- [Почему IPTV тормозит?](https://vitroplayer.com/ru/guide/buffering/): Частые причины остановок IPTV и простые шаги к плавному просмотру на телевизоре, телефоне и компьютере.
+- [Vitro | Reproductor IPTV inteligente y gratis para Android, Android TV y Windows](https://vitroplayer.com/es/)
+- [Cómo instalar un reproductor IPTV en Android TV](https://vitroplayer.com/es/guide/android-tv/): Instala Vitro en un televisor o caja Android TV con el navegador o una memoria USB y entra con un código de 6 dígitos.
+- [Xtream o M3U: diferencias y cómo añadir una lista](https://vitroplayer.com/es/guide/xtream-m3u/): Qué son los datos Xtream Codes y los enlaces M3U, y cómo añadirlos a Vitro.
+- [¿Por qué se corta el IPTV?](https://vitroplayer.com/es/guide/buffering/): Causas habituales de que el IPTV se pare y pasos sencillos para verlo con fluidez en la tele, el móvil o el ordenador.
+- [Vitro | Lecteur IPTV intelligent et gratuit pour Android, Android TV et Windows](https://vitroplayer.com/fr/)
+- [Installer un lecteur IPTV sur Android TV](https://vitroplayer.com/fr/guide/android-tv/): Installez Vitro sur un téléviseur ou un boîtier Android TV avec le navigateur ou une clé USB, puis connectez-vous avec un code à 6 chiffres.
+- [Xtream ou M3U : la différence et l’ajout d’une liste](https://vitroplayer.com/fr/guide/xtream-m3u/): Ce que sont les identifiants Xtream Codes et les liens M3U, et comment les ajouter à Vitro.
+- [Pourquoi l’IPTV se coupe-t-elle ?](https://vitroplayer.com/fr/guide/buffering/): Les causes courantes des coupures IPTV et des gestes simples pour une lecture plus fluide sur télé, téléphone ou ordinateur.
+- [Vitro | Smarter, kostenloser IPTV-Player für Android, Android TV und Windows](https://vitroplayer.com/de/)
+- [IPTV-Player auf Android TV installieren](https://vitroplayer.com/de/guide/android-tv/): Installiere Vitro mit Browser oder USB-Stick auf Android TV und melde dich mit einem 6-stelligen Code an.
+- [Xtream oder M3U: Unterschied und Liste hinzufügen](https://vitroplayer.com/de/guide/xtream-m3u/): Was Xtream-Codes-Daten und M3U-Links sind und wie du beides in Vitro hinzufügst.
+- [Warum ruckelt IPTV?](https://vitroplayer.com/de/guide/buffering/): Häufige Gründe für Aussetzer bei IPTV und einfache Schritte für flüssige Wiedergabe auf TV, Handy und Computer.
+- [Vitro | Lettore IPTV intelligente e gratuito per Android, Android TV e Windows](https://vitroplayer.com/it/)
+- [Come installare un lettore IPTV su Android TV](https://vitroplayer.com/it/guide/android-tv/): Installa Vitro su un televisore o box Android TV con il browser o una chiavetta USB e accedi con un codice di 6 cifre.
+- [Xtream o M3U: differenze e come aggiungere una lista](https://vitroplayer.com/it/guide/xtream-m3u/): Cosa sono i dati Xtream Codes e i link M3U e come aggiungerli a Vitro.
+- [Perché l’IPTV si blocca?](https://vitroplayer.com/it/guide/buffering/): Le cause comuni dei blocchi IPTV e passi semplici per una visione più fluida su TV, telefono e computer.
+- [Vitro | Player IPTV inteligente e grátis para Android, Android TV e Windows](https://vitroplayer.com/pt/)
+- [Como instalar um player IPTV na Android TV](https://vitroplayer.com/pt/guide/android-tv/): Instale o Vitro em uma TV ou aparelho Android TV pelo navegador ou pen drive e entre com um código de 6 números.
+- [Xtream ou M3U: a diferença e como adicionar uma lista](https://vitroplayer.com/pt/guide/xtream-m3u/): O que são os dados Xtream Codes e os links M3U e como adicionar cada um no Vitro.
+- [Por que o IPTV trava?](https://vitroplayer.com/pt/guide/buffering/): Motivos comuns para o IPTV parar e passos simples para assistir sem travar na TV, no celular ou no computador.
 
 ## Downloads
 - Android and Android TV (APK): https://github.com/mrcaeed/vitro-updates/releases/latest/download/Vitro.apk
