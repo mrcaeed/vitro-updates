@@ -84,7 +84,7 @@ def head(t, lang, path, title, desc, up, lds, extra="", kind="website", intro=""
 {alt}<link rel="alternate" hreflang="x-default" href="{SITE}en/{path}">
 <meta name="darkreader-lock">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#070d24">
+<meta name="theme-color" content="#0a1233">
 <meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="Vitro">
 <meta property="og:locale" content="{t["loc"]}">
@@ -121,7 +121,7 @@ GLOBE = '<svg class="glb" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGr
 
 
 def menu(a):
-    return f'<script src="{a}{asset("scene.js")}" defer></script>\n<script src="{a}{asset("menu.js")}" defer></script>\n<script src="{a}{asset("stats.js")}" defer></script>'
+    return f'<script src="{a}{asset("menu.js")}" defer></script>\n<script src="{a}{asset("stats.js")}" defer></script>'
 
 
 def foot(t, lang, home):
@@ -236,7 +236,7 @@ def page(lang):
     feat = f'''<div class="tvw"><div class="halo"></div><div class="screen">{scenes}<div class="zap"></div></div><div class="foot2"></div></div><div class="ir"></div><div class="rc" dir="ltr"><div class="rb"><div class="r1"><button class="pw" data-go="power" aria-label="{e(R[3])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.500 6.500a8 8 0 1 0 11 0" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg></button><em></em>{fb("voice", "mc")}</div><div class="pad"><button data-go="prev" aria-label="{e(R[0])}"></button><button data-go="next" aria-label="{e(R[2])}"></button><button data-go="prev" aria-label="{e(R[0])}"></button><button data-go="next" aria-label="{e(R[2])}"></button>{play}</div><div class="r3">{"".join(fb(x) for x in keys if x != "voice")}</div><b>VITRO</b></div></div>'''
     nh, np, nb = t["naviru"]
     pre = f'<link rel="preload" href="{a}tv/night.jpg" as="image" fetchpriority="high">\n'
-    return head(t, lang, "", t["title"], t["desc"], up, lds, pre, intro=INTRO) + f"""<canvas id="gl" aria-hidden="true"></canvas>
+    return head(t, lang, "", t["title"], t["desc"], up, lds, pre, intro=INTRO) + f"""<div id="bg" aria-hidden="true"></div>
 {top(lang, "", up)}<main>
 <div class="hero w"><div id="stage"><div id="tv" class="load boot" data-q="0"><canvas id="amb" width="16" height="9" aria-hidden="true"></canvas><div class="ply bk b"></div><div class="ply bk a"></div>{"".join(f'<div class="ply edge" style="--i:{i}"></div>' for i in range(8, 0, -1))}
 <div class="fr"><div id="chs" role="group" aria-label="{e(k["chs"])}">{ths}</div><div id="scr"><video id="vid" muted loop playsinline autoplay preload="auto" poster="{a}tv/night.jpg" aria-label="{e(t["ch"][0]["n"])}"></video><div class="inf"><div><strong id="cn">{e(t["ch"][0]["n"])}</strong><small id="cd">{e(t["ch"][0]["d"])}</small></div><span class="tag lv">{e(t["live"])}</span><span class="tag" id="q">240p</span></div><div id="cct"></div><div id="toast" role="status"></div><div class="ldr"><div id="ring"><span id="pc"></span></div><span id="ld"></span></div><div class="bigp g">{use("play")}</div></div></div>
@@ -272,7 +272,7 @@ def guide(lang, key):
            {"@context": "https://schema.org", "@type": "VideoObject", "name": g["h"], "description": g["s"], "inLanguage": lang, "thumbnailUrl": f"{SITE}assets/vid/{key}.jpg", "contentUrl": f"{SITE}assets/vid/{key}.mp4", "uploadDate": "2026-12-30T00:00:00+00:00", "duration": f"PT{round(STEPS[key][-1])}S"},
            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Vitro", "item": SITE + t["path"]}, {"@type": "ListItem", "position": 2, "name": g["h"], "item": SITE + t["path"] + path}]}]
     foots = foot(t, lang, home)
-    return head(t, lang, path, g["h"] + " | Vitro", g["s"], up, lds, kind="article") + f"""<canvas id="gl" aria-hidden="true"></canvas>
+    return head(t, lang, path, g["h"] + " | Vitro", g["s"], up, lds, kind="article") + f"""<div id="bg" aria-hidden="true"></div>
 {top(lang, home + IX, up, path, 3)}<main class="w"><article class="art g"><p class="crumb"><a href="{home}{IX}">Vitro</a> / {e(t["gh"])}</p><h1>{e(g["h"])}</h1><p>{e(g["lead"])}</p>{tutorial(t, lang, key, up + "assets/")}{body}<a class="go" href="{home}{IX}#download">{use("down")}{e(t["dlk"])}</a></article></main>
 {foots}
 <script src="{up}assets/{asset("tutorial.js")}" defer></script>
@@ -308,7 +308,7 @@ if __name__ == "__main__":
         for k in STEPS:
             (OUT / f"assets/vid/{k}.{lang}.vtt").write_text(vtt(t, k))
     (OUT / "assets/icon.svg").write_text(ICON)
-    for f in ("style.css", "app.js", "remote.js", "scenes.js", "orb.js", "stories.js", "voice.js", "tutorial.js", "menu.js", "scene.js", "stats.js", "intro.js", "ic-tv.webp", "ic-phone.webp", "ic-win.webp", "st-tv.webp", "st-list.webp", "st-net.webp"):
+    for f in ("style.css", "app.js", "remote.js", "scenes.js", "orb.js", "stories.js", "voice.js", "tutorial.js", "menu.js", "stats.js", "intro.js", "ic-tv.webp", "ic-phone.webp", "ic-win.webp", "st-tv.webp", "st-list.webp", "st-net.webp"):
         shutil.copy(HERE / f, OUT / "assets" / f)
     (OUT / "assets/style.css").write_text(armour((HERE / "style.css").read_text()))
     if OUT == DOCS:
