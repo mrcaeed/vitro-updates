@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="darkreader-lock"><meta name="theme-color" content="#070b1f">
+<title>آمار ویترو</title>
+<link rel="icon" href="https://vitroplayer.com/assets/icon.svg">
+<style>
+@font-face{font-family:Vz;font-weight:400;src:url(https://vitroplayer.com/assets/vazirmatn-regular.woff2) format("woff2")}
+@font-face{font-family:Vz;font-weight:500 600;src:url(https://vitroplayer.com/assets/vazirmatn-medium.woff2) format("woff2")}
+@font-face{font-family:Vz;font-weight:700 900;src:url(https://vitroplayer.com/assets/vazirmatn-bold.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#070b1f;--card:#0c1230;--line:#222c57;--ink:#eef4ff;--mut:#aebbd8;--s1:#3987e5;--s2:#199e70;--s3:#c98500;--cy:#4fe3ff}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:radial-gradient(70% 420px at 80% 0,#142457,#0000),var(--bg);color:var(--ink);font:400 15px/1.7 Vz,system-ui,sans-serif}
+main,header{width:min(1240px,100% - 32px);margin-inline:auto}h1,h2,h3,p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+header{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;padding:20px 0}header img{width:38px;height:38px}h1{font-size:22px;font-weight:700;margin-inline-end:auto}
+#range{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow-x:auto}#range button{border:0;background:none;border-radius:10px;padding:6px 14px;color:var(--mut);white-space:nowrap}#range button[aria-pressed=true]{background:#23407f;color:#fff}
+.out{border:0;background:none;color:var(--mut);padding:8px}:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:16px}.c{grid-column:span 4;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:1/-1}.c3{grid-column:span 3}
+h2{font-size:20px;font-weight:700;margin:26px 0 12px}h3{font-size:15px;font-weight:600}.sub{color:var(--mut);font-size:13px}
+.big{font-size:38px;font-weight:700;line-height:1.35}.dl{font-size:13px;color:var(--mut)}.dl b{color:var(--ink);font-weight:600}
+.row{display:grid;grid-template-columns:minmax(96px,34%) 1fr auto;gap:12px;align-items:center;padding:4px 0;font-size:14px}.row>span:first-child{unicode-bidi:plaintext;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row i{display:block;height:12px;border-radius:0 0 0 0;background:var(--s1);border-start-end-radius:4px;border-end-end-radius:4px;min-width:2px}.row b{font-weight:600;min-width:28px;text-align:end;white-space:nowrap}.zero i{visibility:hidden}.zero{color:var(--mut)}
+.link>span:first-child{direction:ltr}.link{grid-template-columns:minmax(96px,62%) 1fr auto}
+.more{border:0;background:none;color:var(--cy);padding:6px 0 0;font-size:13px}.none{color:var(--mut);padding:10px 0;font-size:14px}
+svg{display:block;width:100%;direction:ltr;overflow:visible}svg text{fill:var(--mut);font:12px Vz,sans-serif}.gl{stroke:#1c2549}.col{fill:var(--s1)}.hit{fill:transparent}.hit:hover+.col,.on{filter:brightness(1.25)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut)}.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--k);margin-inline-end:6px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#1a2450;border:1px solid #3b4a8a;border-radius:10px;padding:7px 12px;font-size:13px;opacity:0;white-space:nowrap}#tip.on{opacity:1}
+.dev{display:grid;gap:2px}.dev .n{font-size:28px;font-weight:700;line-height:1.4}.kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14px;color:var(--mut)}.kv b{color:var(--ink);font-weight:600}.k{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:8px}
+.note{border:1px solid #3a4c93;background:#111a44;border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px;white-space:nowrap}th{font-weight:500;color:var(--mut);text-align:start;padding:6px 10px}td{padding:7px 10px;border-top:1px solid #1a2348}td.l{direction:ltr;text-align:end}
+footer{width:min(1240px,100% - 32px);margin:24px auto 50px;color:var(--mut);font-size:13px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}.live b{color:var(--ink)}.live::before{content:"";width:9px;height:9px;border-radius:50%;background:#2ec27e}
+@media(max-width:900px){.c,.c6,.c8{grid-column:1/-1}.c3{grid-column:span 6}.big{font-size:30px}.c3.c{padding:14px 16px}.c3:has(.row,.none){grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><img src="https://vitroplayer.com/assets/icon.svg" alt=""><h1>آمار ویترو</h1><span class="live" id="live" role="status">…</span><div id="range" role="group" aria-label="بازهٔ زمانی"></div><form method="post" action="/logout"><button class="out">خروج</button></form></header>
+<main id="m"><p class="none">در حال گرفتن آمار…</p></main>
+<footer id="f"></footer><div id="tip" role="tooltip"></div>
+<script>
+const $ = s => document.querySelector(s), E = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), N = n => Number(n || 0).toLocaleString('fa-IR'), P = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const RANGES = [['today', 'امروز'], ['yesterday', 'دیروز'], ['7', '۷ روز'], ['30', '۳۰ روز'], ['90', '۹۰ روز'], ['365', 'یک سال']];
+const SRC = { direct: 'مستقیم یا نامشخص', chatgpt: 'ChatGPT', google: 'گوگل', bing: 'بینگ', gemini: 'Gemini', claude: 'Claude', perplexity: 'Perplexity', copilot: 'Copilot', deepseek: 'DeepSeek', grok: 'Grok', duckduckgo: 'DuckDuckGo', yandex: 'یاندکس', yahoo: 'یاهو', telegram: 'تلگرام', instagram: 'اینستاگرام', whatsapp: 'واتساپ', youtube: 'یوتیوب', x: 'ایکس (توییتر)', facebook: 'فیسبوک', reddit: 'ردیت', github: 'گیت‌هاب', naviru: 'سایت Naviru' };
+const DEV = { phone: 'گوشی', desktop: 'کامپیوتر', tv: 'تلویزیون', tablet: 'تبلت' }, APP = { tv: 'اندروید تی‌وی', phone: 'گوشی اندروید', desktop: 'ویندوز' }, KEY = { tv: 'var(--s1)', phone: 'var(--s2)', desktop: 'var(--s3)' };
+const GOT = { tv: 'تلویزیون', phone: 'گوشی اندروید', win: 'ویندوز', apk: 'اندروید (گوشی یا تلویزیون)' }, LANG = { fa: 'فارسی', en: 'انگلیسی' };
+const reg = new Intl.DisplayNames('fa', { type: 'region' }), land = c => { try { return c && c !== 'XX' && c !== 'T1' ? reg.of(c) : c === 'T1' ? 'شبکهٔ Tor' : 'نامشخص'; } catch { return c; } };
+const date = (d, o = { day: 'numeric', month: 'long' }) => new Date(d + 'T12:00:00Z').toLocaleDateString('fa-IR-u-ca-persian', { ...o, timeZone: 'UTC' }), time = t => new Date(t).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tehran' });
+const sum = (a, f = x => x.n) => a.reduce((s, x) => s + (f(x) || 0), 0), path = p => ({ '/': 'صفحهٔ اصلی فارسی', '/en/': 'صفحهٔ اصلی انگلیسی' })[p] || p;
+let S, range = '30', openLists = new Set();
+try { range = localStorage.range || range; } catch {}
+
+const card = (cls, title, sub, body) => `<section class="c ${cls}"><h3>${title}</h3>${sub ? `<p class="sub">${sub}</p>` : ''}${body}</section>`;
+function list(id, rows, name, none = 'در این بازه چیزی ثبت نشده.', cls = '') { // horizontal bars: one hue, value at the tip
+  if (!rows.length) return `<p class="none">${none}</p>`;
+  const max = Math.max(1, ...rows.map(r => r.n)), all = sum(rows), show = openLists.has(id) ? rows : rows.slice(0, 8);
+  return show.map(r => `<div class="row ${cls} ${r.n ? '' : 'zero'}" data-tip="${E(name(r.k))}: ${N(r.n)}${all ? ` (${N(Math.round(r.n / all * 100))}٪)` : ''}"><span title="${E(name(r.k))}">${E(name(r.k))}</span><i style="width:${r.n / max * 100}%"></i><b>${N(r.n)}</b></div>`).join('') + (rows.length > 8 ? `<button class="more" data-more="${id}">${openLists.has(id) ? 'کمتر' : `همه (${N(rows.length)})`}</button>` : '');
+}
+const nice = m => { const p = 10 ** Math.floor(Math.log10(Math.max(1, m))); return [1, 2, 4, 5, 10].map(k => k * p).find(x => x >= m) || 10 * p; };
+const round = (x, y, w, h) => { const r = Math.min(4, w / 2, h); return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`; };
+function columns(data, H = 210) { // data: [{x, tip, parts:[[n, color]]}], stacked
+  const W = Math.max(300, Math.min(1180, innerWidth - 74)), L = 34, B = 24, T = 12, tot = data.map(d => sum(d.parts, p => p[0])), top = Math.max(4, nice(Math.max(...tot))), w = (W - L) / data.length, bw = Math.max(2, Math.min(24, w * .66)), h = v => v / top * (H - B - T), step = Math.ceil(data.length / Math.max(3, Math.floor((W - L) / 74)));
+  const grid = [0, .5, 1].map(k => `<line class="gl" x1="${L}" x2="${W}" y1="${H - B - h(top * k)}" y2="${H - B - h(top * k)}"/><text x="${L - 8}" y="${H - B - h(top * k) + 4}" text-anchor="end">${N(top * k)}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${E(data.map(d => d.tip.replace(/<[^>]+>/g, ' ')).join('؛ '))}">${grid}${data.map((d, i) => { const x = L + w * i + (w - bw) / 2; let y = H - B; const ps = d.parts.filter(p => p[0]); return ps.map((p, j) => { const ph = Math.max(2, h(p[0]) - (j ? 2 : 0)); y -= h(p[0]); return j === ps.length - 1 ? `<path d="${round(x, y, bw, ph)}" fill="${p[1]}"/>` : `<rect x="${x}" y="${y}" width="${bw}" height="${ph}" fill="${p[1]}"/>`; }).join('') + ((data.length - 1 - i) % step === 0 ? `<text x="${x + bw / 2}" y="${H - 5}" text-anchor="middle">${E(d.x)}</text>` : '') + `<rect class="hit" x="${L + w * i}" y="0" width="${w}" height="${H - B}" data-tip="${E(d.tip)}"/>`; }).join('')}</svg>`;
+}
+const days = (from, to) => { const o = []; for (let t = Date.parse(from + 'T12:00Z'); t <= Date.parse(to + 'T12:00Z'); t += 864e5) o.push(new Date(t).toISOString().slice(0, 10)); return o; };
+
+function draw() {
+  const s = S, inR = x => x.day >= s.from && x.day <= s.to, on = (a, d) => a.filter(x => x.day === d), name = RANGES.find(r => r[0] === range)[1], since = s.kv.find(x => x.k === 'since')?.v || s.today;
+  const v = Object.fromEntries(s.daily.map(x => [x.day, x])), g = d => v[d] || { n: 0, v: 0 }, got = d => sum(on(s.clicks, d)), use = d => sum(on(s.appDaily, d));
+  // the chart never shows less than a week, and never days before counting began
+  let first = s.to === s.from ? days(s.today, s.today)[0] : s.from; if (s.to === s.from) first = new Date(Date.parse(s.today + 'T12:00Z') - 29 * 864e5).toISOString().slice(0, 10);
+  if (first < since) first = since; const week = new Date(Date.parse(s.today + 'T12:00Z') - 6 * 864e5).toISOString().slice(0, 10); if (first > week) first = week;
+  const axis = days(first, s.today), src = [...s.src]; for (const k of ['chatgpt', 'google', 'telegram', 'direct']) if (!src.some(x => x.k === k)) src.push({ k, n: 0 });
+  const gh = Object.fromEntries(['Vitro.apk', 'Vitro-Setup.exe'].map(a => [a, sum(s.gh.filter(x => x.k === a))])), ghR = a => sum(s.gh.filter(x => x.k === a && x.day !== 'before' && inR(x)));
+  const what = {}; s.clicks.filter(inR).forEach(x => what[x.k] = (what[x.k] || 0) + x.n); const W = Object.entries(what).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n);
+  const hrs = d => { const o = Array(24).fill(0); on(s.hours, d).forEach(x => o[x.h] = x.n); return o; }, hd = range === 'yesterday' ? s.yest : s.today, hr = hrs(hd);
+  const anyApp = s.devices.length, L = window.now || { app: [] }, ap = k => L.app.find(x => x.k === k) || { n: 0, w: 0 }, au = k => s.appUsers.find(x => x.k === k) || { n: 0, m: 0 }, dv = k => s.devices.find(x => x.k === k) || { n: 0, f: 0 };
+  const nowH = +new Date(s.at + 126e5).toISOString().slice(11, 13), soFar = sum(hrs(s.yest).slice(0, nowH + 1).map(n => ({ n })));
+  $('#m').innerHTML = `
+<div class="grid">
+${card('c3', 'بازدیدکننده‌های امروز', '', `<div class="big">${N(g(s.today).n)}</div><p class="dl">دیروز <b>${N(g(s.yest).n)}</b>، تا این ساعت <b>${N(soFar)}</b></p>`)}
+${card('c3', 'بازدیدکننده‌های دیروز', '', `<div class="big">${N(g(s.yest).n)}</div><p class="dl"><b>${N(g(s.yest).v)}</b> صفحه دیدند</p>`)}
+${card('c3', 'دانلود از سایت، امروز', '', `<div class="big">${N(got(s.today))}</div><p class="dl">دیروز <b>${N(got(s.yest))}</b></p>`)}
+${card('c3', 'کاربرهای برنامه، امروز', '', `<div class="big">${anyApp ? N(use(s.today)) : '—'}</div><p class="dl">${anyApp ? `دیروز <b>${N(use(s.yest))}</b>` : 'با نسخهٔ بعدی برنامه شروع می‌شود'}</p>`)}
+${card('c12', 'بازدیدکنندهٔ هر روز', 'هر نفر در هر روز یک بار شمرده می‌شود', columns(axis.map(d => ({ x: date(d, { day: 'numeric', month: 'short' }), tip: `${date(d, { weekday: 'long', day: 'numeric', month: 'long' })}: ${N(g(d).n)} نفر، ${N(g(d).v)} صفحه`, parts: [[g(d).n, 'var(--s1)']] }))))}
+</div>
+<h2>از کجا آمدند (${name})</h2><div class="grid">
+${card('c6', 'منبع ورود', 'گوگل، ChatGPT، تلگرام و بقیه', list('src', src, k => SRC[k] || k))}
+${card('c6', 'لینک دقیق', 'صفحه‌ای که لینک سایت در آن بوده', list('ref', s.ref, k => k, 'هنوز کسی از یک لینک مشخص نیامده.', 'link'))}
+${card('', 'کشور', 'با فیلترشکن، کشور سرور آن دیده می‌شود', list('country', s.country, land))}
+${card('', 'شهر', 'تقریبی', list('city', s.city, k => k.split('|')[0] + '، ' + land(k.split('|')[1])))}
+${card('', 'صفحه‌های دیده‌شده', 'تعداد بازدید', list('pages', s.pages, path))}
+</div>
+<h2>با چه دستگاهی سایت را دیدند (${name})</h2><div class="grid">
+${card('c3', 'دستگاه', '', list('dev', s.dev, k => DEV[k] || k))}${card('c3', 'سیستم‌عامل', '', list('os', s.os, k => k === 'other' ? 'بقیه' : k))}${card('c3', 'مرورگر', '', list('br', s.br, k => k === 'other' ? 'بقیه' : k))}${card('c3', 'زبان سایت', '', list('lang', s.lang, k => LANG[k] || k))}
+${card('c12', `ساعت‌های ورود، ${range === 'yesterday' ? 'دیروز' : 'امروز'}`, 'به وقت تهران', columns(hr.map((n, h) => ({ x: P(h), tip: `ساعت ${P(h)} تا ${P(h + 1)}: ${N(n)} نفر`, parts: [[n, 'var(--s1)']] })), 170))}
+</div>
+<h2>دانلود (${name})</h2><div class="grid">
+${card('', 'کدام دکمه را زدند', 'نفرهایی که در سایت روی دانلود زدند', list('what', W, k => GOT[k] || k, 'هنوز کسی در این بازه دکمهٔ دانلود را نزده.'))}
+${card('', 'دانلودکننده‌ها از کجا آمده بودند', '', list('clickSrc', s.clickSrc, k => SRC[k] || k, 'هنوز کسی در این بازه دکمهٔ دانلود را نزده.'))}
+${card('', 'شمارش خود GitHub', 'همهٔ دانلودهای فایل، حتی بیرون از سایت و ربات‌ها', `<div class="kv" style="margin-top:8px"><span>اندروید، در این بازه</span><b>${N(ghR('Vitro.apk'))}</b><span>اندروید، از اول</span><b>${N(gh['Vitro.apk'])}</b><span>ویندوز، در این بازه</span><b>${N(ghR('Vitro-Setup.exe'))}</b><span>ویندوز، از اول</span><b>${N(gh['Vitro-Setup.exe'])}</b></div>`)}
+</div>
+<h2>داخل برنامه (${name})</h2>
+${anyApp ? '' : `<p class="note">شمارش داخل برنامه با اولین نسخه‌ای شروع می‌شود که این قابلیت را دارد. تا آن موقع این بخش صفر است.</p>`}
+<div class="grid">
+${['tv', 'phone', 'desktop'].map(k => `<section class="c dev"><h3><span class="k" style="background:${KEY[k]}"></span>${APP[k]}</h3><div class="n">${N(au(k).n)} <span class="sub">کاربر</span></div><div class="kv"><span>الان باز است</span><b>${N(ap(k).n)}</b><span>الان در حال تماشا</span><b>${N(ap(k).w)}</b><span>ساعت تماشا</span><b>${N(Math.round(au(k).m / 6) / 10)}</b><span>نصب تازه</span><b>${N(sum(s.installs.filter(x => x.k === k && inR(x))))}</b><span>همهٔ دستگاه‌ها تا امروز</span><b>${N(dv(k).n)}</b></div></section>`).join('')}
+${anyApp ? card('c12', 'کاربر برنامه در هر روز', '', `<div class="lg">${Object.keys(APP).map(k => `<span style="--k:${KEY[k]}">${APP[k]}</span>`).join('')}</div>` + columns(axis.map(d => { const q = k => on(s.appDaily, d).find(x => x.k === k)?.n || 0; return { x: date(d, { day: 'numeric', month: 'short' }), tip: `${date(d)}: ` + Object.keys(APP).map(k => `${APP[k]} ${N(q(k))}`).join('، '), parts: Object.keys(APP).map(k => [q(k), KEY[k]]) }; }))) + card('c6', 'نسخهٔ برنامه', '۷ روز اخیر', list('ver', s.appVer, k => P(k))) + card('c6', 'کشور کاربرها', '', list('ac', s.appCountry, land)) : ''}
+${s.sync ? card('c12', 'اکانت‌های فعال از روی همگام‌سازی', 'همین الان هم کار می‌کند، ولی دستگاه را نشان نمی‌دهد. فقط اکانت‌هایی را می‌شمارد که چیزی در آن‌ها عوض شده، مثل تماشا یا علاقه‌مندی.', `<div class="kv" style="margin-top:8px;max-width:420px"><span>در ۲۴ ساعت اخیر</span><b>${N(s.sync.d1)}</b><span>در ۷ روز اخیر</span><b>${N(s.sync.d7)}</b><span>همهٔ اکانت‌ها تا امروز</span><b>${N(s.sync.total)}</b></div>`) : ''}
+</div>
+<h2>آخرین بازدیدها</h2><section class="c c12"><div class="tw">${s.last.length ? `<table><thead><tr><th>زمان</th><th>از کجا</th><th>لینک</th><th>کشور و شهر</th><th>دستگاه</th><th>صفحهٔ ورود</th><th>تعداد صفحه</th><th>دانلود</th></tr></thead><tbody>${s.last.map(x => `<tr><td>${time(x.t)}</td><td>${E(SRC[x.src] || x.src)}</td><td class="l">${E((x.ref || '').slice(0, 40))}</td><td>${E(land(x.country))}${x.city ? '، ' + E(x.city) : ''}</td><td>${E(DEV[x.dev] || x.dev)}، ${E(x.os)}، ${E(x.br)}</td><td>${E(path(x.page))}</td><td>${N(x.views)}</td><td>${E((x.got || '').split(',').filter(Boolean).map(k => GOT[k] || k).join('، '))}</td></tr>`).join('')}</tbody></table>` : '<p class="none">هنوز بازدیدی ثبت نشده.</p>'}</div></section>`;
+  const a = s.kv.find(x => x.k === 'gh_at');
+  $('#f').textContent = `شمارش از ${date(since)} شروع شده. به‌روزرسانی: ${time(s.at)}${a ? `، GitHub: ${time(+a.v)}` : ''}. بازدیدهای خودت از این مرورگر و ربات‌ها شمرده نمی‌شوند.`;
+}
+const get = async p => { const r = await fetch(p); if (r.status === 401) { location.reload(); throw 0; } if (!r.ok) throw new Error(r.status); return r.json(); };
+async function load() { try { S = await get('/api/stats?range=' + range); draw(); } catch (e) { if (e && !S) $('#m').innerHTML = '<p class="none">آمار گرفته نشد. صفحه را دوباره باز کن.</p>'; } }
+async function pulse() { try { const n = window.now = await get('/api/live'); $('#live').innerHTML = `<span>الان <b>${N(n.site)}</b> نفر در سایت${n.app.length ? ` و <b>${N(sum(n.app, x => x.w))}</b> دستگاه در حال تماشا` : ''}</span>`; } catch {} }
+const tabs = () => $('#range').innerHTML = RANGES.map(r => `<button data-r="${r[0]}" aria-pressed="${r[0] === range}">${r[1]}</button>`).join('');
+document.addEventListener('click', e => { const b = e.target.closest('[data-r]'), m = e.target.closest('[data-more]'); if (b) { range = b.dataset.r; try { localStorage.range = range; } catch {} tabs(); load(); } if (m) { const k = m.dataset.more; openLists.has(k) ? openLists.delete(k) : openLists.add(k); draw(); } });
+const tip = $('#tip'); document.addEventListener('pointermove', e => { const t = e.target.closest && e.target.closest('[data-tip]'); tip.classList.toggle('on', !!t); if (t) { tip.textContent = t.dataset.tip; const w = tip.offsetWidth; tip.style.left = Math.min(innerWidth - w - 8, Math.max(8, e.clientX - w / 2)) + 'px'; tip.style.top = Math.max(8, e.clientY - 48) + 'px'; } });
+let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => S && draw(), 200); });
+tabs(); pulse().then(load); setInterval(() => document.hidden || pulse(), 60e3); setInterval(() => document.hidden || load(), 600e3);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { pulse(); if (S && Date.now() - S.at > 300e3) load(); } });
+</script>
+</body>
+</html>

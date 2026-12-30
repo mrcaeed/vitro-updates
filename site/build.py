@@ -90,7 +90,7 @@ def top(t, home, other, at=None):
 
 
 def menu(a):
-    return f'<script src="{a}{asset("scene.js")}" defer></script>\n<script src="{a}{asset("menu.js")}" defer></script>'
+    return f'<script src="{a}{asset("scene.js")}" defer></script>\n<script src="{a}{asset("menu.js")}" defer></script>\n<script src="{a}{asset("stats.js")}" defer></script>'
 
 
 def foot(t, lang, home):
@@ -121,7 +121,7 @@ def page(lang):
     btn = lambda act, ic, lab, c="", pid="", p=False: f'<button class="b {c}"{pid} data-act="{act}" aria-label="{e(lab)}" title="{e(lab)}"{" aria-pressed=false" if p else ""}>{use(ic)}</button>'
     ths = "".join(f'<button class="th" data-i="{i}" aria-label="{e(c["n"])}"><img src="{a}tv/{f}-s.jpg" alt="" width="320" height="180"></button>' for i, (c, f) in enumerate(zip(t["ch"], CLIPS)))
     dls = "".join(f'<a class="d g" data-dev="{d}" href="{dl(d)}"><span class="ic">{use(ICONS[d])}</span><span><strong>{e(x[0])}</strong><small>{e(x[1])}</small></span>{use("down")}</a>' for d, x in t["dls"].items())
-    gets = "".join(f'<div class="g rv"><span class="big">{use(ICONS[d])}</span><h3>{e(x["h"])}</h3><p>{e(x["p"])}</p><ol>{"".join(f"<li>{e(s)}</li>" for s in x["s"])}</ol><a class="go" href="{dl(d)}">{use("down")}{e(x["b"])}</a></div>' for d, x in t["get"].items())
+    gets = "".join(f'<div class="g rv"><span class="big">{use(ICONS[d])}</span><h3>{e(x["h"])}</h3><p>{e(x["p"])}</p><ol>{"".join(f"<li>{e(s)}</li>" for s in x["s"])}</ol><a class="go" data-get="{d}" href="{dl(d)}">{use("down")}{e(x["b"])}</a></div>' for d, x in t["get"].items())
     faq = "".join(f'<details class="g"><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in t["faq"])
     gds = "".join(f'<a class="gd g rv" href="guide/{g}/{IX}">{use(x["i"])}<h3>{e(x["h"])}</h3><p>{e(x["s"])}</p></a>' for g, x in t["guides"].items())
     card = lambda key, demo, c="": f'<article class="card g rv {c}"><h3>{e(F[key][0])}</h3><p>{e(F[key][1])}</p><div class="demo">{demo}</div></article>'
@@ -202,7 +202,7 @@ if __name__ == "__main__":
             (p / "index.html").write_text(text)
             urls.append((path, SITE + t["path"] + path))
     (OUT / "assets/icon.svg").write_text(ICON)
-    for f in ("style.css", "app.js", "menu.js", "scene.js"):
+    for f in ("style.css", "app.js", "menu.js", "scene.js", "stats.js"):
         shutil.copy(HERE / f, OUT / "assets" / f)
     if OUT == DOCS:
         (OUT / ".nojekyll").touch()
