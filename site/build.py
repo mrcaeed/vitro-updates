@@ -156,9 +156,9 @@ def stories(t, a):
     """The guides as story cards: one page per section, showing its heading and first lines."""
     first = lambda b: b[0][0] if isinstance(b[0], list) else b[0]
     cards = ""
-    for (g, x), pic in zip(t["guides"].items(), ("night", "desert", "space")):
-        pages = "".join(f'<div class="q4p"><small>{fa(t, str(i + 1))}</small><h4>{e(h)}</h4><p>{e(first(b))}</p></div>' for i, (h, b) in enumerate(x["body"]))
-        cards += f'''<div class="q4c" data-g="{g}"><img src="{a}tv/{pic}.jpg" alt="" loading="lazy"><div class="q4b">{"<i><u></u></i>" * len(x["body"])}</div><div class="q4h"><span>{use(x["i"])}</span><b>{e(x["h"])}</b></div>{pages}<a class="go qgo" href="guide/{g}/{IX}">{use("play")}<span>{e(t["gb"][0])}</span></a></div>'''
+    for (g, x), pic in zip(t["guides"].items(), ("tv", "list", "net")):
+        pages = "".join(f'<div class="q4p"><h4><small>{fa(t, str(i + 1))}</small>{e(h)}</h4><p>{e(first(b))}</p></div>' for i, (h, b) in enumerate(x["body"]))
+        cards += f'''<div class="q4c k-{pic}" data-g="{g}"><div class="q4n"><i class="q4a"></i><i class="q4a b"></i><i class="q4r"></i><div class="q4o"><img src="{a}{asset("st-" + pic + ".webp")}" alt="" loading="lazy" width="230"></div><i class="q4w"></i><div class="q4b">{"<i><u></u></i>" * len(x["body"])}</div><div class="q4h"><span>{use(x["i"])}</span><b>{e(x["h"])}</b></div><strong class="q4k">{e(x["h"])}</strong>{pages}<a class="go qgo" href="guide/{g}/{IX}">{use("play")}<span>{e(t["gb"][0])}</span></a></div></div>'''
     return f'<div class="qg q4">{cards}</div>'
 
 
@@ -259,7 +259,7 @@ if __name__ == "__main__":
             (p / "index.html").write_text(text)
             urls.append((path, SITE + t["path"] + path))
     (OUT / "assets/icon.svg").write_text(ICON)
-    for f in ("style.css", "app.js", "remote.js", "scenes.js", "orb.js", "stories.js", "menu.js", "scene.js", "stats.js", "intro.js", "ic-tv.webp", "ic-phone.webp", "ic-win.webp"):
+    for f in ("style.css", "app.js", "remote.js", "scenes.js", "orb.js", "stories.js", "menu.js", "scene.js", "stats.js", "intro.js", "ic-tv.webp", "ic-phone.webp", "ic-win.webp", "st-tv.webp", "st-list.webp", "st-net.webp"):
         shutil.copy(HERE / f, OUT / "assets" / f)
     (OUT / "assets/style.css").write_text(armour((HERE / "style.css").read_text()))
     if OUT == DOCS:
