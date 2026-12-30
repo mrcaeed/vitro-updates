@@ -47,7 +47,7 @@ function ribbons(cv) {
   // height, phase, speed, depth / wave size, wave rate, twist, width, opacity
   const R = [[1.7, .3, 1, -1.6, .9, 1, .9, 2.1, 1], [.5, 2.4, .8, -2.6, 1.2, .8, -.7, 2.6, .75], [2.3, 4.1, 1.2, -3.4, .8, 1.3, 1.1, 1.7, .7], [-1.5, 5.2, .9, -.6, .5, .9, .6, 1.3, .8], [-.4, 1.2, 1.1, -3.8, 1.5, .7, -1, 2.3, .6]];
   let q = innerWidth < 700 ? 1.25 : 1.4, W, H;
-  const size = () => { const d = Math.min(devicePixelRatio || 1, q); W = cv.width = Math.round(cv.clientWidth * d); H = cv.height = Math.round(cv.clientHeight * d); };
+  const size = () => { const d = Math.min(devicePixelRatio || 1, q, Math.sqrt(1.6e6 / Math.max(1, cv.clientWidth * cv.clientHeight))); W = cv.width = Math.round(cv.clientWidth * d); H = cv.height = Math.round(cv.clientHeight * d); };
   addEventListener('resize', size); size();
   let slow = 0, last = 0;
   return (t, sc) => {
@@ -123,25 +123,27 @@ document.addEventListener('keydown', e => { if (e.target.closest('input,a,button
   const k = { ' ': 'play', k: 'play', n: 'next', p: 'prev', f: 'fs', c: 'cc', ArrowRight: 'next', ArrowLeft: 'prev' }[e.key]; if (k) { e.preventDefault(); act[k]($(`[data-act=${k}]`)); } });
 
 /* ---------- light, tilt and scroll ---------- */
-const amb = $('#amb').getContext('2d', { willReadFrequently: true }), ref = $('#ref').getContext('2d'), px = $('#px'), pxc = px.getContext('2d');
-let spd = 80;
+const amb = $('#amb').getContext('2d'), eye = Object.assign(document.createElement('canvas'), { width: 8, height: 5 }).getContext('2d', { willReadFrequently: true }), ref = $('#ref').getContext('2d'), px = $('#px'), pxc = px.getContext('2d');
+let spd = 80, looks = 0, goal = tint.slice();
 function light() {
-  if (v.readyState < 2) return; amb.drawImage(v, 0, 0, 16, 9); ref.drawImage(v, 0, 0, 96, 54);
-  try { const d = amb.getImageData(0, 0, 16, 9).data; let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } const m = Math.max(r, g, b, 1), k = Math.min(1, m / 144 / 110); tint = [r, g, b].map((x, i) => lerp(tint[i], x / m * k, .12)); } catch (e) {}
+  if (v.readyState < 2) return; amb.drawImage(v, 0, 0, 16, 9); ref.drawImage(v, 0, 0, 96, 54); tint = tint.map((x, i) => lerp(x, goal[i], .12));
+  if (looks++ % 12) return; // reading pixels back stalls the graphics card, so do it about once a second
+  try { eye.drawImage(v, 0, 0, 8, 5); const d = eye.getImageData(0, 0, 8, 5).data; let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } const m = Math.max(r, g, b, 1), k = Math.min(1, m / 40 / 110); goal = [r, g, b].map(x => x / m * k); } catch (e) {}
 }
 function pixel() { if (v.readyState < 2) return; const w = Math.round(14 + Math.pow(spd / 100, 2) * 466), h = Math.round(w * 9 / 16); if (px.width !== w) { px.width = w; px.height = h; } pxc.drawImage(v, 0, 0, w, h); }
 const rg = $('#spd'); function spdSet() { spd = +rg.value; rg.style.setProperty('--v', spd + '%'); $('#spq').textContent = Q[spd < 25 ? 0 : spd < 50 ? 1 : spd < 75 ? 2 : 3]; $('#spm').textContent = num((spd / 100 * 9.6 + .4).toFixed(1)) + ' ' + L.mbps; pixel(); }
 rg.addEventListener('input', spdSet); spdSet();
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
 if (matchMedia('(hover:hover)').matches) $$('.card').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px'); }));
-let seen = true, pxSeen = false; const io = new IntersectionObserver(es => es.forEach(e => { if (e.target === stage) { seen = e.isIntersecting; if (want) { if (seen || pxSeen) v.play().catch(() => {}); if (!seen) pv.pause(); else if (pip) pv.play().catch(() => {}); } } else if (e.target === px) { pxSeen = e.isIntersecting; if (pxSeen && want) v.play().catch(() => {}); } else if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } if (want && !seen && !pxSeen) v.pause(); }), { threshold: .12 });
-[stage, px, ...$$('.rv')].forEach(e => io.observe(e));
+let seen = true, pxSeen = false; const io = new IntersectionObserver(es => es.forEach(e => { if (e.target === stage) { seen = e.isIntersecting; if (want) { if (seen || pxSeen) v.play().catch(() => {}); if (!seen) pv.pause(); else if (pip) pv.play().catch(() => {}); } } else if (e.target === px) { pxSeen = e.isIntersecting; if (pxSeen && want) v.play().catch(() => {}); } if (want && !seen && !pxSeen) v.pause(); }), { threshold: [0, .12], rootMargin: '45% 0px' });
+[stage, px].forEach(e => io.observe(e));
+const shown = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); shown.unobserve(e.target); } }), { threshold: .12 }); $$('.rv').forEach(e => shown.observe(e));
 const draw = ribbons($('#gl')); if (!draw) D.classList.add('nogl');
 let f = 0, st = performance.now(), sc = 0;
-const vh = () => innerHeight || 1;
+const vh = () => innerHeight || 1, was = {}, css = (n, x) => { if (was[n] !== x) tv.style.setProperty(n, was[n] = x); };
 function frame() {
   f++; const t = still ? 8 : (performance.now() - st) / 1000 + 8; tx = lerp(tx, mx, .06); ty = lerp(ty, my, .06); sc = lerp(sc, scrollY / vh(), .14);
-  if (seen) { const k = clamp(sc * 1.15), sway = still ? 0 : Math.sin(t * .5) * 1.2; tv.style.setProperty('--ry', (tx * 5 + sway) + 'deg'); tv.style.setProperty('--rx', (-ty * 3.5 + k * 16) + 'deg'); tv.style.setProperty('--ex', k.toFixed(3)); if (f % 4 === 0) light(); }
+  if (seen) { const k = clamp(sc * 1.15), sway = still ? 0 : Math.sin(t * .5) * 1.2; css('--ry', (tx * 5 + sway).toFixed(2) + 'deg'); css('--rx', (-ty * 3.5 + k * 16).toFixed(2) + 'deg'); css('--ex', k.toFixed(3)); if (f % 4 === 0) light(); }
   if (pxSeen && f % 3 === 0) pixel();
   if (draw && !document.hidden) draw(t, Math.min(sc, 3) * .45);
   if (!still) requestAnimationFrame(frame);
