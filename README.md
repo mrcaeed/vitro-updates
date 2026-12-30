@@ -21,6 +21,6 @@ Edit the json files right here on github.com (pencil icon → Commit). Apps pick
 
 ## Website
 
-`docs/` is the website (Persian at `/`, English at `/en/`), served by GitHub Pages. Do not edit it directly: change the texts in `site/texts.py`, then run `python3 site/build.py`.
+`docs/` is the website (Persian at `/`, nine more languages at `/en/`, `/tr/` ...), served by GitHub Pages. Do not edit it directly: change the texts in `site/texts.py` (Persian, English) and `site/lang_*.py`, then run `python3 site/build.py`.
 The football on the television is free-licence Mixkit footage (`site/media.sh` rebuilds it); the film and series clips are our own 3D scenes.
 The download buttons point at the newest release, which `.github/workflows/release.yml` makes from every new `update.json`.
