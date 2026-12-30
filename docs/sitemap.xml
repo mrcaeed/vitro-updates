@@ -1,2 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://vitroplayer.com/</loc></url><url><loc>https://vitroplayer.com/en/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>https://vitroplayer.com/</loc><xhtml:link rel="alternate" hreflang="fa" href="https://vitroplayer.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://vitroplayer.com/en/"/></url>
+<url><loc>https://vitroplayer.com/guide/android-tv/</loc><xhtml:link rel="alternate" hreflang="fa" href="https://vitroplayer.com/guide/android-tv/"/><xhtml:link rel="alternate" hreflang="en" href="https://vitroplayer.com/en/guide/android-tv/"/></url>
+<url><loc>https://vitroplayer.com/guide/xtream-m3u/</loc><xhtml:link rel="alternate" hreflang="fa" href="https://vitroplayer.com/guide/xtream-m3u/"/><xhtml:link rel="alternate" hreflang="en" href="https://vitroplayer.com/en/guide/xtream-m3u/"/></url>
+<url><loc>https://vitroplayer.com/guide/buffering/</loc><xhtml:link rel="alternate" hreflang="fa" href="https://vitroplayer.com/guide/buffering/"/><xhtml:link rel="alternate" hreflang="en" href="https://vitroplayer.com/en/guide/buffering/"/></url>
+<url><loc>https://vitroplayer.com/en/</loc><xhtml:link rel="alternate" hreflang="fa" href="https://vitroplayer.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://vitroplayer.com/en/"/></url>
+<url><loc>https://vitroplayer.com/en/guide/android-tv/</loc><xhtml:link rel="alternate" hreflang="fa" href="https://vitroplayer.com/guide/android-tv/"/><xhtml:link rel="alternate" hreflang="en" href="https://vitroplayer.com/en/guide/android-tv/"/></url>
+<url><loc>https://vitroplayer.com/en/guide/xtream-m3u/</loc><xhtml:link rel="alternate" hreflang="fa" href="https://vitroplayer.com/guide/xtream-m3u/"/><xhtml:link rel="alternate" hreflang="en" href="https://vitroplayer.com/en/guide/xtream-m3u/"/></url>
+<url><loc>https://vitroplayer.com/en/guide/buffering/</loc><xhtml:link rel="alternate" hreflang="fa" href="https://vitroplayer.com/guide/buffering/"/><xhtml:link rel="alternate" hreflang="en" href="https://vitroplayer.com/en/guide/buffering/"/></url>
+</urlset>
