@@ -44,7 +44,11 @@ def fa(t, x):
     return str(x).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")) if t["dir"] == "rtl" else str(x)
 
 
-def head(t, lang, path, title, desc, up, lds, extra="", kind="website"):
+# once per visit, only at the top of the front page, never for people who ask for less motion
+INTRO = ';try{if(!location.hash&&!sessionStorage.vitroSeen&&!matchMedia("(prefers-reduced-motion:reduce)").matches){sessionStorage.vitroSeen=1;document.documentElement.classList.add("intro")}}catch(e){}'
+
+
+def head(t, lang, path, title, desc, up, lds, extra="", kind="website", intro=""):
     a = up + "assets/"
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{T[l]["path"]}{path}">\n' for l in T)
     ld = "".join(f'<script type="application/ld+json">{j(x)}</script>\n' for x in lds)
@@ -75,7 +79,7 @@ def head(t, lang, path, title, desc, up, lds, extra="", kind="website"):
 <link rel="apple-touch-icon" href="{a}icon.png">
 <link rel="preload" href="{a}vazirmatn-extrabold.woff2" as="font" type="font/woff2" crossorigin>
 {extra}<link rel="stylesheet" href="{a}{asset("style.css")}">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js"){intro}</script>
 {ld}</head>
 <body>
 {(HERE / "icons.svg").read_text()}"""
@@ -134,7 +138,7 @@ def page(lang):
     hm = '<div class="hm">' + "".join(f"<figure>{pic(n)}<figcaption>{e(x)}</figcaption></figure>" for n, x in zip(["desert", "dusk", "space", "day"], t["hm"])) + "</div>"
     nh, np, nb = t["naviru"]; T1 = t["sec"]
     pre = f'<link rel="preload" href="{a}tv/night.jpg" as="image" fetchpriority="high">\n'
-    return head(t, lang, "", t["title"], t["desc"], up, lds, pre) + f"""<canvas id="gl" aria-hidden="true"></canvas>
+    return head(t, lang, "", t["title"], t["desc"], up, lds, pre, intro=INTRO) + f"""<canvas id="gl" aria-hidden="true"></canvas>
 {top(t, "", t["other"][2] + IX)}<main>
 <div class="hero w"><div id="stage"><div id="tv" class="load boot" data-q="0"><canvas id="amb" width="16" height="9" aria-hidden="true"></canvas><div class="ply bk b"></div><div class="ply bk a"></div>{"".join(f'<div class="ply edge" style="--i:{i}"></div>' for i in range(8, 0, -1))}
 <div class="fr"><div id="chs" role="group" aria-label="{e(k["chs"])}">{ths}</div><div id="scr"><video id="vid" muted loop playsinline autoplay preload="auto" poster="{a}tv/night.jpg" aria-label="{e(t["ch"][0]["n"])}"></video><div class="inf"><div><strong id="cn">{e(t["ch"][0]["n"])}</strong><small id="cd">{e(t["ch"][0]["d"])}</small></div><span class="tag lv">{e(t["live"])}</span><span class="tag" id="q">240p</span></div><div id="cct"></div><div id="toast" role="status"></div><div class="ldr"><div id="ring"><span id="pc"></span></div><span id="ld"></span></div><div class="bigp g">{use("play")}</div></div></div>
@@ -151,6 +155,7 @@ def page(lang):
 {foot(t, lang, "")}
 <script type="application/json" id="strings">{j(st)}</script>
 <script src="{a}{asset("app.js")}" defer></script>
+<script src="{a}{asset("intro.js")}" defer></script>
 {menu(a)}
 </body>
 </html>
@@ -202,7 +207,7 @@ if __name__ == "__main__":
             (p / "index.html").write_text(text)
             urls.append((path, SITE + t["path"] + path))
     (OUT / "assets/icon.svg").write_text(ICON)
-    for f in ("style.css", "app.js", "menu.js", "scene.js"):
+    for f in ("style.css", "app.js", "menu.js", "scene.js", "intro.js"):
         shutil.copy(HERE / f, OUT / "assets" / f)
     if OUT == DOCS:
         (OUT / ".nojekyll").touch()

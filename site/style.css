@@ -22,6 +22,8 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #mini{position:fixed;z-index:39;left:0;top:0;width:440px;height:260px;margin:-130px 0 0 -220px;border-radius:70px;overflow:hidden;pointer-events:none;visibility:hidden;will-change:transform;contain:strict;background:#02040c}#mini video{width:100%;height:100%;object-fit:cover;display:block}
 .d.g{background:linear-gradient(100deg,rgb(12 18 54/.66),rgb(24 24 78/.55))}.d.g.mine{background:linear-gradient(100deg,rgb(40 205 235/.62),rgb(70 120 255/.55) 55%,rgb(150 90 255/.62))}.card.g{background:linear-gradient(160deg,rgb(16 24 70/.6),rgb(9 13 44/.68))}.art.g{background:linear-gradient(160deg,rgb(14 20 60/.74),rgb(9 13 44/.8))}.say h1 span,.sub{text-shadow:0 2px 20px rgb(3 6 26/.9)}
 @media(max-width:1180px){#tvb{display:none}}
+/* opening, drawn by intro.js; the dark sheet lifts by itself if the script never comes */
+#intro{position:fixed;inset:0;z-index:100;height:100%;touch-action:none}.intro body::after{content:"";position:fixed;inset:0;z-index:99;background:#03040f;animation:lift .5s 5s forwards}@keyframes lift{to{opacity:0;visibility:hidden}}
 /* hero */
 .hero{min-height:calc(100svh - 132px);display:grid;grid-template-columns:minmax(0,1.95fr) minmax(300px,1fr);gap:clamp(20px,3vw,52px);align-items:center;padding-block:0 90px;direction:ltr}
 [dir=rtl] .say{direction:rtl}[dir=ltr] .hero{grid-template-columns:minmax(300px,1fr) minmax(0,1.95fr)}[dir=ltr] .hero .say{order:-1}

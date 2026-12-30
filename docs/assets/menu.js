@@ -96,6 +96,7 @@ function lamp(t, dt, lx, ly, th, fl, gr, kick) {
 }
 
 let pos = 0, last = 0, born = performance.now(), cur = -1, lit3 = -1, shade = -1, vel = 0, sv = 0;
+addEventListener('vitro-dark', () => born = 1e12); addEventListener('vitro-lit', () => { born = performance.now() + 900; });
 new ResizeObserver(measure).observe(document.body); measure(); pos = at(); setTimeout(measure, 2500);
 const rest = p => { const i = Math.min(N - 1, Math.floor(p)); return i + (i < N - 1 ? ss(.62, 1, p - i) : 0); };
 function frame(n) {
