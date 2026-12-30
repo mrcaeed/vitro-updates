@@ -32,6 +32,7 @@ D = dict(
          ("Android", "Telefoni e tablet con Android 6 o successivo.", ["Scarica il file e aprilo.", "Se il telefono lo chiede, consenti al browser di installare app.", "Aggiungi la tua lista Xtream o M3U."], "Scarica per il telefono"),
          ("Windows", "Programma di installazione completo per Windows a 64 bit.", ["Scarica il programma e avvialo.", "Non ha ancora una firma digitale, quindi Windows può segnalare un autore sconosciuto. Scaricalo solo da questa pagina.", "Non serve altro."], "Scarica per Windows")],
     gh="Guide",
+    gb=["Apri la guida", "Guarda il video"],
     guides=[
         ("Come installare un lettore IPTV su Android TV", "Installa Vitro su un televisore o box Android TV con il browser o una chiavetta USB e accedi con un codice di 6 cifre.",
          "Vitro funziona su qualsiasi televisore o box con Android TV o Google TV. Google Play non serve: il file arriva direttamente da questo sito.",

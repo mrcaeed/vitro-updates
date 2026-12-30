@@ -31,6 +31,7 @@ T = {
         phone=dict(h="اندروید", p="گوشی و تبلت با اندروید ۶ به بالا.", s=["فایل را دانلود و باز کنید.", "اگر گوشی پرسید، اجازهٔ نصب را برای مرورگرتان بدهید.", "لیست Xtream یا M3U خودتان را وارد کنید."], b="دانلود برای گوشی"),
         win=dict(h="ویندوز", p="نصب‌کنندهٔ کامل برای ویندوز ۶۴ بیتی.", s=["فایل نصب را دانلود و اجرا کنید.", "نصب‌کننده هنوز امضای دیجیتال ندارد و شاید ویندوز هشدار «ناشر ناشناس» بدهد؛ فقط از همین صفحه بگیریدش.", "برنامهٔ دیگری لازم نیست."], b="دانلود برای ویندوز")),
     gh="راهنما",
+    gb=["باز کردن راهنما", "ویدیوی آموزشی"],
     guides={
      "android-tv": dict(i="tv", h="نصب پلیر IPTV روی Android TV", s="نصب Vitro روی تلویزیون یا باکس اندرویدی با مرورگر یا فلش، و ورود به اکانت با کد ۶ رقمی.",
         lead="Vitro روی هر تلویزیون یا باکسی که Android TV یا Google TV داشته باشد نصب می‌شود. به گوگل‌پلی نیازی نیست؛ فایل نصب را مستقیم از همین سایت می‌گیرید.",
@@ -90,6 +91,7 @@ T = {
         phone=dict(h="Android", p="Phones and tablets with Android 6 or newer.", s=["Download the file and open it.", "If your phone asks, allow your browser to install apps.", "Add your own Xtream or M3U list."], b="Download for phone"),
         win=dict(h="Windows", p="A complete installer for 64-bit Windows.", s=["Download the installer and run it.", "It is not digitally signed yet, so Windows may warn about an unknown publisher. Get it only from this page.", "You need nothing else."], b="Download for Windows")),
     gh="Guides",
+    gb=["Open the guide", "Watch the video"],
     guides={
      "android-tv": dict(i="tv", h="How to install an IPTV player on Android TV", s="Install Vitro on an Android TV or box with a browser or USB stick, then sign in with a 6-digit code.",
         lead="Vitro runs on any television or box with Android TV or Google TV. You don’t need Google Play: the installer comes straight from this site.",

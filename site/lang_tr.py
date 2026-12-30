@@ -32,6 +32,7 @@ D = dict(
          ("Android", "Android 6 ve üstü telefon ve tabletler.", ["Dosyayı indirip açın.", "Telefon sorarsa tarayıcınıza yükleme izni verin.", "Kendi Xtream ya da M3U listenizi ekleyin."], "Telefon için indir"),
          ("Windows", "64 bit Windows için eksiksiz kurulum.", ["Kurulum dosyasını indirip çalıştırın.", "Henüz dijital imzası yok, bu yüzden Windows bilinmeyen yayımcı uyarısı verebilir. Yalnızca bu sayfadan indirin.", "Başka bir programa gerek yok."], "Windows için indir")],
     gh="Rehber",
+    gb=["Rehberi aç", "Videoyu izle"],
     guides=[
         ("Android TV’ye IPTV oynatıcı nasıl kurulur?", "Vitro’yu tarayıcı ya da USB bellekle Android TV’ye veya kutuya kurun, 6 haneli kodla giriş yapın.",
          "Vitro, Android TV ya da Google TV’li her televizyonda ve kutuda çalışır. Google Play gerekmez, kurulum dosyası doğrudan bu siteden gelir.",

@@ -23,7 +23,7 @@ def full(code, d):
         feats=zipped(FE, d["feats"]), **zipped(["slow", "fast", "spd"], d["speed"]), chips=d["chips"], hm=d["hm"],
         ch=[dict(e, n=n, d=x, cc=cc) for e, (n, x, cc) in zip(en["ch"], d["ch"], strict=True)],
         js=dict(pn=js[0], mbps=js[1], load=js[2:4], weak=js[4:], say=[list(x) for x in d["say"]], k=zipped(KEYS, d["keys"])),
-        get={k: dict(h=a, p=p, s=st, b=b) for k, (a, p, st, b) in zip(DEV, d["get"], strict=True)}, gh=d["gh"],
+        get={k: dict(h=a, p=p, s=st, b=b) for k, (a, p, st, b) in zip(DEV, d["get"], strict=True)}, gh=d["gh"], gb=d["gb"],
         guides={k: dict(i=g["i"], h=a, s=s1, lead=l, body=body) for (k, g), (a, s1, l, body) in zip(en["guides"].items(), d["guides"], strict=True)},
         naviru=d["naviru"], **zipped(["foot", "only", "made"], d["foot"]), faq=d["faq"])
 
