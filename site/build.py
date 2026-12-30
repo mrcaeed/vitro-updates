@@ -162,6 +162,18 @@ def stories(t, a):
     return f'<div class="qg q4">{cards}</div>'
 
 
+def words(s):
+    """Words that appear one by one; neighbouring Latin words stay together so right-to-left text keeps their order."""
+    return re.findall(r"[A-Za-z0-9]+(?: [A-Za-z0-9]+)+\S*|\S+", s) if re.search("[\u0600-\u06ff]", s) else s.split()
+
+
+def assistant(t):
+    """The questions as a voice assistant: tap a question, the answer appears word by word."""
+    q = "".join(f'<button class="w1q">{e(x)}</button>' for x, _ in t["faq"])
+    an = "".join(f'<div class="w1a"><h3>{e(x)}</h3><p>{" ".join(f"<span>{e(w)}</span>" for w in words(y))}</p></div>' for x, y in t["faq"])
+    return f'<div class="wq w1"><div class="w1c"><button class="w1m" aria-label="{e(t["sec"]["q"])}"><i></i><i></i><i></i><b>{use("mic")}</b></button><span class="w1v" aria-hidden="true">{"<u></u>" * 41}</span><div class="w1s">{an}</div></div><div class="w1l">{q}</div></div>'
+
+
 def page(lang):
     t = T[lang]
     up = t["up"]; a = up + "assets/"; F = t["feats"]
@@ -172,7 +184,6 @@ def page(lang):
     btn = lambda act, ic, lab, c="", pid="", p=False: f'<button class="b {c}"{pid} data-act="{act}" aria-label="{e(lab)}" title="{e(lab)}"{" aria-pressed=false" if p else ""}>{use(ic)}</button>'
     ths = "".join(f'<button class="th" data-i="{i}" aria-label="{e(c["n"])}"><img src="{a}tv/{f}-s.jpg" alt="" width="320" height="180"></button>' for i, (c, f) in enumerate(zip(t["ch"], CLIPS)))
     dls = "".join(f'<a class="d g" data-dev="{d}" href="{dl(d)}"><i class="rim"></i><i class="ln"></i><span class="ic"><span class="dv" style="background-image:url({a}{asset("ic-" + d + ".webp")})"></span></span><span><strong>{e(x[0])}</strong><small>{e(x[1])}</small></span>{use("down")}</a>' for d, x in t["dls"].items())
-    faq = "".join(f'<details class="g"><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in t["faq"])
     pic = lambda n: f'<img src="{a}tv/{n}-s.jpg" alt="" width="320" height="180" loading="lazy">'
     net = f'<div class="net"><canvas id="px" width="480" height="270" role="img" aria-label="{e(F["net"][0])}"></canvas><div><b id="spq">Full HD</b><span id="spm"></span><label for="spd"><span>{e(t["slow"])}</span><span>{e(t["fast"])}</span></label><input type="range" id="spd" min="0" max="100" value="80" aria-label="{e(t["spd"])}"></div></div>'
     voice = f'<div class="ask"><div class="orb" aria-hidden="true"><i></i><i></i><i></i>{use("mic")}</div><div class="mic"><span id="say">{e(t["js"]["say"][0][0])}</span><span class="wv" aria-hidden="true">{"".join(f"<i style=--i:{i}></i>" for i in range(6))}</span></div><div id="sayr">{e(t["js"]["say"][0][1])}</div><div class="hits" aria-hidden="true">{pic("night")}{pic("dusk")}{pic("day")}</div></div>'
@@ -201,14 +212,14 @@ def page(lang):
 <section id="features" class="fv"><div class="w"><h2>{e(T1["f"][0])}</h2><p class="sub">{e(T1["f"][1])}</p></div><div class="stg">{feat}</div></section>
 <section class="w" id="download"><h2>{e(T1["d"][0])}</h2><p class="sub">{e(T1["d"][1])}</p>{install(t)}<p class="ver">{e(t["ver"])} <span data-version>{fa(t, VERSION)}</span></p></section>
 <section class="w" id="guide"><h2>{e(t["gh"])}</h2>{stories(t, a)}</section>
-<section class="w faq" id="faq"><h2>{e(T1["q"])}</h2>{faq}</section>
+<section class="w faq" id="faq"><h2>{e(T1["q"])}</h2>{assistant(t)}</section>
 <div class="w"><aside class="nv g"><div><h3>{e(nh)}</h3><p>{e(np)}</p></div><a href="{NAVIRU}" rel="noopener">{e(nb)}</a></aside></div>
 </main>
 {foot(t, lang, "")}
 <script type="application/json" id="strings">{j(st)}</script>
 <script src="{a}{asset("app.js")}" defer></script>
 <script src="{a}{asset("remote.js")}" defer></script>
-<script src="{a}{asset("scenes.js")}" defer></script><script src="{a}{asset("orb.js")}" defer></script><script src="{a}{asset("stories.js")}" defer></script>{f'<script src="{a}{asset("intro.js")}" defer></script>' if NEXT else ""}
+<script src="{a}{asset("scenes.js")}" defer></script><script src="{a}{asset("orb.js")}" defer></script><script src="{a}{asset("stories.js")}" defer></script><script src="{a}{asset("voice.js")}" defer></script>{f'<script src="{a}{asset("intro.js")}" defer></script>' if NEXT else ""}
 {menu(a)}
 </body>
 </html>
@@ -259,7 +270,7 @@ if __name__ == "__main__":
             (p / "index.html").write_text(text)
             urls.append((path, SITE + t["path"] + path))
     (OUT / "assets/icon.svg").write_text(ICON)
-    for f in ("style.css", "app.js", "remote.js", "scenes.js", "orb.js", "stories.js", "menu.js", "scene.js", "stats.js", "intro.js", "ic-tv.webp", "ic-phone.webp", "ic-win.webp", "st-tv.webp", "st-list.webp", "st-net.webp"):
+    for f in ("style.css", "app.js", "remote.js", "scenes.js", "orb.js", "stories.js", "voice.js", "menu.js", "scene.js", "stats.js", "intro.js", "ic-tv.webp", "ic-phone.webp", "ic-win.webp", "st-tv.webp", "st-list.webp", "st-net.webp"):
         shutil.copy(HERE / f, OUT / "assets" / f)
     (OUT / "assets/style.css").write_text(armour((HERE / "style.css").read_text()))
     if OUT == DOCS:
