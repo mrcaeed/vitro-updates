@@ -11,7 +11,7 @@ from langs import T
 SITE = "https://vitroplayer.com/"
 VERSION = "7.30"  # shown until the page has read the newest one from update.json
 DL = "https://github.com/mrcaeed/vitro-updates/releases/latest/download/"
-NAVIRU = "https://godl.asia/vitro?ref=vitro_landing"
+NAVIRU = "https://naviruvpn.com/vitro?ref=vitro_landing"
 FILES = {"tv": "Vitro.apk", "phone": "Vitro.apk", "win": "Vitro-Setup.exe"}
 ICONS = {"tv": "tv", "phone": "and", "win": "win"}
 CLIPS = ["night", "dusk", "day", "space", "desert"]
