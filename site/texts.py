@@ -6,7 +6,7 @@ T = {
     desc="Vitro (ویترو) پلیر IPTV رایگان برای لیست Xtream و M3U خود شماست: پخش زنده، فیلم و سریال، جست‌وجوی صوتی و پخش پایدار با اینترنت ضعیف، روی گوشی اندروید، Android TV و ویندوز.",
     skip="رفتن به دانلود", dlk="دانلود Vitro", lang="زبان سایت", home="خانه", play_page="پخش خودکار سایت", stop_page="توقف", back_tv="برگشت به تلویزیون", secs="بخش‌های سایت", menu=[("features", "امکانات"), ("download", "دانلود"), ("guide", "راهنما"), ("faq", "سؤال‌ها")],
     h1="پلیر IPTV\nهوشمند و رایگان", h1s="با لیست پخش خودتان", live="زنده", ver="نسخهٔ",
-    dl="دانلود برای", dn=dict(tv="Android TV", phone="اندروید", win="ویندوز"),
+   
     dls=dict(tv=("دانلود برای Android TV", "تلویزیون و باکس اندرویدی"), phone=("دانلود برای اندروید", "گوشی و تبلت، اندروید ۶ به بالا"), win=("دانلود برای ویندوز", "کامپیوتر و لپ‌تاپ، ۶۴ بیتی")),
     sec=dict(f=("همین‌جا امتحانش کنید", "این‌ها عکس نیستند. نوار سرعت را بکشید و ببینید پخش با اینترنت ضعیف چطور ادامه پیدا می‌کند."), d=("Vitro را نصب کنید", "دستگاهتان را انتخاب کنید. فایل Android TV و گوشی یکی است و خودش با صفحهٔ شما هماهنگ می‌شود."), q="سؤال‌های پرتکرار"),
     feats=dict(net=("اینترنت ضعیف، پخش پایدار", "کیفیت با سرعت اینترنت بالا و پایین می‌رود و بعد از قطعی، پخش خودش دوباره وصل می‌شود."),
@@ -64,7 +64,7 @@ T = {
     desc="Vitro is a free IPTV player for your own Xtream and M3U lists: live channels, movies and series, voice search and steady playback on weak internet, on Android phones, Android TV and Windows.",
     skip="Skip to download", dlk="Download Vitro", lang="Site language", home="Home", play_page="Play this page", stop_page="Stop", back_tv="Back to the television", secs="Sections", menu=[("features", "Features"), ("download", "Download"), ("guide", "Guides"), ("faq", "Questions")],
     h1="The smart, free\nIPTV player", h1s="For your own playlist", live="LIVE", ver="Version",
-    dl="Download for", dn=dict(tv="Android TV", phone="Android", win="Windows"),
+   
     dls=dict(tv=("Download for Android TV", "Android TVs and boxes"), phone=("Download for Android", "Phones and tablets, Android 6+"), win=("Download for Windows", "PCs and laptops, 64-bit")),
     sec=dict(f=("Try it right here", "These are not screenshots. Drag the speed slider and watch how playback carries on when the internet gets weak."), d=("Install Vitro", "Pick your device. Android TV and phones use the same file, and it adapts to your screen."), q="Common questions"),
     feats=dict(net=("Weak internet, steady playback", "Quality moves up and down with your connection speed, and after a drop playback reconnects by itself."),
