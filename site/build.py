@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Builds the Vitro website into docs/ (Persian at /, English at /en/).
+"""Builds the Vitro website into docs/ (Persian at /, the others at /en/, /tr/ ...).
 
-Texts live in texts.py, the look in style.css, the television in app.js.
+Persian and English texts live in texts.py, the others in lang_*.py, the look in style.css, the television in app.js.
 Run:  python3 site/build.py            the real site
       python3 site/build.py DIR        a copy that opens from plain files (links end in index.html)
 """
 import hashlib, html, json, os, pathlib, re, shutil, sys
-from texts import T
+from langs import T
 
 SITE = "https://vitroplayer.com/"
 VERSION = "7.30"  # shown until the page has read the newest one from update.json
@@ -60,7 +60,7 @@ def j(x):
 
 
 def fa(t, x):
-    return str(x).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")) if t["dir"] == "rtl" else str(x)
+    return str(x).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")) if t["loc"] == "fa_IR" else str(x)
 
 
 # once per visit, only at the top of the front page, never for people who ask for less motion
@@ -105,15 +105,19 @@ def head(t, lang, path, title, desc, up, lds, extra="", kind="website", intro=""
 {(HERE / "icons.svg").read_text()}"""
 
 
-def top(t, home, other, at=None):
+def top(lang, home, root, path="", at=None):
     """The menu: menu.js turns the logo into a projector. `at` is the lit section on pages that have no sections."""
+    t = T[lang]
     m = "".join(f'<a href="{home}#{i}"{" class=on" if n == (at or 0) else ""}><span>{e(x)}</span></a>' for n, (i, x) in enumerate([("top", t["home"])] + list(t["menu"])))
-    mine = "fa" if t["other"][1] == "en" else "en"; names = {"fa": "فارسی", "en": "English"}
-    rows = "".join(f'<a href="{other if l != mine else "#top"}" lang="{l}" hreflang="{l}"{" aria-current=true" if l == mine else ""}><svg class="fl" aria-hidden="true"><use href="#f-{l}"/></svg><span>{names[l]}</span></a>' for l in names)
-    langs = f'<details class="lng"><summary aria-label="{e(t["lang"])}" title="{e(t["lang"])}">{use("globe")}</summary><div class="lm">{rows}</div></details>'
+    rows = "".join(f'<a href="{root}{x["path"]}{path}{IX}" lang="{l}" hreflang="{l}" dir="{x["dir"]}"{" aria-current=true" if l == lang else ""}><svg class="fl" aria-hidden="true"><use href="#f-{l}"/></svg><span>{x["name"]}</span></a>' for l, x in T.items())
+    langs = f'<details class="lng"><summary aria-label="{e(t["lang"])}" title="{e(t["lang"])}">{GLOBE}</summary><div class="lm">{rows}</div></details>'
     return f"""<a class="skip" href="#download">{e(t["skip"])}</a>
 <div id="scrim"></div><header id="nv"{"" if at is None else f' data-at="{at}"'}><canvas aria-hidden="true"></canvas><a class="pl" href="{home or "#top"}" aria-label="Vitro" data-play="{e(t["play_page"])}" data-stop="{e(t["stop_page"])}">{use("mark")}</a><b class="wm" aria-hidden="true">VITRO</b><nav class="v" aria-label="{e(t["secs"])}">{m}</nav>{langs}{f'<button id="tvb" aria-label="{e(t["back_tv"])}" tabindex="-1"></button>' if at is None else ""}</header>
 """
+
+
+# a turning wire globe with a light in orbit: the arcs run from the right edge to the left, one after the other
+GLOBE = '<svg class="glb" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gb" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#8ff6ff"/><stop offset=".5" stop-color="#7fb0ff"/><stop offset="1" stop-color="#c79bff"/></linearGradient></defs><g fill="none" stroke="url(#gb)" stroke-linecap="round" transform="rotate(16 24 24)"><path d="M24 7A17 17 0 0 1 24 41A17 17 0 0 1 24 7" stroke-width="2.6"/><path d="M8.500 18Q24 23 39.500 18M8.500 30Q24 35 39.500 30" stroke-width="1.700" opacity=".8"/>' + "".join(f'<path class="mr" style="--i:{i}" d="M24 7A17 17 0 0 1 24 41" stroke-width="2"/>' for i in range(3)) + '</g><g class="orb"><circle cx="24" cy="2.800" r="2.600" fill="#fff"/></g></svg>'
 
 
 def menu(a):
@@ -162,7 +166,7 @@ def page(lang):
     nh, np, nb = t["naviru"]; T1 = t["sec"]
     pre = f'<link rel="preload" href="{a}tv/night.jpg" as="image" fetchpriority="high">\n'
     return head(t, lang, "", t["title"], t["desc"], up, lds, pre, intro=INTRO) + f"""<canvas id="gl" aria-hidden="true"></canvas>
-{top(t, "", t["other"][2] + IX)}<main>
+{top(lang, "", up)}<main>
 <div class="hero w"><div id="stage"><div id="tv" class="load boot" data-q="0"><canvas id="amb" width="16" height="9" aria-hidden="true"></canvas><div class="ply bk b"></div><div class="ply bk a"></div>{"".join(f'<div class="ply edge" style="--i:{i}"></div>' for i in range(8, 0, -1))}
 <div class="fr"><div id="chs" role="group" aria-label="{e(k["chs"])}">{ths}</div><div id="scr"><video id="vid" muted loop playsinline autoplay preload="auto" poster="{a}tv/night.jpg" aria-label="{e(t["ch"][0]["n"])}"></video><div class="inf"><div><strong id="cn">{e(t["ch"][0]["n"])}</strong><small id="cd">{e(t["ch"][0]["d"])}</small></div><span class="tag lv">{e(t["live"])}</span><span class="tag" id="q">240p</span></div><div id="cct"></div><div id="toast" role="status"></div><div class="ldr"><div id="ring"><span id="pc"></span></div><span id="ld"></span></div><div class="bigp g">{use("play")}</div></div></div>
 <div class="pip"><video id="pvid" muted loop playsinline preload="none" aria-hidden="true"></video><button class="sw" data-act="swap" aria-label="{e(k["swap"])}" title="{e(k["swap"])}"><span id="pn"></span></button><button class="x" data-act="pip" aria-label="{e(k["pipx"])}">{use("x")}</button></div>
@@ -193,10 +197,9 @@ def guide(lang, key):
     lds = [{"@context": "https://schema.org", "@type": "Article", "headline": g["h"], "description": g["s"], "inLanguage": lang, "image": SITE + "assets/og.jpg",
             "mainEntityOfPage": SITE + t["path"] + path, "about": {"@id": SITE + "#app"}, "author": {"@type": "Organization", "name": "Vitro"}, "publisher": {"@type": "Organization", "name": "Vitro", "logo": SITE + "assets/icon.png"}},
            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Vitro", "item": SITE + t["path"]}, {"@type": "ListItem", "position": 2, "name": g["h"], "item": SITE + t["path"] + path}]}]
-    other = (home + "en/" + path if lang == "fa" else "../../../" + path) + IX
     foots = foot(t, lang, home)
     return head(t, lang, path, g["h"] + " | Vitro", g["s"], up, lds, kind="article") + f"""<canvas id="gl" aria-hidden="true"></canvas>
-{top(t, home + IX, other, 3)}<main class="w"><article class="art g"><p class="crumb"><a href="{home}{IX}">Vitro</a> / {e(t["gh"])}</p><h1>{e(g["h"])}</h1><p>{e(g["lead"])}</p>{body}<a class="go" href="{home}{IX}#download">{use("down")}{e(t["dlk"])}</a></article></main>
+{top(lang, home + IX, up, path, 3)}<main class="w"><article class="art g"><p class="crumb"><a href="{home}{IX}">Vitro</a> / {e(t["gh"])}</p><h1>{e(g["h"])}</h1><p>{e(g["lead"])}</p>{body}<a class="go" href="{home}{IX}#download">{use("down")}{e(t["dlk"])}</a></article></main>
 {foots}
 {menu(up + "assets/")}
 </body>
