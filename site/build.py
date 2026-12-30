@@ -138,11 +138,6 @@ def software(t, lang):
             "publisher": {"@type": "Organization", "name": "Naviru", "url": SITE}}
 
 
-def newdls(t, a):
-    rows = "".join(f'<a class="n" data-dev="{d}" href="{dl(d)}"><i class="rim"></i><i class="pic" style="background-image:url({a}tv/{p}-s.jpg)"></i><i class="cone"></i><span class="dv" style="background-image:url({a}dev-{i}.webp)"></span><span class="tx"><small>{e(t["dl"])}</small><strong>{e(t["dn"][d])}</strong><small class="su">{e(t["dls"][d][1])}</small></span><i class="eq">{"<b></b>" * 5}</i><span class="gt">{use("down")}</span><i class="ln"><b></b></i></a>' for d, i, p in (("tv", "tv", "night"), ("phone", "phone", "dusk"), ("win", "pc", "day")))
-    return f'<div class="nds" data-b="1">{rows}</div>'
-
-
 def page(lang):
     t = T[lang]
     up = t["up"]; a = up + "assets/"; F = t["feats"]
@@ -152,7 +147,7 @@ def page(lang):
     k = t["js"]["k"]
     btn = lambda act, ic, lab, c="", pid="", p=False: f'<button class="b {c}"{pid} data-act="{act}" aria-label="{e(lab)}" title="{e(lab)}"{" aria-pressed=false" if p else ""}>{use(ic)}</button>'
     ths = "".join(f'<button class="th" data-i="{i}" aria-label="{e(c["n"])}"><img src="{a}tv/{f}-s.jpg" alt="" width="320" height="180"></button>' for i, (c, f) in enumerate(zip(t["ch"], CLIPS)))
-    dls = "".join(f'<a class="d g" data-dev="{d}" href="{dl(d)}"><span class="ic">{use(ICONS[d])}</span><span><strong>{e(x[0])}</strong><small>{e(x[1])}</small></span>{use("down")}</a>' for d, x in t["dls"].items())
+    dls = "".join(f'<a class="d g" data-dev="{d}" href="{dl(d)}"><i class="rim"></i><i class="ln"></i><span class="dv" style="background-image:url({a}{asset("dev-" + d + ".webp")})"></span><span><strong>{e(x[0])}</strong><small>{e(x[1])}</small></span><span class="gt">{use("down")}</span></a>' for d, x in t["dls"].items())
     gets = "".join(f'<div class="g rv"><span class="big">{use(ICONS[d])}</span><h3>{e(x["h"])}</h3><p>{e(x["p"])}</p><ol>{"".join(f"<li>{e(s)}</li>" for s in x["s"])}</ol><a class="go" data-get="{d}" href="{dl(d)}">{use("down")}{e(x["b"])}</a></div>' for d, x in t["get"].items())
     faq = "".join(f'<details class="g"><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in t["faq"])
     gds = "".join(f'<a class="gd g rv" href="guide/{g}/{IX}">{use(x["i"])}<h3>{e(x["h"])}</h3><p>{e(x["s"])}</p></a>' for g, x in t["guides"].items())
@@ -172,7 +167,7 @@ def page(lang):
 <div class="fr"><div id="chs" role="group" aria-label="{e(k["chs"])}">{ths}</div><div id="scr"><video id="vid" muted loop playsinline autoplay preload="auto" poster="{a}tv/night.jpg" aria-label="{e(t["ch"][0]["n"])}"></video><div class="inf"><div><strong id="cn">{e(t["ch"][0]["n"])}</strong><small id="cd">{e(t["ch"][0]["d"])}</small></div><span class="tag lv">{e(t["live"])}</span><span class="tag" id="q">240p</span></div><div id="cct"></div><div id="toast" role="status"></div><div class="ldr"><div id="ring"><span id="pc"></span></div><span id="ld"></span></div><div class="bigp g">{use("play")}</div></div></div>
 <div class="pip"><video id="pvid" muted loop playsinline preload="none" aria-hidden="true"></video><button class="sw" data-act="swap" aria-label="{e(k["swap"])}" title="{e(k["swap"])}"><span id="pn"></span></button><button class="x" data-act="pip" aria-label="{e(k["pipx"])}">{use("x")}</button></div>
 <div class="bar"><button class="b" id="play" data-act="play" aria-label="{e(k["pause"])}"><span class="z">{use("pause")}</span><span class="y">{use("play")}</span></button>{btn("prev", "prev", k["prev"], "o")}{btn("next", "next", k["next"])}<span id="tm"></span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="{e(k["seek"])}">{btn("snd", "snd", k["snd"], p=True)}{btn("weak", "wave", k["weak"], p=True)}{btn("cc", "cc", k["cc"], "o", p=True)}{btn("pip", "pip", k["pip"], "o", ' id="bpip"', True)}{btn("fs", "fs", k["fs"])}</div></div></div>
-<div class="say"><h1><b class="lh">{e(t["h1"])}</b><span>{e(t["h1s"])}</span></h1><div class="pill g"><span>Xtream</span><i>/</i><span>M3U</span></div>{newdls(t, a) if NEXT else f'<div class="dls">{dls}</div>'}</div></div>
+<div class="say"><h1><b class="lh">{e(t["h1"])}</b><span>{e(t["h1s"])}</span></h1><div class="pill g"><span>Xtream</span><i>/</i><span>M3U</span></div><div class="dls">{dls}</div></div></div>
 <section class="w" id="features"><h2>{e(T1["f"][0])}</h2><p class="sub">{e(T1["f"][1])}</p><div class="bento">{card("net", net, "l")}{card("voice", voice)}{card("code", code)}{card("sync", dev)}{card("player", chips)}{card("home", hm, "l")}{card("lang", '<ul class="chips">' + "".join(f"<li>{x}</li>" for x in ["فارسی", "English", "العربية", "Türkçe", "Русский", "Español", "Français", "Deutsch"]) + "</ul>")}</div></section>
 <section class="w" id="download"><h2>{e(T1["d"][0])}</h2><p class="sub">{e(T1["d"][1])}</p><div class="get">{gets}</div><p class="ver">{e(t["ver"])} <span data-version>{fa(t, VERSION)}</span></p></section>
 <section class="w" id="guide"><h2>{e(t["gh"])}</h2><div class="gs">{gds}</div></section>
@@ -233,7 +228,7 @@ if __name__ == "__main__":
             (p / "index.html").write_text(text)
             urls.append((path, SITE + t["path"] + path))
     (OUT / "assets/icon.svg").write_text(ICON)
-    for f in ("style.css", "app.js", "menu.js", "scene.js", "stats.js", "intro.js", "dev-tv.webp", "dev-phone.webp", "dev-pc.webp"):
+    for f in ("style.css", "app.js", "menu.js", "scene.js", "stats.js", "intro.js", "dev-tv.webp", "dev-phone.webp", "dev-win.webp"):
         shutil.copy(HERE / f, OUT / "assets" / f)
     (OUT / "assets/style.css").write_text(armour((HERE / "style.css").read_text()))
     if OUT == DOCS:
