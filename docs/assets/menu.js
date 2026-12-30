@@ -89,13 +89,14 @@ function lamp(t, dt, lx, ly, th, fl, gr, kick) {
   x.globalCompositeOperation = 'lighter'; const hr = (small ? 72 : 112) * (1 + sq * .25), hg = x.createRadialGradient(lx, ly, 6, lx, ly, hr); hg.addColorStop(0, `rgba(120,215,255,${.62 * fl * breathe})`); hg.addColorStop(.45, 'rgba(95,120,255,.2)'); hg.addColorStop(1, 'rgba(110,80,255,0)'); x.globalAlpha = gr; x.fillStyle = hg; x.fillRect(lx - hr, 0, hr * 2, ly + hr);
   if (kick > .02) for (const d of [0, .12]) { const a = clamp((t - pulse - d) * 1.4); if (a > 0 && a < 1) { x.globalAlpha = (1 - a) * .55; x.beginPath(); x.arc(lx, ly, w * .5 + a * (small ? 60 : 110), 0, 7); x.lineWidth = 1.6; x.strokeStyle = '#9fe4ff'; x.stroke(); } }
   x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
-  x.globalCompositeOperation = 'lighter'; const L = (small ? 110 : 230) * (1 + sq * .5), st = x.createLinearGradient(lx - L, 0, lx + L, 0); st.addColorStop(0, 'rgba(120,200,255,0)'); st.addColorStop(.5, `rgba(225,248,255,${.85 * fl})`); st.addColorStop(1, 'rgba(150,140,255,0)'); x.fillStyle = st; x.globalAlpha = gr * .8; x.fillRect(lx - L, ly - .8, L * 2, 1.6); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
   x.save(); x.translate(lx, ly); x.rotate(tilt); if (mark.complete && mark.naturalWidth) x.drawImage(mark, -66 * k, -48 * k, 106 * k, 88 * k); // the triangle of the logo sits exactly on the lamp
   x.scale(k, k); x.globalCompositeOperation = 'lighter'; const c = x.createRadialGradient(0, 0, 1, 0, 0, 40); c.addColorStop(0, `rgba(205,244,255,${.95 * fl})`); c.addColorStop(.4, `rgba(110,190,255,${.42 * fl})`); c.addColorStop(1, 'rgba(110,130,255,0)'); x.fillStyle = c; x.fillRect(-40, -40, 80, 80);
   x.globalCompositeOperation = 'source-over'; shape(1, !!tour); x.fillStyle = x.strokeStyle = '#fff'; x.lineWidth = 6; if (!tour) x.stroke(); x.fill(); x.restore();
 }
 
+const lng = $('.lng', nv); addEventListener('pointerdown', e => { if (!lng.contains(e.target)) lng.open = false; }); addEventListener('keydown', e => { if (e.key === 'Escape') lng.open = false; }); lng.querySelector('[aria-current]').onclick = e => { e.preventDefault(); lng.open = false; };
 let pos = 0, last = 0, born = performance.now(), cur = -1, lit3 = -1, shade = -1, vel = 0, sv = 0;
+addEventListener('vitro-dark', () => born = 1e12); addEventListener('vitro-lit', () => { born = performance.now() + 900; });
 new ResizeObserver(measure).observe(document.body); measure(); pos = at(); setTimeout(measure, 2500);
 const rest = p => { const i = Math.min(N - 1, Math.floor(p)); return i + (i < N - 1 ? ss(.62, 1, p - i) : 0); };
 function frame(n) {

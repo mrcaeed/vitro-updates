@@ -1,5 +1,5 @@
 // Cloudflare Worker "vitro-stats" (stats.vitroplayer.com): counts site visits, download clicks and app use.
-// Bindings: DB = D1 vitro-stats (see schema.sql); SYNC = D1 vitro-sync (optional, only counted). Cron: hourly.
+// Bindings: DB = D1 vitro-stats (see schema.sql); SYNC = D1 vitro-sync (optional, only counted). Cron: every 10 minutes.
 // No cookies for visitors and no IP is stored: a visitor is a hash that uses a random key thrown away after two days.
 const SITE = 'https://vitroplayer.com';
 const PAGE = 'https://raw.githubusercontent.com/mrcaeed/vitro-updates/main/stats/page.html';
@@ -83,7 +83,7 @@ async function app(req, env) {
   return done();
 }
 
-/** Real download numbers from GitHub: every hour the growth since the last look goes to today. */
+/** Real download numbers from GitHub: every ten minutes the growth since the last look goes to today. */
 async function downloads(env, get = fetch) {
   const r = await get(RELEASES, { headers: { 'user-agent': 'vitro-stats', accept: 'application/vnd.github+json' } });
   if (!r.ok) throw new Error('GitHub ' + r.status);
