@@ -81,11 +81,16 @@ def head(t, lang, path, title, desc, up, lds, extra="", kind="website"):
 {(HERE / "icons.svg").read_text()}"""
 
 
-def top(t, home, other):
-    m = "".join(f'<a class="m" href="{home}#{i}">{e(x)}</a>' for i, x in t["menu"])
+def top(t, home, other, at=None):
+    """The menu: menu.js turns the logo into a projector. `at` is the lit section on pages that have no sections."""
+    m = "".join(f'<a href="{home}#{i}"{" class=on" if n == (at or 0) else ""}><span>{e(x)}</span></a>' for n, (i, x) in enumerate([("top", t["home"])] + list(t["menu"])))
     return f"""<a class="skip" href="#download">{e(t["skip"])}</a>
-<header class="top w g"><a class="brand" href="{home or "#"}" aria-label="Vitro">{use("mark")}VITRO</a>{m}<a href="{other}" lang="{t["other"][1]}" hreflang="{t["other"][1]}">{t["other"][0]}</a><a href="{home}#download" aria-label="{e(t["dlk"])}">{use("down")}</a></header>
+<div id="scrim"></div><header id="nv"{"" if at is None else f' data-at="{at}"'}><canvas aria-hidden="true"></canvas><a class="pl" href="{home or "#top"}" aria-label="Vitro" data-play="{e(t["play_page"])}" data-stop="{e(t["stop_page"])}">{use("mark")}</a><b class="wm" aria-hidden="true">VITRO</b><nav class="v" aria-label="{e(t["secs"])}">{m}</nav><a class="lng" href="{other}" lang="{t["other"][1]}" hreflang="{t["other"][1]}" aria-label="{t["other"][0]}">{"EN" if t["other"][1] == "en" else "فا"}</a>{f'<button id="tvb" aria-label="{e(t["back_tv"])}" tabindex="-1"></button>' if at is None else ""}</header>
 """
+
+
+def menu(a):
+    return f'<script src="{a}{asset("scene.js")}" defer></script>\n<script src="{a}{asset("menu.js")}" defer></script>'
 
 
 def foot(t, lang, home):
@@ -146,6 +151,7 @@ def page(lang):
 {foot(t, lang, "")}
 <script type="application/json" id="strings">{j(st)}</script>
 <script src="{a}{asset("app.js")}" defer></script>
+{menu(a)}
 </body>
 </html>
 """
@@ -163,9 +169,10 @@ def guide(lang, key):
            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Vitro", "item": SITE + t["path"]}, {"@type": "ListItem", "position": 2, "name": g["h"], "item": SITE + t["path"] + path}]}]
     other = (home + "en/" + path if lang == "fa" else "../../../" + path) + IX
     foots = foot(t, lang, home)
-    return head(t, lang, path, g["h"] + " | Vitro", g["s"], up, lds, kind="article") + f"""<div id="gl" class="flat" aria-hidden="true"></div>
-{top(t, home + IX, other)}<main class="w"><article class="art g"><p class="crumb"><a href="{home}{IX}">Vitro</a> / {e(t["gh"])}</p><h1>{e(g["h"])}</h1><p>{e(g["lead"])}</p>{body}<a class="go" href="{home}{IX}#download">{use("down")}{e(t["dlk"])}</a></article></main>
+    return head(t, lang, path, g["h"] + " | Vitro", g["s"], up, lds, kind="article") + f"""<canvas id="gl" aria-hidden="true"></canvas>
+{top(t, home + IX, other, 3)}<main class="w"><article class="art g"><p class="crumb"><a href="{home}{IX}">Vitro</a> / {e(t["gh"])}</p><h1>{e(g["h"])}</h1><p>{e(g["lead"])}</p>{body}<a class="go" href="{home}{IX}#download">{use("down")}{e(t["dlk"])}</a></article></main>
 {foots}
+{menu(up + "assets/")}
 </body>
 </html>
 """
@@ -195,7 +202,7 @@ if __name__ == "__main__":
             (p / "index.html").write_text(text)
             urls.append((path, SITE + t["path"] + path))
     (OUT / "assets/icon.svg").write_text(ICON)
-    for f in ("style.css", "app.js"):
+    for f in ("style.css", "app.js", "menu.js", "scene.js"):
         shutil.copy(HERE / f, OUT / "assets" / f)
     if OUT == DOCS:
         (OUT / ".nojekyll").touch()
