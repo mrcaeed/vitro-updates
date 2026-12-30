@@ -3,7 +3,8 @@
 {
 const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
-const nv = $('#nv'), scrim = $('#scrim'), vid = $('#vid'), scr = $('#scr'), A = $$('.v a', nv), B = $('.pl', nv), cv = $('canvas', nv), x = cv.getContext('2d'), HC = 280;
+const nv = $('#nv'), scrim = $('#scrim'), vid = $('#vid'), scr = $('#scr'), A = $$('.v a', nv), B = $('.pl', nv), cv = $('canvas', nv), x = cv.getContext('2d'), lite = matchMedia('(pointer:coarse),(max-width:860px)').matches, HC = lite ? 216 : 280, STEP = lite ? 2 : 1;
+cv.style.height = HC + 'px';
 const S = A.map(a => [a.hash.slice(1) === 'top' ? '' : a.hash.slice(1), a.textContent]), N = 5, T = 60, rtl = document.documentElement.dir === 'rtl', fixed = nv.dataset.at === undefined ? -1 : +nv.dataset.at; // fixed: a guide page, where the links leave the page
 let W = 1, small = false, tops = [0], xs = [], px0 = 0, G = 132, mx = -999, my = -999, R = 1, pulse = -9, hot = 0;
 const LY = () => small ? 27 : 37, TOP = () => small ? 52 : 73; // the lamp, and the line of the words
@@ -37,12 +38,12 @@ if (vid) $('#tvb').onclick = () => go(0);
 /* the television's picture travels into the menu */
 let ride = () => {}, place = ride;
 if (vid) {
-const mini = document.createElement('div'); mini.id = 'mini'; mini.setAttribute('aria-hidden', 'true'); const mv = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto' }); mini.append(mv); document.body.append(mini);
-let box = { x: 0, y: 0, w: 1, h: 1 }, m = 0, shown = false, ends = 0, lit = '';
+const mini = document.createElement('div'); mini.id = 'mini'; mini.setAttribute('aria-hidden', 'true'); const mv = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: lite ? 'metadata' : 'auto' }); mini.append(mv); document.body.append(mini);
+let box = { x: 0, y: 0, w: 1, h: 1 }, m = 0, shown = false, gone = false, ends = 0, lit = '';
 place = () => { const r = scr.getBoundingClientRect(); if (scrollY < innerHeight * .15 || box.w === 1) box = { x: r.left + r.width / 2, y: r.top + r.height / 2 + scrollY, w: r.width, h: r.height }; };
-const follow = () => { const s = (vid.getAttribute('src') || '').replace(/\.mp4$/, '-p.mp4'); if (s && mv.getAttribute('src') !== s) { mv.poster = s.replace('-p.mp4', '-s.jpg'); mv.src = s; mv.load(); if (shown && !calm) mv.play().catch(() => {}); } };
+const follow = () => { const s = (vid.getAttribute('src') || '').replace(/(-m)?\.mp4$/, '-p.mp4'); if (s && mv.getAttribute('src') !== s) { mv.poster = s.replace('-p.mp4', '-s.jpg'); mv.src = s; mv.load(); if (shown && !calm) mv.play().catch(() => {}); } };
 new MutationObserver(follow).observe(vid, { attributes: true, attributeFilter: ['src'] }); follow();
-if (!calm) setTimeout(() => { if (shown) return; mini.style.opacity = '.001'; mini.style.visibility = 'visible'; mv.play().then(() => setTimeout(() => { if (!shown) { mv.pause(); mini.style.visibility = 'hidden'; } }, 500)).catch(() => {}); }, 1800); // warm up, so the first scroll has no hitch
+if (!calm && !lite) setTimeout(() => { if (shown) return; mini.style.opacity = '.001'; mini.style.visibility = 'visible'; mv.play().then(() => setTimeout(() => { if (!shown) { mv.pause(); mini.style.visibility = 'hidden'; } }, 500)).catch(() => {}); }, 1800); // warm up, so the first scroll has no hitch
 const near = (a, b) => { try { if (a.readyState && b.readyState && Math.abs(a.currentTime - b.currentTime) > .3) a.currentTime = b.currentTime; } catch (e) {} };
 const dock = () => small ? [W / 2, -70, 92] : [W - Math.max(28, W / 2 - 730) - 134, 59, 104];
 ride = dt => {
@@ -51,6 +52,8 @@ ride = dt => {
   if (goal < 1 && ends === 1) { ends = 0; near(vid, mv); } if (goal === 1) ends = 1;
   m = calm ? Math.round(goal) : lerp(m, goal, 1 - Math.pow(.00002, dt)); if (Math.abs(m - goal) < .002) m = goal;
   nv.classList.toggle('live', m > .75);
+  if (small && m === 1) { if (!gone) { gone = true; mv.pause(); mini.style.visibility = 'hidden'; } return; } // on a phone the picture has flown out of the screen: stop it
+  if (gone) { gone = false; if (shown) { mini.style.visibility = 'visible'; if (!calm) mv.play().catch(() => {}); } }
   if (m === 0 && goal === 0) { if (shown) { shown = false; mini.style.visibility = 'hidden'; vid.style.opacity = lit = ''; mv.pause(); } return; }
   const e = m * m * (3 - 2 * m), [tx, ty, tw] = dock(), sc = Math.exp(lerp(Math.log(box.w * .96 / 440), Math.log(tw / 440), e));
   mini.style.transform = `translate3d(${lerp(box.x, tx, e).toFixed(1)}px,${lerp(box.y - scrollY, ty, e).toFixed(1)}px,0) scale(${sc.toFixed(4)})`; mini.style.opacity = (clamp(m * 7) ).toFixed(3); const o = (1 - clamp(m * 5 - .3)).toFixed(2); if (o !== lit) vid.style.opacity = lit = o;
@@ -73,7 +76,7 @@ function beam(t, dt, u, gr) {
   for (let k = 0; k < 9; k++) { const h = half * (Math.sin(t * (.21 + k * .05) + k * 2.3) * .95), w = half * (.03 + .05 * (k % 3)); x.beginPath(); x.moveTo(lx, ly); x.lineTo(lx + Math.cos(th + h - w) * len, ly + Math.sin(th + h - w) * len); x.lineTo(lx + Math.cos(th + h + w) * len, ly + Math.sin(th + h + w) * len); x.closePath(); x.globalAlpha = .30; x.fillStyle = lg; x.fill(); }
   const hk = my >= 50 && my < 130 ? xs.findIndex(v => Math.abs(mx - v) < G / 2) : -1;
   A.forEach((a, i) => { const d = Math.atan2(wy[i] - ly, xs[i] - lx) - th, on = (1 - ss(half * .55, half * 1.25, Math.abs(d))) * (1 - .8 * ss(.5, 1, Math.abs(i - u))), l = Math.max(on, i === hk ? .55 : 0); a.style.setProperty('--on', l.toFixed(2)); const o = words[i];
-    if (on > .04) for (let k = 0; k < 116; k++) { const s = 1 + k * 1.45 / dist; x.globalAlpha = k ? on * fl * gr * .08 * Math.pow(1 - k / 116, 1.6) : on * gr * .5; x.drawImage(o.c, lx + (xs[i] - lx) * s - o.w * s / 2, ly + (wy[i] - ly) * s - o.h * s / 2, o.w * s, o.h * s); } });
+    if (on > .04) for (let k = 0; k < 116; k += STEP) { const s = 1 + k * 1.45 / dist; x.globalAlpha = k ? on * fl * gr * .08 * STEP * Math.pow(1 - k / 116, 1.6) : on * gr * .5; x.drawImage(o.c, lx + (xs[i] - lx) * s - o.w * s / 2, ly + (wy[i] - ly) * s - o.h * s / 2, o.w * s, o.h * s); } });
   for (const p of motes) { const r = ((p.d + t * .012 * p.s) % 1) * len, aa = th + (p.a * 2 - 1) * half * 1.25 + Math.sin(t * .4 + p.p) * .03, tw = .5 + .5 * Math.sin(t * 1.8 + p.p * 5); x.globalAlpha = clamp((1 - r / len) * tw * .95) * gr; const z = p.s * 3.4; x.drawImage(glow[3], lx + Math.cos(aa) * r - z / 2, ly + Math.sin(aa) * r - z / 2, z, z); }
   x.restore(); words.forEach((o, i) => { x.globalAlpha = .78 + .22 * Math.max(+A[i].style.getPropertyValue('--on'), i === hk ? 1 : 0); x.drawImage(o.n, xs[i] - o.w / 2, wy[i] - o.h / 2, o.w, o.h); }); x.globalAlpha = 1;
   lamp(t, dt, lx, ly, th, fl, gr, kick);
@@ -95,6 +98,7 @@ function lamp(t, dt, lx, ly, th, fl, gr, kick) {
 }
 
 const lng = $('.lng', nv); addEventListener('pointerdown', e => { if (!lng.contains(e.target)) lng.open = false; }); addEventListener('keydown', e => { if (e.key === 'Escape') lng.open = false; }); lng.querySelector('[aria-current]').onclick = e => { e.preventDefault(); lng.open = false; };
+let drawn = 0, rolled = 0; addEventListener('scroll', () => { rolled = performance.now(); }, { passive: true }); addEventListener('resize', () => { drawn = 0; });
 let pos = 0, last = 0, born = performance.now(), cur = -1, lit3 = -1, shade = -1, vel = 0, sv = 0;
 addEventListener('vitro-dark', () => born = 1e12); addEventListener('vitro-lit', () => { born = performance.now() + 900; });
 new ResizeObserver(measure).observe(document.body); measure(); pos = at(); setTimeout(measure, 2500);
@@ -105,7 +109,9 @@ function frame(n) {
   const p = at(), o = pos; pos = calm ? p : lerp(pos, p, 1 - Math.pow(.0008, dt)); if (Math.abs(p - pos) < .0004) pos = p; vel = dt ? (pos - o) / dt : 0; sv = lerp(sv, clamp(vel, -1.2, 1.2), .08);
   const u = rest(pos), gr = calm ? 1 : 1 - Math.pow(1 - clamp((n - born) / 1500), 3), i = Math.round(u); if (i !== cur) { cur = i; A.forEach((a, k) => { a.classList.toggle('on', k === i); k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); }
   if (cur >= 0 && i !== lit3) { lit3 = i; pulse = t; }
-  beam(t, dt, u, gr);
+  // full speed only while something moves; the resting light needs far fewer frames
+  const busy = Math.abs(vel) > .02 || t - pulse < 1.3 || gr < 1 || my >= 0 && my < 150 || n - rolled < 300, gap = busy ? (lite ? 33 : 0) : lite ? 50 : 33;
+  if (n - drawn >= gap - 5) { beam(t, clamp((n - drawn) / 1000, 0, .08), u, gr); drawn = n; }
   ride(dt);
   const sh = clamp(scrollY / 160).toFixed(2); if (sh !== shade) scrim.style.opacity = shade = sh;
   if (!document.hidden || calm) requestAnimationFrame(frame); else document.addEventListener('visibilitychange', () => requestAnimationFrame(n => { last = n; frame(n); }), { once: true });

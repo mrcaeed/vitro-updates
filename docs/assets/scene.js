@@ -15,12 +15,15 @@ void main(){vec2 p=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/r;vec2 q=vec2((p.x-.5
   const p = gl.createProgram(), u = {}; for (const [ty, s] of [[gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'], [gl.FRAGMENT_SHADER, F3]]) { const o = gl.createShader(ty); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(p, o); }
   gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { D.classList.add('nogl'); return; } gl.useProgram(p); for (const n of ['r', 'm', 't', 'dim', 'sc', 'ph']) u[n] = gl.getUniformLocation(p, n);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  let W = 0, H = 0, q = 1.35, slow = 0, last = 0, mx = 0, my = 0, tx = 0, ty = 0;
+  // a phone gets hot when it paints the whole screen 60 times a second: the silk is soft and slow, so fewer pixels and frames look the same
+  const lite = matchMedia('(pointer:coarse),(max-width:860px)').matches;
+  let done = 0, sy = -1, W = 0, H = 0, q = lite ? .7 : 1.35, slow = 0, last = 0, mx = 0, my = 0, tx = 0, ty = 0;
   const size = () => { const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, q, Math.sqrt(1.7e6 / Math.max(1, w * h))); W = cv.width = Math.round(w * d); H = cv.height = Math.round(h * d); };
   addEventListener('resize', size); size(); addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; } }, { passive: true });
   const loop = n => {
-    if (last && n - last > 30 && n - last < 400) slow++; else slow = Math.max(0, slow - 2); last = n; if (slow > 45 && q > .55) { q *= .8; slow = 0; size(); }
-    mx += (tx - mx) * .035; my += (ty - my) * .035; const s = scrollY / innerHeight; gl.viewport(0, 0, W, H); gl.uniform2f(u.r, W, H); gl.uniform2f(u.m, mx, my); gl.uniform1f(u.t, calm ? 8 : 8 + n / 1000 % 7200); gl.uniform1f(u.dim, page * (1 - Math.min(1, Math.max(0, s * 1.2 - .1)))); gl.uniform1f(u.sc, s); gl.uniform1f(u.ph, W < H ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (last && n - last > (lite ? 42 : 30) && n - last < 400) slow++; else slow = Math.max(0, slow - 2); last = n; if (slow > 45 && q > (lite ? .5 : .55)) { q *= .8; slow = 0; size(); }
+    const busy = scrollY !== sy || Math.abs(tx - mx) + Math.abs(ty - my) > .004, gap = lite ? (scrollY > innerHeight && !busy ? 66 : 33) : busy ? 0 : 33; if (!calm && n - done < gap - 5) return void requestAnimationFrame(loop);
+    const k = done ? 1 - Math.pow(.965, Math.min(6, (n - done) / 16.7)) : .035; done = n; sy = scrollY; mx += (tx - mx) * k; my += (ty - my) * k; const s = scrollY / innerHeight; gl.viewport(0, 0, W, H); gl.uniform2f(u.r, W, H); gl.uniform2f(u.m, mx, my); gl.uniform1f(u.t, calm ? 8 : 8 + n / 1000 % 7200); gl.uniform1f(u.dim, page * (1 - Math.min(1, Math.max(0, s * 1.2 - .1)))); gl.uniform1f(u.sc, s); gl.uniform1f(u.ph, W < H ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (!calm) requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop); if (calm) for (const n of ['scroll', 'resize']) addEventListener(n, () => requestAnimationFrame(loop), { passive: true });
