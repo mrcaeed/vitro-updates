@@ -142,6 +142,16 @@ def software(t, lang):
             "publisher": {"@type": "Organization", "name": "Naviru", "url": SITE}}
 
 
+def install(t):
+    G = t["get"]
+    ic = lambda d: f'<i class="ix" data-i="{d}" aria-hidden="true"></i>'
+    num = lambda i: fa(t, str(i + 1))
+    sat = "".join(f'<button class="sat{" on" if d == "tv" else ""}" data-d="{d}">{ic(d)}<b>{e(x["h"])}</b></button>' for d, x in G.items())
+    orb = "".join(f'<a class="ob{" on" if d == "tv" else ""}" data-d="{d}" data-get="{d}" href="{dl(d)}">{ic(d)}<b>{e(x["b"])}</b>{use("down")}</a>' for d, x in G.items())
+    stp = "".join(f'<div class="sp{" on" if d == "tv" else ""}" data-d="{d}"><h3>{e(x["h"])}</h3><p>{e(x["p"])}</p><ol>{"".join(f"<li><b>{num(i)}</b><span>{e(s)}</span></li>" for i, s in enumerate(x["s"]))}</ol></div>' for d, x in G.items())
+    return f'<div class="inst i4"><div class="uni"><i class="ring r-a"></i><i class="ring r-b"></i><svg class="pr" viewBox="0 0 200 200"><defs><linearGradient id="pg"><stop stop-color="#4fe3ff"/><stop offset="1" stop-color="#b07bff"/></linearGradient></defs><circle cx="100" cy="100" r="95"/><circle class="go2" cx="100" cy="100" r="95"/></svg><div class="iorb"><i class="lq"><u></u><u></u></i>{orb}<i class="gl"></i></div>{sat}</div><div class="sps">{stp}</div></div>'
+
+
 def page(lang):
     t = T[lang]
     up = t["up"]; a = up + "assets/"; F = t["feats"]
@@ -152,7 +162,6 @@ def page(lang):
     btn = lambda act, ic, lab, c="", pid="", p=False: f'<button class="b {c}"{pid} data-act="{act}" aria-label="{e(lab)}" title="{e(lab)}"{" aria-pressed=false" if p else ""}>{use(ic)}</button>'
     ths = "".join(f'<button class="th" data-i="{i}" aria-label="{e(c["n"])}"><img src="{a}tv/{f}-s.jpg" alt="" width="320" height="180"></button>' for i, (c, f) in enumerate(zip(t["ch"], CLIPS)))
     dls = "".join(f'<a class="d g" data-dev="{d}" href="{dl(d)}"><i class="rim"></i><i class="ln"></i><span class="ic"><span class="dv" style="background-image:url({a}{asset("ic-" + d + ".webp")})"></span></span><span><strong>{e(x[0])}</strong><small>{e(x[1])}</small></span>{use("down")}</a>' for d, x in t["dls"].items())
-    gets = "".join(f'<div class="g rv"><span class="big">{use(ICONS[d])}</span><h3>{e(x["h"])}</h3><p>{e(x["p"])}</p><ol>{"".join(f"<li>{e(s)}</li>" for s in x["s"])}</ol><a class="go" data-get="{d}" href="{dl(d)}">{use("down")}{e(x["b"])}</a></div>' for d, x in t["get"].items())
     faq = "".join(f'<details class="g"><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in t["faq"])
     gds = "".join(f'<a class="gd g rv" href="guide/{g}/{IX}">{use(x["i"])}<h3>{e(x["h"])}</h3><p>{e(x["s"])}</p></a>' for g, x in t["guides"].items())
     pic = lambda n: f'<img src="{a}tv/{n}-s.jpg" alt="" width="320" height="180" loading="lazy">'
@@ -181,7 +190,7 @@ def page(lang):
 <div class="bar"><button class="b" id="play" data-act="play" aria-label="{e(k["pause"])}"><span class="z">{use("pause")}</span><span class="y">{use("play")}</span></button>{btn("prev", "prev", k["prev"], "o")}{btn("next", "next", k["next"])}<span id="tm"></span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="{e(k["seek"])}">{btn("snd", "snd", k["snd"], p=True)}{btn("weak", "wave", k["weak"], p=True)}{btn("cc", "cc", k["cc"], "o", p=True)}{btn("pip", "pip", k["pip"], "o", ' id="bpip"', True)}{btn("fs", "fs", k["fs"])}</div></div></div>
 <div class="say"><h1><b class="lh">{e(t["h1"])}</b><span>{e(t["h1s"])}</span></h1><div class="pill g"><span>Xtream</span><i>/</i><span>M3U</span></div><div class="dls">{dls}</div></div></div>
 <section id="features" class="fv"><div class="w"><h2>{e(T1["f"][0])}</h2><p class="sub">{e(T1["f"][1])}</p></div><div class="stg">{feat}</div></section>
-<section class="w" id="download"><h2>{e(T1["d"][0])}</h2><p class="sub">{e(T1["d"][1])}</p><div class="get">{gets}</div><p class="ver">{e(t["ver"])} <span data-version>{fa(t, VERSION)}</span></p></section>
+<section class="w" id="download"><h2>{e(T1["d"][0])}</h2><p class="sub">{e(T1["d"][1])}</p>{install(t)}<p class="ver">{e(t["ver"])} <span data-version>{fa(t, VERSION)}</span></p></section>
 <section class="w" id="guide"><h2>{e(t["gh"])}</h2><div class="gs">{gds}</div></section>
 <section class="w faq" id="faq"><h2>{e(T1["q"])}</h2>{faq}</section>
 <div class="w"><aside class="nv g"><div><h3>{e(nh)}</h3><p>{e(np)}</p></div><a href="{NAVIRU}" rel="noopener">{e(nb)}</a></aside></div>
@@ -190,7 +199,7 @@ def page(lang):
 <script type="application/json" id="strings">{j(st)}</script>
 <script src="{a}{asset("app.js")}" defer></script>
 <script src="{a}{asset("remote.js")}" defer></script>
-<script src="{a}{asset("scenes.js")}" defer></script>{f'<script src="{a}{asset("intro.js")}" defer></script>' if NEXT else ""}
+<script src="{a}{asset("scenes.js")}" defer></script><script src="{a}{asset("orb.js")}" defer></script>{f'<script src="{a}{asset("intro.js")}" defer></script>' if NEXT else ""}
 {menu(a)}
 </body>
 </html>
@@ -241,7 +250,7 @@ if __name__ == "__main__":
             (p / "index.html").write_text(text)
             urls.append((path, SITE + t["path"] + path))
     (OUT / "assets/icon.svg").write_text(ICON)
-    for f in ("style.css", "app.js", "remote.js", "scenes.js", "menu.js", "scene.js", "stats.js", "intro.js", "ic-tv.webp", "ic-phone.webp", "ic-win.webp"):
+    for f in ("style.css", "app.js", "remote.js", "scenes.js", "orb.js", "menu.js", "scene.js", "stats.js", "intro.js", "ic-tv.webp", "ic-phone.webp", "ic-win.webp"):
         shutil.copy(HERE / f, OUT / "assets" / f)
     (OUT / "assets/style.css").write_text(armour((HERE / "style.css").read_text()))
     if OUT == DOCS:
