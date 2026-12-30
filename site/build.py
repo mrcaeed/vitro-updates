@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Builds the Vitro website into docs/ (Persian at /, English at /en/).
+
+Texts live in texts.py, the look in style.css, the television in app.js.
+Run:  python3 site/build.py            the real site
+      python3 site/build.py DIR        a copy that opens from plain files (links end in index.html)
+"""
+import html, json, pathlib, shutil, sys
+from texts import T
+
+SITE = "https://vitroplayer.com/"
+VERSION = "7.30"  # shown until the page has read the newest one from update.json
+DL = "https://github.com/mrcaeed/vitro-updates/releases/latest/download/"
+NAVIRU = "https://godl.asia/vitro?ref=vitro_landing"
+FILES = {"tv": "Vitro.apk", "phone": "Vitro.apk", "win": "Vitro-Setup.exe"}
+ICONS = {"tv": "tv", "phone": "and", "win": "win"}
+CLIPS = ["night", "dusk", "day", "space", "desert"]
+
+HERE = pathlib.Path(__file__).parent
+DOCS = HERE.parent / "docs"
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else DOCS
+IX = "index.html" if OUT != DOCS else ""
+e = html.escape
+
+
+def use(i):
+    return f'<svg aria-hidden="true"><use href="#{i if i == "mark" else "i-" + i}"/></svg>'
+
+
+def j(x):
+    return json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")
+
+
+def fa(t, x):
+    return str(x).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")) if t["dir"] == "rtl" else str(x)
+
+
+def head(t, lang, path, title, desc, up, lds, extra="", kind="website"):
+    a = up + "assets/"
+    alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{T[l]["path"]}{path}">\n' for l in T)
+    ld = "".join(f'<script type="application/ld+json">{j(x)}</script>\n' for x in lds)
+    return f"""<!DOCTYPE html>
+<html lang="{lang}" dir="{t["dir"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="{SITE}{t["path"]}{path}">
+{alt}<link rel="alternate" hreflang="x-default" href="{SITE}en/{path}">
+<meta name="theme-color" content="#070d24">
+<meta property="og:type" content="{kind}">
+<meta property="og:site_name" content="Vitro">
+<meta property="og:locale" content="{t["loc"]}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{SITE}{t["path"]}{path}">
+<meta property="og:image" content="{SITE}assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{a}icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{a}icon.png">
+<link rel="preload" href="{a}vazirmatn-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+{extra}<link rel="stylesheet" href="{a}style.css">
+<script>document.documentElement.classList.add("js")</script>
+{ld}</head>
+<body>
+{(HERE / "icons.svg").read_text()}"""
+
+
+def top(t, home, other):
+    m = "".join(f'<a class="m" href="{home}#{i}">{e(x)}</a>' for i, x in t["menu"])
+    return f"""<a class="skip" href="#download">{e(t["skip"])}</a>
+<header class="top w g"><a class="brand" href="{home or "#"}" aria-label="Vitro">{use("mark")}VITRO</a>{m}<a href="{other}" lang="{t["other"][1]}" hreflang="{t["other"][1]}">{t["other"][0]}</a><a href="{home}#download" aria-label="{e(t["dlk"])}">{use("down")}</a></header>
+"""
+
+
+def foot(t, lang, home):
+    g = "".join(f'<a href="{home}guide/{k}/{IX}">{e(x["h"])}</a>' for k, x in t["guides"].items())
+    return f"""<footer class="w"><nav aria-label="{e(t["gh"])}">{g}</nav><p>{e(t["foot"])}</p><p>{e(t["only"])}</p><p>{e(t["made"])}</p></footer>"""
+
+
+def dl(k):
+    return DL + FILES[k]
+
+
+def software(t, lang):
+    return {"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": SITE + "#app", "name": "Vitro",
+            "alternateName": ["Vitro Player", "ویترو", "ویترو پلیر"], "url": SITE + t["path"], "description": t["desc"], "inLanguage": lang,
+            "applicationCategory": "MultimediaApplication", "applicationSubCategory": "IPTV player", "operatingSystem": "Android 6.0+, Android TV, Google TV, Windows 64-bit",
+            "softwareVersion": VERSION, "image": SITE + "assets/og.jpg", "downloadUrl": [dl("phone"), dl("win")], "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": [f[0] for f in t["feats"].values()],
+            "publisher": {"@type": "Organization", "name": "Naviru", "url": SITE}}
+
+
+def page(lang):
+    t = T[lang]
+    up = t["up"]; a = up + "assets/"; F = t["feats"]
+    st = dict(t["js"], a=a, ch=[dict(c, f=f) for c, f in zip(t["ch"], CLIPS)])
+    lds = [software(t, lang), {"@context": "https://schema.org", "@type": "WebSite", "name": "Vitro", "url": SITE, "inLanguage": list(T)},
+           {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in t["faq"]]}]
+    k = t["js"]["k"]
+    btn = lambda act, ic, lab, c="", pid="", p=False: f'<button class="b {c}"{pid} data-act="{act}" aria-label="{e(lab)}" title="{e(lab)}"{" aria-pressed=false" if p else ""}>{use(ic)}</button>'
+    ths = "".join(f'<button class="th" data-i="{i}" aria-label="{e(c["n"])}"><img src="{a}tv/{f}-s.jpg" alt="" width="320" height="180"></button>' for i, (c, f) in enumerate(zip(t["ch"], CLIPS)))
+    dls = "".join(f'<a class="d g" data-dev="{d}" href="{dl(d)}"><span class="ic">{use(ICONS[d])}</span><span><strong>{e(x[0])}</strong><small>{e(x[1])}</small></span>{use("down")}</a>' for d, x in t["dls"].items())
+    gets = "".join(f'<div class="g rv"><span class="big">{use(ICONS[d])}</span><h3>{e(x["h"])}</h3><p>{e(x["p"])}</p><ol>{"".join(f"<li>{e(s)}</li>" for s in x["s"])}</ol><a class="go" href="{dl(d)}">{use("down")}{e(x["b"])}</a></div>' for d, x in t["get"].items())
+    faq = "".join(f'<details class="g"><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in t["faq"])
+    gds = "".join(f'<a class="gd g rv" href="guide/{g}/{IX}">{use(x["i"])}<h3>{e(x["h"])}</h3><p>{e(x["s"])}</p></a>' for g, x in t["guides"].items())
+    card = lambda key, demo, c="": f'<article class="card g rv {c}"><h3>{e(F[key][0])}</h3><p>{e(F[key][1])}</p><div class="demo">{demo}</div></article>'
+    pic = lambda n: f'<img src="{a}tv/{n}-s.jpg" alt="" width="320" height="180" loading="lazy">'
+    net = f'<div class="net"><canvas id="px" width="480" height="270" role="img" aria-label="{e(F["net"][0])}"></canvas><div><b id="spq">Full HD</b><span id="spm"></span><label for="spd"><span>{e(t["slow"])}</span><span>{e(t["fast"])}</span></label><input type="range" id="spd" min="0" max="100" value="80" aria-label="{e(t["spd"])}"></div></div>'
+    voice = f'<div class="mic">{use("mic")}<span id="say">{e(t["js"]["say"][0][0])}</span><span class="wv" aria-hidden="true">{"".join(f"<i style=--i:{i}></i>" for i in range(6))}</span></div><div id="sayr">{e(t["js"]["say"][0][1])}</div>'
+    code = '<div id="code" aria-hidden="true">' + "".join(f"<b>{fa(t, n)}</b>" for n in "482917") + "</div>"
+    dev = f'<div class="dev" aria-hidden="true"><div>{pic("night")}</div><div>{pic("night")}</div><div>{pic("night")}</div></div>'
+    chips = '<ul class="chips">' + "".join(f"<li>{e(x)}</li>" for x in t["chips"]) + "</ul>"
+    hm = '<div class="hm">' + "".join(f"<figure>{pic(n)}<figcaption>{e(x)}</figcaption></figure>" for n, x in zip(["desert", "dusk", "space", "day"], t["hm"])) + "</div>"
+    nh, np, nb = t["naviru"]; T1 = t["sec"]
+    pre = f'<link rel="preload" href="{a}tv/night.jpg" as="image" fetchpriority="high">\n'
+    return head(t, lang, "", t["title"], t["desc"], up, lds, pre) + f"""<canvas id="gl" aria-hidden="true"></canvas>
+{top(t, "", t["other"][2] + IX)}<main>
+<div class="hero w"><div id="stage"><div id="tv" class="load boot" data-q="0"><canvas id="amb" width="16" height="9" aria-hidden="true"></canvas><div class="ply bk b"></div><div class="ply bk a"></div>{"".join(f'<div class="ply edge" style="--i:{i}"></div>' for i in range(8, 0, -1))}
+<div class="fr"><div id="chs" role="group" aria-label="{e(k["chs"])}">{ths}</div><div id="scr"><video id="vid" muted loop playsinline autoplay preload="auto" poster="{a}tv/night.jpg" aria-label="{e(t["ch"][0]["n"])}"></video><div class="inf"><div><strong id="cn">{e(t["ch"][0]["n"])}</strong><small id="cd">{e(t["ch"][0]["d"])}</small></div><span class="tag lv">{e(t["live"])}</span><span class="tag" id="q">240p</span></div><div id="cct"></div><div id="toast" role="status"></div><div class="ldr"><div id="ring"><span id="pc"></span></div><span id="ld"></span></div><div class="bigp g">{use("play")}</div></div></div>
+<div class="pip"><video id="pvid" muted loop playsinline preload="none" aria-hidden="true"></video><button class="sw" data-act="swap" aria-label="{e(k["swap"])}" title="{e(k["swap"])}"><span id="pn"></span></button><button class="x" data-act="pip" aria-label="{e(k["pipx"])}">{use("x")}</button></div>
+<div class="bar"><button class="b" id="play" data-act="play" aria-label="{e(k["pause"])}"><span class="z">{use("pause")}</span><span class="y">{use("play")}</span></button>{btn("prev", "prev", k["prev"], "o")}{btn("next", "next", k["next"])}<span id="tm"></span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="{e(k["seek"])}">{btn("snd", "snd", k["snd"], p=True)}{btn("weak", "wave", k["weak"], p=True)}{btn("cc", "cc", k["cc"], "o", p=True)}{btn("pip", "pip", k["pip"], "o", ' id="bpip"', True)}{btn("fs", "fs", k["fs"])}</div>
+<div class="disc" aria-hidden="true">{"".join(f'<i style="--i:{i}"></i>' for i in range(7))}</div><canvas id="ref" width="96" height="54" aria-hidden="true"></canvas></div></div>
+<div class="say"><h1><b>{e(t["h1"])}</b><span>{e(t["h1s"])}</span></h1><div class="pill g"><span>Xtream</span><i>/</i><span>M3U</span></div><div class="dls">{dls}</div></div></div>
+<section class="w" id="features"><h2>{e(T1["f"][0])}</h2><p class="sub">{e(T1["f"][1])}</p><div class="bento">{card("net", net, "l")}{card("voice", voice)}{card("code", code)}{card("sync", dev)}{card("player", chips)}{card("home", hm, "l")}{card("lang", '<ul class="chips">' + "".join(f"<li>{x}</li>" for x in ["فارسی", "English", "العربية", "Türkçe", "Русский", "Español", "Français", "Deutsch"]) + "</ul>")}</div></section>
+<section class="w" id="download"><h2>{e(T1["d"][0])}</h2><p class="sub">{e(T1["d"][1])}</p><div class="get">{gets}</div><p class="ver">{e(t["ver"])} <span data-version>{fa(t, VERSION)}</span></p></section>
+<section class="w" id="guide"><h2>{e(t["gh"])}</h2><div class="gs">{gds}</div></section>
+<section class="w faq" id="faq"><h2>{e(T1["q"])}</h2>{faq}</section>
+<div class="w"><aside class="nv g"><div><h3>{e(nh)}</h3><p>{e(np)}</p></div><a href="{NAVIRU}" rel="noopener">{e(nb)}</a></aside></div>
+</main>
+{foot(t, lang, "")}
+<script type="application/json" id="strings">{j(st)}</script>
+<script src="{a}app.js" defer></script>
+</body>
+</html>
+"""
+
+
+def guide(lang, key):
+    t = T[lang]; g = t["guides"][key]; path = f"guide/{key}/"; home = "../../"; up = home + t["up"]
+    body = ""
+    for h, items in g["body"]:
+        body += f"<h2>{e(h)}</h2>"
+        for x in items:
+            body += "<ol>" + "".join(f"<li>{e(i)}</li>" for i in x) + "</ol>" if isinstance(x, list) else f"<p>{e(x)}</p>"
+    lds = [{"@context": "https://schema.org", "@type": "Article", "headline": g["h"], "description": g["s"], "inLanguage": lang, "image": SITE + "assets/og.jpg",
+            "mainEntityOfPage": SITE + t["path"] + path, "about": {"@id": SITE + "#app"}, "author": {"@type": "Organization", "name": "Vitro"}, "publisher": {"@type": "Organization", "name": "Vitro", "logo": SITE + "assets/icon.png"}},
+           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Vitro", "item": SITE + t["path"]}, {"@type": "ListItem", "position": 2, "name": g["h"], "item": SITE + t["path"] + path}]}]
+    other = (home + "en/" + path if lang == "fa" else "../../../" + path) + IX
+    foots = foot(t, lang, home)
+    return head(t, lang, path, g["h"] + " | Vitro", g["s"], up, lds, kind="article") + f"""<div id="gl" class="flat" aria-hidden="true"></div>
+{top(t, home + IX, other)}<main class="w"><article class="art g"><p class="crumb"><a href="{home}{IX}">Vitro</a> / {e(t["gh"])}</p><h1>{e(g["h"])}</h1><p>{e(g["lead"])}</p>{body}<a class="go" href="{home}{IX}#download">{use("down")}{e(t["dlk"])}</a></article></main>
+{foots}
+</body>
+</html>
+"""
+
+
+ICON = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3fe0c5"/><stop offset="1" stop-color="#5aa9ff"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="#0a1d27"/><g transform="translate(13 12) scale(.8)"><rect x="10" y="20" width="72" height="72" rx="22" fill="url(#g)"/><rect x="36" y="28" width="72" height="72" rx="22" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><path d="M63 50 85 64 63 78Z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></g></svg>'''
+
+
+def llms():
+    f, n = T["en"], T["fa"]
+    out = f"# Vitro\n\n> {f['desc']}\n\nVitro (ویترو) is a free IPTV player app for Android 6+, Android TV / Google TV and 64-bit Windows. It contains no channels, films or subscriptions: people add the Xtream or M3U list they already have. There is no iPhone, Samsung or LG version yet.\n\n## Features\n"
+    out += "".join(f"- {h}: {p}\n" for h, p in f["feats"].values())
+    out += "\n## Pages\n" + "".join(f"- [{T[l]['title']}]({SITE}{T[l]['path']})\n" + "".join(f"- [{g['h']}]({SITE}{T[l]['path']}guide/{k}/): {g['s']}\n" for k, g in T[l]["guides"].items()) for l in T)
+    out += f"\n## Downloads\n- Android and Android TV (APK): {dl('phone')}\n- Windows installer: {dl('win')}\n\n## Questions\n" + "".join(f"### {q}\n{x}\n\n" for q, x in f["faq"])
+    return out + f"## فارسی\n{n['desc']}\n"
+
+
+if __name__ == "__main__":
+    if OUT != DOCS:
+        shutil.copytree(DOCS / "assets", OUT / "assets", dirs_exist_ok=True)
+    (OUT / "assets").mkdir(parents=True, exist_ok=True)
+    urls = []
+    for lang, t in T.items():
+        for path, text in [("", page(lang))] + [(f"guide/{k}/", guide(lang, k)) for k in t["guides"]]:
+            p = OUT / t["path"] / path
+            p.mkdir(parents=True, exist_ok=True)
+            (p / "index.html").write_text(text)
+            urls.append((path, SITE + t["path"] + path))
+    (OUT / "assets/icon.svg").write_text(ICON)
+    for f in ("style.css", "app.js"):
+        shutil.copy(HERE / f, OUT / "assets" / f)
+    if OUT == DOCS:
+        (OUT / ".nojekyll").touch()
+        bots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Bingbot"])
+        (OUT / "robots.txt").write_text(bots + f"Sitemap: {SITE}sitemap.xml\n")
+        (OUT / "llms.txt").write_text(llms())
+        alts = lambda p: "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{T[l]["path"]}{p}"/>' for l in T)
+        (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+            + "".join(f"<url><loc>{u}</loc>{alts(p)}</url>\n" for p, u in urls) + "</urlset>\n")

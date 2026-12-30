@@ -1,0 +1,47 @@
+name: Release for the website
+
+# The app's build pushes new installers and update.json here. This turns them into a
+# normal GitHub release, so the website's download links always give the newest version:
+#   https://github.com/mrcaeed/vitro-updates/releases/latest/download/Vitro.apk
+#   https://github.com/mrcaeed/vitro-updates/releases/latest/download/Vitro-Setup.exe
+
+on:
+  push:
+    branches: [main]
+    paths: [update.json, .github/workflows/release.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the installers and join the Windows parts
+        run: |
+          set -euo pipefail
+          mkdir out
+          curl -fsSL --retry 4 -o out/Vitro.apk "$(jq -er .apk update.json)"
+          jq -er '.exeParts[]' update.json > parts.txt
+          while read -r url; do curl -fsSL --retry 4 "$url" >> out/Vitro-Setup.exe; done < parts.txt
+          # An APK is a zip ("PK") and an installer starts with "MZ": stop rather than publish a broken file.
+          [ "$(head -c 2 out/Vitro.apk)" = PK ]
+          [ "$(head -c 2 out/Vitro-Setup.exe)" = MZ ]
+          ls -la out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$(jq -er .versionName update.json)"
+          jq -r '.notes // ""' update.json > notes.md
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" out/* --clobber
+          else
+            gh release create "$tag" out/* --latest --title "Vitro ${tag#v}" --notes-file notes.md
+          fi

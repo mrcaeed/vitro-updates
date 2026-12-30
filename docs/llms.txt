@@ -1,0 +1,53 @@
+# Vitro
+
+> Vitro is a free IPTV player for your own Xtream and M3U lists: live channels, movies and series, voice search and steady playback on weak internet, on Android phones, Android TV and Windows.
+
+Vitro (ویترو) is a free IPTV player app for Android 6+, Android TV / Google TV and 64-bit Windows. It contains no channels, films or subscriptions: people add the Xtream or M3U list they already have. There is no iPhone, Samsung or LG version yet.
+
+## Features
+- Weak internet, steady playback: Quality moves up and down with your connection speed, and after a drop playback reconnects by itself.
+- Say it, find it: Find channels, movies and series by voice or typing, even with a spelling mistake.
+- Sign in on your TV with 6 digits: Add the account on your phone, then enter the code from the TV.
+- Every device in step: Favourites and continue watching stay the same on your phone, TV and computer.
+- A player with everything: All the viewing tools, without the clutter.
+- A home screen that knows you: Continue watching, today’s matches, new titles and a pick for tonight, all on the first screen.
+- In 8 languages: Menus in your own language, right-to-left included.
+
+## Pages
+- [Vitro | پلیر IPTV رایگان برای اندروید، Android TV و ویندوز](https://vitroplayer.com/)
+- [نصب پلیر IPTV روی Android TV](https://vitroplayer.com/guide/android-tv/): نصب Vitro روی تلویزیون یا باکس اندرویدی با مرورگر یا فلش، و ورود به اکانت با کد ۶ رقمی.
+- [فرق Xtream و M3U و وارد کردن لیست](https://vitroplayer.com/guide/xtream-m3u/): تفاوت مشخصات Xtream Codes و لینک M3U، و اینکه هر کدام را چطور در Vitro وارد کنید.
+- [چرا IPTV قطع و وصل می‌شود؟](https://vitroplayer.com/guide/buffering/): دلیل‌های رایج بافر شدن IPTV و چند کار ساده برای پخش روان‌تر روی تلویزیون، گوشی و کامپیوتر.
+- [Vitro | Free IPTV player for Android, Android TV and Windows](https://vitroplayer.com/en/)
+- [How to install an IPTV player on Android TV](https://vitroplayer.com/en/guide/android-tv/): Install Vitro on an Android TV or box with a browser or USB stick, then sign in with a 6-digit code.
+- [Xtream or M3U: the difference, and how to add a list](https://vitroplayer.com/en/guide/xtream-m3u/): What Xtream Codes details and M3U links are, and how to add either one to Vitro.
+- [Why does IPTV keep buffering?](https://vitroplayer.com/en/guide/buffering/): Common reasons IPTV stops and buffers, and simple steps for smoother playback on a TV, phone or computer.
+
+## Downloads
+- Android and Android TV (APK): https://github.com/mrcaeed/vitro-updates/releases/latest/download/Vitro.apk
+- Windows installer: https://github.com/mrcaeed/vitro-updates/releases/latest/download/Vitro-Setup.exe
+
+## Questions
+### Does it come with channels?
+No. Vitro is only a player, with no channels, movies or subscriptions. You add the list from a service you already have.
+
+### Is Vitro free?
+Yes. Vitro is free to download and use.
+
+### Which services does it work with?
+Any service that gives you Xtream Codes details or an M3U link.
+
+### Will it run on my TV?
+Yes, if it runs Android TV or Google TV. There is no Samsung or LG version yet.
+
+### Is there an iPhone version?
+Not yet. Vitro is currently for Android, Android TV and Windows.
+
+### Where are my account details kept?
+On your own device. Your password is never sent for syncing.
+
+### How does it update?
+The app tells you when there is a new version. Your accounts and favourites stay in place.
+
+## فارسی
+Vitro (ویترو) پلیر IPTV رایگان برای لیست Xtream و M3U خود شماست: پخش زنده، فیلم و سریال، جست‌وجوی صوتی و پخش پایدار با اینترنت ضعیف، روی گوشی اندروید، Android TV و ویندوز.
