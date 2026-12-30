@@ -5,7 +5,7 @@ Texts live in texts.py, the look in style.css, the television in app.js.
 Run:  python3 site/build.py            the real site
       python3 site/build.py DIR        a copy that opens from plain files (links end in index.html)
 """
-import html, json, pathlib, shutil, sys
+import hashlib, html, json, pathlib, shutil, sys
 from texts import T
 
 SITE = "https://vitroplayer.com/"
@@ -21,6 +21,15 @@ DOCS = HERE.parent / "docs"
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else DOCS
 IX = "index.html" if OUT != DOCS else ""
 e = html.escape
+
+
+def ver(f):
+    """Short content hash, so browsers never keep an old style or script."""
+    return hashlib.sha1((HERE / f).read_bytes()).hexdigest()[:8]
+
+
+def asset(f):
+    return f + (f"?v={ver(f)}" if OUT == DOCS else "")
 
 
 def use(i):
@@ -65,7 +74,7 @@ def head(t, lang, path, title, desc, up, lds, extra="", kind="website"):
 <link rel="icon" href="{a}icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{a}icon.png">
 <link rel="preload" href="{a}vazirmatn-extrabold.woff2" as="font" type="font/woff2" crossorigin>
-{extra}<link rel="stylesheet" href="{a}style.css">
+{extra}<link rel="stylesheet" href="{a}{asset("style.css")}">
 <script>document.documentElement.classList.add("js")</script>
 {ld}</head>
 <body>
@@ -136,7 +145,7 @@ def page(lang):
 </main>
 {foot(t, lang, "")}
 <script type="application/json" id="strings">{j(st)}</script>
-<script src="{a}app.js" defer></script>
+<script src="{a}{asset("app.js")}" defer></script>
 </body>
 </html>
 """
@@ -190,6 +199,7 @@ if __name__ == "__main__":
         shutil.copy(HERE / f, OUT / "assets" / f)
     if OUT == DOCS:
         (OUT / ".nojekyll").touch()
+        (OUT / "CNAME").write_text(SITE.split("/")[2] + "\n")
         bots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Bingbot"])
         (OUT / "robots.txt").write_text(bots + f"Sitemap: {SITE}sitemap.xml\n")
         (OUT / "llms.txt").write_text(llms())
