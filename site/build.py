@@ -5,7 +5,7 @@ Texts live in texts.py, the look in style.css, the television in app.js.
 Run:  python3 site/build.py            the real site
       python3 site/build.py DIR        a copy that opens from plain files (links end in index.html)
 """
-import hashlib, html, json, pathlib, shutil, sys
+import hashlib, html, json, os, pathlib, re, shutil, sys
 from texts import T
 
 SITE = "https://vitroplayer.com/"
@@ -25,7 +25,16 @@ e = html.escape
 
 def ver(f):
     """Short content hash, so browsers never keep an old style or script."""
-    return hashlib.sha1((HERE / f).read_bytes()).hexdigest()[:8]
+    return hashlib.sha1((HERE / f).read_bytes() + b"1").hexdigest()[:8]
+
+
+def armour(css):
+    """Dark-mode extensions repaint pages with plain rules (black boxes on hover, dull text). Marking every colour as important keeps ours."""
+    keep = []
+    css = re.sub(r"@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", lambda m: keep.append(m[0]) or f"@@{len(keep) - 1}@@", css)
+    css = re.sub(r"([{;]\s*(?:color|background|background-color|-webkit-background-clip|background-clip|background-size|background-position|background-repeat)\s*:)([^;}!]+)(?=[;}])", r"\1\2!important", css)
+    css = "body *,body ::before,body ::after{color:inherit!important;background-color:transparent!important}\n" + css
+    return re.sub(r"@@(\d+)@@", lambda m: keep[int(m[1])], css)
 
 
 def asset(f):
@@ -45,7 +54,8 @@ def fa(t, x):
 
 
 # once per visit, only at the top of the front page, never for people who ask for less motion
-INTRO = ';try{if(!location.hash&&!sessionStorage.vitroSeen&&!matchMedia("(prefers-reduced-motion:reduce)").matches){sessionStorage.vitroSeen=1;document.documentElement.classList.add("intro")}}catch(e){}'
+NEXT = bool(os.environ.get("NEXT"))  # parts that wait for approval
+INTRO = not NEXT and "" or ';try{if(!location.hash&&!sessionStorage.vitroSeen&&!matchMedia("(prefers-reduced-motion:reduce)").matches){sessionStorage.vitroSeen=1;document.documentElement.classList.add("intro")}}catch(e){}'
 
 
 def head(t, lang, path, title, desc, up, lds, extra="", kind="website", intro=""):
@@ -88,8 +98,11 @@ def head(t, lang, path, title, desc, up, lds, extra="", kind="website", intro=""
 def top(t, home, other, at=None):
     """The menu: menu.js turns the logo into a projector. `at` is the lit section on pages that have no sections."""
     m = "".join(f'<a href="{home}#{i}"{" class=on" if n == (at or 0) else ""}><span>{e(x)}</span></a>' for n, (i, x) in enumerate([("top", t["home"])] + list(t["menu"])))
+    mine = "fa" if t["other"][1] == "en" else "en"; names = {"fa": "فارسی", "en": "English"}
+    rows = "".join(f'<a href="{other if l != mine else "#top"}" lang="{l}" hreflang="{l}"{" aria-current=true" if l == mine else ""}><svg class="fl" aria-hidden="true"><use href="#f-{l}"/></svg><span>{names[l]}</span></a>' for l in names)
+    langs = f'<details class="lng"><summary aria-label="{e(t["lang"])}" title="{e(t["lang"])}">{use("globe")}</summary><div class="lm">{rows}</div></details>'
     return f"""<a class="skip" href="#download">{e(t["skip"])}</a>
-<div id="scrim"></div><header id="nv"{"" if at is None else f' data-at="{at}"'}><canvas aria-hidden="true"></canvas><a class="pl" href="{home or "#top"}" aria-label="Vitro" data-play="{e(t["play_page"])}" data-stop="{e(t["stop_page"])}">{use("mark")}</a><b class="wm" aria-hidden="true">VITRO</b><nav class="v" aria-label="{e(t["secs"])}">{m}</nav><a class="lng" href="{other}" lang="{t["other"][1]}" hreflang="{t["other"][1]}" aria-label="{t["other"][0]}">{"EN" if t["other"][1] == "en" else "فا"}</a>{f'<button id="tvb" aria-label="{e(t["back_tv"])}" tabindex="-1"></button>' if at is None else ""}</header>
+<div id="scrim"></div><header id="nv"{"" if at is None else f' data-at="{at}"'}><canvas aria-hidden="true"></canvas><a class="pl" href="{home or "#top"}" aria-label="Vitro" data-play="{e(t["play_page"])}" data-stop="{e(t["stop_page"])}">{use("mark")}</a><b class="wm" aria-hidden="true">VITRO</b><nav class="v" aria-label="{e(t["secs"])}">{m}</nav>{langs}{f'<button id="tvb" aria-label="{e(t["back_tv"])}" tabindex="-1"></button>' if at is None else ""}</header>
 """
 
 
@@ -113,6 +126,11 @@ def software(t, lang):
             "softwareVersion": VERSION, "image": SITE + "assets/og.jpg", "downloadUrl": [dl("phone"), dl("win")], "isAccessibleForFree": True,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": [f[0] for f in t["feats"].values()],
             "publisher": {"@type": "Organization", "name": "Naviru", "url": SITE}}
+
+
+def newdls(t, a):
+    rows = "".join(f'<a class="n" data-dev="{d}" href="{dl(d)}"><i class="rim"></i><i class="pic" style="background-image:url({a}tv/{p}-s.jpg)"></i><i class="cone"></i><span class="dv" style="background-image:url({a}dev-{i}.webp)"></span><span class="tx"><small>{e(t["dl"])}</small><strong>{e(t["dn"][d])}</strong><small class="su">{e(t["dls"][d][1])}</small></span><i class="eq">{"<b></b>" * 5}</i><span class="gt">{use("down")}</span><i class="ln"><b></b></i></a>' for d, i, p in (("tv", "tv", "night"), ("phone", "phone", "dusk"), ("win", "pc", "day")))
+    return f'<div class="nds" data-b="1">{rows}</div>'
 
 
 def page(lang):
@@ -143,9 +161,8 @@ def page(lang):
 <div class="hero w"><div id="stage"><div id="tv" class="load boot" data-q="0"><canvas id="amb" width="16" height="9" aria-hidden="true"></canvas><div class="ply bk b"></div><div class="ply bk a"></div>{"".join(f'<div class="ply edge" style="--i:{i}"></div>' for i in range(8, 0, -1))}
 <div class="fr"><div id="chs" role="group" aria-label="{e(k["chs"])}">{ths}</div><div id="scr"><video id="vid" muted loop playsinline autoplay preload="auto" poster="{a}tv/night.jpg" aria-label="{e(t["ch"][0]["n"])}"></video><div class="inf"><div><strong id="cn">{e(t["ch"][0]["n"])}</strong><small id="cd">{e(t["ch"][0]["d"])}</small></div><span class="tag lv">{e(t["live"])}</span><span class="tag" id="q">240p</span></div><div id="cct"></div><div id="toast" role="status"></div><div class="ldr"><div id="ring"><span id="pc"></span></div><span id="ld"></span></div><div class="bigp g">{use("play")}</div></div></div>
 <div class="pip"><video id="pvid" muted loop playsinline preload="none" aria-hidden="true"></video><button class="sw" data-act="swap" aria-label="{e(k["swap"])}" title="{e(k["swap"])}"><span id="pn"></span></button><button class="x" data-act="pip" aria-label="{e(k["pipx"])}">{use("x")}</button></div>
-<div class="bar"><button class="b" id="play" data-act="play" aria-label="{e(k["pause"])}"><span class="z">{use("pause")}</span><span class="y">{use("play")}</span></button>{btn("prev", "prev", k["prev"], "o")}{btn("next", "next", k["next"])}<span id="tm"></span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="{e(k["seek"])}">{btn("snd", "snd", k["snd"], p=True)}{btn("weak", "wave", k["weak"], p=True)}{btn("cc", "cc", k["cc"], "o", p=True)}{btn("pip", "pip", k["pip"], "o", ' id="bpip"', True)}{btn("fs", "fs", k["fs"])}</div>
-<div class="disc" aria-hidden="true">{"".join(f'<i style="--i:{i}"></i>' for i in range(7))}</div><canvas id="ref" width="96" height="54" aria-hidden="true"></canvas></div></div>
-<div class="say"><h1><b>{e(t["h1"])}</b><span>{e(t["h1s"])}</span></h1><div class="pill g"><span>Xtream</span><i>/</i><span>M3U</span></div><div class="dls">{dls}</div></div></div>
+<div class="bar"><button class="b" id="play" data-act="play" aria-label="{e(k["pause"])}"><span class="z">{use("pause")}</span><span class="y">{use("play")}</span></button>{btn("prev", "prev", k["prev"], "o")}{btn("next", "next", k["next"])}<span id="tm"></span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="{e(k["seek"])}">{btn("snd", "snd", k["snd"], p=True)}{btn("weak", "wave", k["weak"], p=True)}{btn("cc", "cc", k["cc"], "o", p=True)}{btn("pip", "pip", k["pip"], "o", ' id="bpip"', True)}{btn("fs", "fs", k["fs"])}</div></div></div>
+<div class="say"><h1><b{" class=lh" if NEXT else ""}>{e(t["h1n" if NEXT else "h1"])}</b><span>{e(t["h1s"])}</span></h1><div class="pill g"><span>Xtream</span><i>/</i><span>M3U</span></div>{newdls(t, a) if NEXT else f'<div class="dls">{dls}</div>'}</div></div>
 <section class="w" id="features"><h2>{e(T1["f"][0])}</h2><p class="sub">{e(T1["f"][1])}</p><div class="bento">{card("net", net, "l")}{card("voice", voice)}{card("code", code)}{card("sync", dev)}{card("player", chips)}{card("home", hm, "l")}{card("lang", '<ul class="chips">' + "".join(f"<li>{x}</li>" for x in ["فارسی", "English", "العربية", "Türkçe", "Русский", "Español", "Français", "Deutsch"]) + "</ul>")}</div></section>
 <section class="w" id="download"><h2>{e(T1["d"][0])}</h2><p class="sub">{e(T1["d"][1])}</p><div class="get">{gets}</div><p class="ver">{e(t["ver"])} <span data-version>{fa(t, VERSION)}</span></p></section>
 <section class="w" id="guide"><h2>{e(t["gh"])}</h2><div class="gs">{gds}</div></section>
@@ -154,8 +171,7 @@ def page(lang):
 </main>
 {foot(t, lang, "")}
 <script type="application/json" id="strings">{j(st)}</script>
-<script src="{a}{asset("app.js")}" defer></script>
-<script src="{a}{asset("intro.js")}" defer></script>
+<script src="{a}{asset("app.js")}" defer></script>{f'<script src="{a}{asset("intro.js")}" defer></script>' if NEXT else ""}
 {menu(a)}
 </body>
 </html>
@@ -207,8 +223,9 @@ if __name__ == "__main__":
             (p / "index.html").write_text(text)
             urls.append((path, SITE + t["path"] + path))
     (OUT / "assets/icon.svg").write_text(ICON)
-    for f in ("style.css", "app.js", "menu.js", "scene.js", "intro.js"):
+    for f in ("style.css", "app.js", "menu.js", "scene.js", "intro.js", "dev-tv.webp", "dev-phone.webp", "dev-pc.webp"):
         shutil.copy(HERE / f, OUT / "assets" / f)
+    (OUT / "assets/style.css").write_text(armour((HERE / "style.css").read_text()))
     if OUT == DOCS:
         (OUT / ".nojekyll").touch()
         (OUT / "fc5186c72f91a099dada7b737c2f0cb3.txt").write_text("fc5186c72f91a099dada7b737c2f0cb3")  # IndexNow: lets Bing accept page updates without an account
