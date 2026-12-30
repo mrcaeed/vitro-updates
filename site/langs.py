@@ -2,7 +2,7 @@
 
 A lang_*.py file holds D = dict(...) with, in this order:
 ui: skip, download link, language, home, play page, stop, back to TV, sections | hero: headline (two lines), line above, live, version
-dls: Android TV, Android, Windows | sec: try, install, questions | film: texts of the waiting film section
+dls: Android TV, Android, Windows | sec: try, install, questions | remote: previous, play all, next, power, subtitle of the section | short: names on its seven buttons
 feats: weak internet, voice, 6-digit code, sync, player, home, languages | js, keys: labels and messages of the television
 """
 from texts import T as BASE
@@ -19,7 +19,7 @@ def full(code, d):
         dir="rtl" if code == "ar" else "ltr", loc=d["loc"], path=code + "/", up="../", name=d["name"], title=d["title"], desc=d["desc"],
         **zipped(["skip", "dlk", "lang", "home", "play_page", "stop_page", "back_tv", "secs"], u),
         menu=list(zip(["features", "download", "guide", "faq"], d["menu"], strict=True)),
-        **zipped(["h1", "h1s", "live", "ver"], h), dls=zipped(DEV, d["dls"]), sec=dict(f=s[0], d=s[1], q=s[2]), film=d["film"],
+        **zipped(["h1", "h1s", "live", "ver"], h), dls=zipped(DEV, d["dls"]), sec=dict(f=(s[0][0], d["remote"][4]), d=s[1], q=s[2]), remote=d["remote"][:4], keys=d["short"],
         feats=zipped(FE, d["feats"]), **zipped(["slow", "fast", "spd"], d["speed"]), chips=d["chips"], hm=d["hm"],
         ch=[dict(e, n=n, d=x, cc=cc) for e, (n, x, cc) in zip(en["ch"], d["ch"], strict=True)],
         js=dict(pn=js[0], mbps=js[1], load=js[2:4], weak=js[4:], say=[list(x) for x in d["say"]], k=zipped(KEYS, d["keys"])),

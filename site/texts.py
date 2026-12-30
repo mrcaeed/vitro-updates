@@ -8,7 +8,7 @@ T = {
     h1="پلیر IPTV\nهوشمند و رایگان", h1s="با لیست پخش خودتان", live="زنده", ver="نسخهٔ",
    
     dls=dict(tv=("دانلود برای Android TV", "تلویزیون و باکس اندرویدی"), phone=("دانلود برای اندروید", "گوشی و تبلت، اندروید ۶ به بالا"), win=("دانلود برای ویندوز", "کامپیوتر و لپ‌تاپ، ۶۴ بیتی")),
-    sec=dict(f=("همین‌جا امتحانش کنید", "این‌ها عکس نیستند. نوار سرعت را بکشید و ببینید پخش با اینترنت ضعیف چطور ادامه پیدا می‌کند."), d=("Vitro را نصب کنید", "دستگاهتان را انتخاب کنید. فایل Android TV و گوشی یکی است و خودش با صفحهٔ شما هماهنگ می‌شود."), q="سؤال‌های پرتکرار"),
+    sec=dict(f=("همین‌جا امتحانش کنید", "ریموت دست شماست. هر دکمه را بزنید تا همان امکان روی تلویزیون روشن شود."), d=("Vitro را نصب کنید", "دستگاهتان را انتخاب کنید. فایل Android TV و گوشی یکی است و خودش با صفحهٔ شما هماهنگ می‌شود."), q="سؤال‌های پرتکرار"),
     feats=dict(net=("اینترنت ضعیف، پخش پایدار", "کیفیت با سرعت اینترنت بالا و پایین می‌رود و بعد از قطعی، پخش خودش دوباره وصل می‌شود."),
         voice=("بگویید، پیدا می‌شود", "کانال، فیلم و سریال را با صدا یا نوشتن پیدا کنید، حتی با غلط املایی."),
         code=("ورود به تلویزیون با ۶ رقم", "اکانت را در گوشی بزنید و کد تلویزیون را وارد کنید."),
@@ -16,6 +16,7 @@ T = {
         player=("پلیری که کم نمی‌آورد", "همهٔ ابزارهای تماشا، بدون شلوغی."),
         home=("خانه‌ای که شما را می‌شناسد", "ادامهٔ تماشا، بازی‌های امروز، تازه‌ها و یک پیشنهاد برای امشب، در همان صفحهٔ اول."),
         lang=("به ۸ زبان", "منوها به زبان خودتان، راست‌چین و چپ‌چین.")),
+    remote=["امکان قبلی", "پخش خودکار امکانات", "امکان بعدی", "خاموش و روشن"], keys=["اینترنت ضعیف", "جست‌وجوی صوتی", "کد ۶ رقمی", "هماهنگی", "ابزارها", "صفحهٔ خانه", "۸ زبان"],
     slow="ضعیف", fast="پرسرعت", spd="سرعت اینترنت", chips=["زیرنویس", "زبان صدا", "سرعت پخش", "تایمر خواب", "قسمت بعد خودکار", "پنجرهٔ شناور در گوشی و ویندوز", "انتخاب کیفیت"],
     hm=["ادامهٔ تماشا", "بازی‌های امروز", "پیشنهاد امشب", "ورزش زنده"],
     ch=[dict(n="پخش زندهٔ فوتبال‌های دنیا", d="و همهٔ رشته‌های ورزشی، با لیست خودتان", live=1, at=1457, len=6720, cc=["همه منتظر سوت داورند…", "دروازه‌بان آماده است", "شوت!", "چه ضربه‌ای!"]),
@@ -66,7 +67,7 @@ T = {
     h1="The smart, free\nIPTV player", h1s="For your own playlist", live="LIVE", ver="Version",
    
     dls=dict(tv=("Download for Android TV", "Android TVs and boxes"), phone=("Download for Android", "Phones and tablets, Android 6+"), win=("Download for Windows", "PCs and laptops, 64-bit")),
-    sec=dict(f=("Try it right here", "These are not screenshots. Drag the speed slider and watch how playback carries on when the internet gets weak."), d=("Install Vitro", "Pick your device. Android TV and phones use the same file, and it adapts to your screen."), q="Common questions"),
+    sec=dict(f=("Try it right here", "The remote is in your hands. Press a button and that feature comes on the TV."), d=("Install Vitro", "Pick your device. Android TV and phones use the same file, and it adapts to your screen."), q="Common questions"),
     feats=dict(net=("Weak internet, steady playback", "Quality moves up and down with your connection speed, and after a drop playback reconnects by itself."),
         voice=("Say it, find it", "Find channels, movies and series by voice or typing, even with a spelling mistake."),
         code=("Sign in on your TV with 6 digits", "Add the account on your phone, then enter the code from the TV."),
@@ -74,6 +75,7 @@ T = {
         player=("A player with everything", "All the viewing tools, without the clutter."),
         home=("A home screen that knows you", "Continue watching, today’s matches, new titles and a pick for tonight, all on the first screen."),
         lang=("In 8 languages", "Menus in your own language, right-to-left included.")),
+    remote=["Previous feature", "Play all features", "Next feature", "Power"], keys=["Weak net", "Voice", "TV code", "Sync", "Tools", "Home", "Languages"],
     slow="Weak", fast="Fast", spd="Internet speed", chips=["Subtitles", "Audio language", "Playback speed", "Sleep timer", "Automatic next episode", "Floating window on phone and Windows", "Quality menu"],
     hm=["Continue watching", "Today’s matches", "Tonight’s pick", "Live sport"],
     ch=[dict(n="The world's football, live", d="And every other sport, from your own list", live=1, at=1457, len=6720, cc=["Everyone waits for the whistle…", "The keeper is ready", "He shoots!", "What a strike!"]),
