@@ -65,7 +65,7 @@ def fa(t, x):
 
 # once per visit, only at the top of the front page, never for people who ask for less motion
 NEXT = bool(os.environ.get("NEXT"))  # parts that wait for approval
-INTRO = not NEXT and "" or ';try{if(!location.hash&&!sessionStorage.vitroSeen&&!matchMedia("(prefers-reduced-motion:reduce)").matches){sessionStorage.vitroSeen=1;document.documentElement.classList.add("intro")}}catch(e){}'
+INTRO = ';try{if(!location.hash&&!sessionStorage.vitroSeen&&!matchMedia("(prefers-reduced-motion:reduce)").matches){sessionStorage.vitroSeen=1;document.documentElement.classList.add("intro")}}catch(e){}' if NEXT else ""
 
 
 def head(t, lang, path, title, desc, up, lds, extra="", kind="website", intro=""):
@@ -172,7 +172,7 @@ def page(lang):
 <div class="fr"><div id="chs" role="group" aria-label="{e(k["chs"])}">{ths}</div><div id="scr"><video id="vid" muted loop playsinline autoplay preload="auto" poster="{a}tv/night.jpg" aria-label="{e(t["ch"][0]["n"])}"></video><div class="inf"><div><strong id="cn">{e(t["ch"][0]["n"])}</strong><small id="cd">{e(t["ch"][0]["d"])}</small></div><span class="tag lv">{e(t["live"])}</span><span class="tag" id="q">240p</span></div><div id="cct"></div><div id="toast" role="status"></div><div class="ldr"><div id="ring"><span id="pc"></span></div><span id="ld"></span></div><div class="bigp g">{use("play")}</div></div></div>
 <div class="pip"><video id="pvid" muted loop playsinline preload="none" aria-hidden="true"></video><button class="sw" data-act="swap" aria-label="{e(k["swap"])}" title="{e(k["swap"])}"><span id="pn"></span></button><button class="x" data-act="pip" aria-label="{e(k["pipx"])}">{use("x")}</button></div>
 <div class="bar"><button class="b" id="play" data-act="play" aria-label="{e(k["pause"])}"><span class="z">{use("pause")}</span><span class="y">{use("play")}</span></button>{btn("prev", "prev", k["prev"], "o")}{btn("next", "next", k["next"])}<span id="tm"></span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="{e(k["seek"])}">{btn("snd", "snd", k["snd"], p=True)}{btn("weak", "wave", k["weak"], p=True)}{btn("cc", "cc", k["cc"], "o", p=True)}{btn("pip", "pip", k["pip"], "o", ' id="bpip"', True)}{btn("fs", "fs", k["fs"])}</div></div></div>
-<div class="say"><h1><b{" class=lh" if NEXT else ""}>{e(t["h1n" if NEXT else "h1"])}</b><span>{e(t["h1s"])}</span></h1><div class="pill g"><span>Xtream</span><i>/</i><span>M3U</span></div>{newdls(t, a) if NEXT else f'<div class="dls">{dls}</div>'}</div></div>
+<div class="say"><h1><b class="lh">{e(t["h1"])}</b><span>{e(t["h1s"])}</span></h1><div class="pill g"><span>Xtream</span><i>/</i><span>M3U</span></div>{newdls(t, a) if NEXT else f'<div class="dls">{dls}</div>'}</div></div>
 <section class="w" id="features"><h2>{e(T1["f"][0])}</h2><p class="sub">{e(T1["f"][1])}</p><div class="bento">{card("net", net, "l")}{card("voice", voice)}{card("code", code)}{card("sync", dev)}{card("player", chips)}{card("home", hm, "l")}{card("lang", '<ul class="chips">' + "".join(f"<li>{x}</li>" for x in ["فارسی", "English", "العربية", "Türkçe", "Русский", "Español", "Français", "Deutsch"]) + "</ul>")}</div></section>
 <section class="w" id="download"><h2>{e(T1["d"][0])}</h2><p class="sub">{e(T1["d"][1])}</p><div class="get">{gets}</div><p class="ver">{e(t["ver"])} <span data-version>{fa(t, VERSION)}</span></p></section>
 <section class="w" id="guide"><h2>{e(t["gh"])}</h2><div class="gs">{gds}</div></section>
