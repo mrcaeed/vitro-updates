@@ -199,6 +199,7 @@ if __name__ == "__main__":
         shutil.copy(HERE / f, OUT / "assets" / f)
     if OUT == DOCS:
         (OUT / ".nojekyll").touch()
+        (OUT / "fc5186c72f91a099dada7b737c2f0cb3.txt").write_text("fc5186c72f91a099dada7b737c2f0cb3")  # IndexNow: lets Bing accept page updates without an account
         (OUT / "CNAME").write_text(SITE.split("/")[2] + "\n")
         bots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Bingbot"])
         (OUT / "robots.txt").write_text(bots + f"Sitemap: {SITE}sitemap.xml\n")
