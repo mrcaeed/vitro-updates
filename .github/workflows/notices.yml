@@ -1,0 +1,41 @@
+name: Messages to app users
+on:
+  schedule:
+    # GitHub runs schedules late, so each run keeps looking for ~5.5 h itself (like scores.yml)
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: notices
+  cancel-in-progress: false
+jobs:
+  notices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Copy new messages every 3 minutes
+        run: |
+          git config user.name "vitro-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          end=$(( $(date +%s) + 330*60 ))
+          while :; do
+            git pull -q --rebase origin main || true
+            python3 scripts/notices.py || true
+            git add notices.json
+            if ! git diff --cached --quiet; then
+              git commit -qm "Update messages"
+              for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+            fi
+            [ $(( $(date +%s) + 180 )) -gt $end ] && break
+            sleep 180
+          done
+      - name: Start the next run (scheduled runs come hours late)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run notices.yml --ref main --repo ${{ github.repository }}

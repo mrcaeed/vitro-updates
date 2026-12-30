@@ -8,3 +8,4 @@
 - New password: in the D1 console run `DELETE FROM kv WHERE k = 'pw'`; within ten minutes the Worker writes a one-time code to `kv` (key `setup`), used once at `/setup/<code>`.
 - Tag links you share (`vitroplayer.com/?from=telegram`) to see them as their own source.
 - Test: `npm i miniflare@4` anywhere above this folder, then `node stats/test.mjs`.
+- Messages to app users: written on the private page (kv, key `notices`), served at `/notices.json`. `.github/workflows/notices.yml` copies them into `/notices.json` of this repository every few minutes, which is what the apps read. Ids starting with `p-` belong to the page; entries with any other id can be added to that file by hand and are kept.
