@@ -38,6 +38,13 @@ assert.deepEqual(m(s.dev), { desktop: 1, phone: 2, tv: 1 }); assert.ok(!JSON.str
 assert.deepEqual(s.gh.map(x => [x.day === 'before', x.k, x.n]).sort(), [[false, 'Vitro.apk', 4], [true, 'Vitro-Setup.exe', 3], [true, 'Vitro.apk', 5]]);
 assert.equal(s.appDaily.find(x => x.k === 'tv').m, 25); assert.deepEqual(m(s.installs), { tv: 1 }); assert.equal(s.sync.total, 1);
 const L = await (await go('/api/live', H)).json(); assert.equal(L.site, 4); assert.equal(L.app.find(x => x.k === 'tv').w, 1);
+// messages to the app's users
+const tell = (b, h = { cookie, origin: B }) => go('/api/notices', { method: 'POST', body: JSON.stringify(b), headers: h }), feed = async () => (await (await go('/notices.json')).json()).notices;
+assert.deepEqual(await feed(), []); assert.equal((await tell({ title: 'x' }, { origin: B })).status, 401); assert.equal((await tell({ title: 'x' }, { cookie, origin: 'https://evil.example' })).status, 403);
+for (const b of [{ title: ' ' }, { title: 'x'.repeat(81) }, { title: 'x', body: 'y'.repeat(401) }, { title: 'x', url: 'http://a.b' }, { title: 'x', url: 'javascript:alert(1)' }]) assert.equal((await tell(b)).status, 400);
+const sent = await (await tell({ title: 'سلام', body: 'خط ۱\nخط ۲', url: 'https://vitroplayer.com/' })).json(); assert.equal(sent.notices.length, 1); assert.equal((await tell({ title: 'سلام', body: 'خط ۱\nخط ۲', url: 'https://vitroplayer.com/' })).status, 409);
+const f1 = await feed(); assert.deepEqual(Object.keys(f1[0]), ['id', 'title', 'body', 'url', 'until']); assert.equal(f1[0].body, 'خط ۱\nخط ۲');
+await tell({ stop: f1[0].id }); assert.deepEqual(await feed(), []); assert.equal((await (await go('/api/notices', H)).json()).notices.length, 1);
 for (let i = 0; i < 8; i++) await form('/login', 'wrong'); assert.equal((await form('/login', 'long-enough-pw')).status, 429);
 assert.equal((await (await go('/api/stats?range=yesterday', H)).json()).src.length, 0); assert.equal((await (await go('/api/stats?range=today', H)).json()).src.length, 4);
 console.log('all good'); await mf.dispose();

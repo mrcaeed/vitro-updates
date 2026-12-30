@@ -28,13 +28,21 @@ svg{display:block;width:100%;direction:ltr;overflow:visible}svg text{fill:var(--
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px;white-space:nowrap}th{font-weight:500;color:var(--mut);text-align:start;padding:6px 10px}td{padding:7px 10px;border-top:1px solid #1a2348}td.l{direction:ltr;text-align:end}
 footer{width:min(1240px,100% - 32px);margin:24px auto 50px;color:var(--mut);font-size:13px}
 .live{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}.live b{color:var(--ink)}.live::before{content:"";width:9px;height:9px;border-radius:50%;background:#2ec27e}
+.send{border:0;border-radius:12px;background:var(--cy);color:#04101f;font-weight:600;padding:8px 16px}.send:disabled{opacity:.5}
+dialog{width:min(560px,100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:20px 22px}dialog::backdrop{background:#030612b8}.nt{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.nt h2{margin:0}
+dialog label{display:block;font-size:14px;color:var(--mut);margin-bottom:12px}dialog input,dialog textarea{display:block;width:100%;margin-top:4px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid #3b4780;border-radius:12px;padding:9px 12px;resize:vertical}
+.na{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 0 20px}.na p{flex-basis:100%}.ni{border-top:1px solid #1a2348;padding:10px 0}.ni p{white-space:pre-line;overflow-wrap:anywhere;font-size:14px}.ni b{font-weight:600}
 @media(max-width:900px){.c,.c6,.c8{grid-column:1/-1}.c3{grid-column:span 6}.big{font-size:30px}.c3.c{padding:14px 16px}.c3:has(.row,.none){grid-column:1/-1}}
 </style>
 </head>
 <body>
-<header><img src="https://vitroplayer.com/assets/icon.svg" alt=""><h1>آمار ویترو</h1><span class="live" id="live" role="status">…</span><div id="range" role="group" aria-label="بازهٔ زمانی"></div><form method="post" action="/logout"><button class="out">خروج</button></form></header>
+<header><img src="https://vitroplayer.com/assets/icon.svg" alt=""><h1>آمار ویترو</h1><span class="live" id="live" role="status">…</span><div id="range" role="group" aria-label="بازهٔ زمانی"></div><button class="send" id="open">ارسال نوتیفیکیشن</button><form method="post" action="/logout"><button class="out">خروج</button></form></header>
 <main id="m"><p class="none">در حال گرفتن آمار…</p></main>
 <footer id="f"></footer><div id="tip" role="tooltip"></div>
+<dialog id="news" aria-labelledby="nh"><div class="nt"><h2 id="nh">ارسال نوتیفیکیشن به همه</h2><button class="out" id="shut">بستن</button></div>
+<form id="nf"><label>عنوان<input name="title" maxlength="80" required dir="auto" autocomplete="off"></label><label>متن<textarea name="body" maxlength="400" rows="3" dir="auto"></textarea></label><label>لینک (اختیاری)<input name="url" type="url" maxlength="300" pattern="https://.+" placeholder="https://" dir="ltr" autocomplete="off"></label>
+<p class="sub">به همهٔ برنامه‌های نصب‌شده می‌رسد: تلویزیون، گوشی و ویندوز. برنامه‌ای که باز است معمولاً تا یک ساعت بعد نشانش می‌دهد. دستگاه خاموش هم اگر تا ۷ روز روشن شود، می‌بیند.</p><div class="na" id="na"></div></form>
+<h3>پیام‌های فرستاده‌شده</h3><div id="nl"></div></dialog>
 <script>
 const $ = s => document.querySelector(s), E = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), N = n => Number(n || 0).toLocaleString('fa-IR'), P = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const RANGES = [['today', 'امروز'], ['yesterday', 'دیروز'], ['7', '۷ روز'], ['30', '۳۰ روز'], ['90', '۹۰ روز'], ['365', 'یک سال']];
@@ -116,6 +124,21 @@ const tabs = () => $('#range').innerHTML = RANGES.map(r => `<button data-r="${r[
 document.addEventListener('click', e => { const b = e.target.closest('[data-r]'), m = e.target.closest('[data-more]'); if (b) { range = b.dataset.r; try { localStorage.range = range; } catch {} tabs(); load(); } if (m) { const k = m.dataset.more; openLists.has(k) ? openLists.delete(k) : openLists.add(k); draw(); } });
 const tip = $('#tip'); document.addEventListener('pointermove', e => { const t = e.target.closest && e.target.closest('[data-tip]'); tip.classList.toggle('on', !!t); if (t) { tip.textContent = t.dataset.tip; const w = tip.offsetWidth; tip.style.left = Math.min(innerWidth - w - 8, Math.max(8, e.clientX - w / 2)) + 'px'; tip.style.top = Math.max(8, e.clientY - 48) + 'px'; } });
 let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => S && draw(), 200); });
+/* messages to the app's users */
+const NE = { 400: 'عنوان لازم است و لینک باید با https شروع شود.', 409: 'همین پیام قبلاً فرستاده شده و هنوز فعال است.' };
+let NW = [], NT = 0, ask = false, note = '';
+const drawNews = () => { $('#nl').innerHTML = NW.length ? NW.map(n => `<div class="ni"><b dir="auto">${E(n.title)}</b>${n.body ? `<p dir="auto">${E(n.body)}</p>` : ''}<div class="sub">${date(new Date(n.at + 126e5).toISOString().slice(0, 10))}، ${time(n.at)}، ${n.until > NT ? `فعال <button type="button" class="more" data-stop="${E(n.id)}">دیگر به کسی نشان نده</button>` : 'تمام‌شده'}</div></div>`).join('') : '<p class="none">هنوز پیامی نفرستاده‌ای.</p>'; };
+const acts = () => $('#na').innerHTML = (note ? `<p role="status">${E(note)}</p>` : '') + (ask ? '<p>برای همهٔ کاربرها فرستاده شود؟ پیامی که دیده شد پس گرفته نمی‌شود.</p><button type="button" class="send" id="yes">بله، بفرست</button><button type="button" class="out" id="no">نه</button>' : '<button class="send">ارسال</button>');
+const post = async b => { const r = await fetch('/api/notices', { method: 'POST', body: JSON.stringify(b) }); if (r.status === 401) { location.reload(); throw 0; } if (!r.ok) throw new Error(NE[r.status] || 'فرستاده نشد. دوباره امتحان کن.'); const j = await r.json(); NW = j.notices; NT = j.at; drawNews(); };
+$('#open').onclick = async () => { ask = false; note = ''; acts(); drawNews(); $('#news').showModal(); try { const j = await get('/api/notices'); NW = j.notices; NT = j.at; drawNews(); } catch { $('#nl').innerHTML = '<p class="none">فهرست پیام‌ها گرفته نشد.</p>'; } };
+$('#shut').onclick = () => $('#news').close();
+$('#nf').onsubmit = e => { e.preventDefault(); note = ''; ask = true; acts(); $('#yes').focus(); };
+$('#nf').oninput = () => { if (ask || note) { ask = false; note = ''; acts(); } };
+$('#news').addEventListener('click', async e => {
+  if (e.target.id === 'no') { ask = false; acts(); }
+  if (e.target.id === 'yes') { e.target.disabled = true; try { await post(Object.fromEntries(new FormData($('#nf')))); $('#nf').reset(); note = 'فرستاده شد. تا چند دقیقهٔ دیگر به برنامه‌ها می‌رسد.'; } catch (x) { note = x.message || 'فرستاده نشد. اینترنت را نگاه کن و دوباره امتحان کن.'; } ask = false; acts(); }
+  const s = e.target.dataset.stop; if (s) { e.target.disabled = true; try { await post({ stop: s }); } catch (x) { note = x.message; acts(); } }
+});
 tabs(); pulse().then(load); setInterval(() => document.hidden || pulse(), 60e3); setInterval(() => document.hidden || load(), 600e3);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { pulse(); if (S && Date.now() - S.at > 300e3) load(); } });
 </script>

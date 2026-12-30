@@ -180,6 +180,29 @@ async function setup(req, env, u) {
   return enter(env);
 }
 
+/* ---------- Messages to the app's users: written on the private page, copied into notices.json by a GitHub Action ---------- */
+const news = async env => JSON.parse(await kv(env, 'notices') || '[]');
+/** What the Action reads (public, like notices.json itself): only messages that are still running. */
+const feed = async env => Response.json({ notices: (await news(env)).filter(n => n.until > Date.now()).map(({ id, title, body, url, until }) => ({ id, title, body, ...(url && { url }), until })) }, { headers: { 'cache-control': 'no-store' } });
+const line = (s, n) => cut(s, n + 1).replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim();
+/** {title, body, url} sends a message to everyone; {stop: id} ends one early. */
+async function announce(req, env, u) {
+  if (!ownForm(req, u)) return say('403', 403);
+  const t = await req.text(); let j; try { j = t.length < 6000 && JSON.parse(t); } catch {}
+  if (!j) return say('400', 400);
+  const all = await news(env), now = Date.now();
+  if (j.stop) { for (const n of all) if (n.id === j.stop && n.until > now) n.until = now; }
+  else {
+    const title = line(j.title, 80).replace(/\n/g, ' '), text = line(j.body, 400), url = cut(j.url, 301).trim();
+    let good = true; if (url) try { good = new URL(url).protocol === 'https:' && url.length <= 300 && !/\s/.test(url); } catch { good = false; }
+    if (!title || title.length > 80 || text.length > 400 || !good) return say('400', 400);
+    if (all.some(n => n.until > now && n.title === title && n.body === text && n.url === url)) return say('409', 409); // a double press
+    all.unshift({ id: 'p-' + now.toString(36) + rnd().slice(0, 6), title, body: text, url, at: now, until: now + 7 * DAY });
+  }
+  await put(env, 'notices', JSON.stringify(all.slice(0, 50)));
+  return null;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url), P = u.pathname, post = req.method === 'POST';
@@ -188,11 +211,13 @@ export default {
       if (post && P === '/a') return await app(req, env);
       if (P.startsWith('/setup/') && (post || req.method === 'GET')) return await setup(req, env, u);
       if (post && P === '/login') return await login(req, env, u);
+      if (P === '/notices.json') return await feed(env);
       if (P === '/robots.txt') return say('User-agent: *\nDisallow: /\n', 200);
       if (P !== '/' && !P.startsWith('/api/') && P !== '/logout') return say('404', 404);
       if (!(await signedIn(req, env))) return P === '/' ? door('آمار ویترو', 'این صفحه خصوصی است. رمز را وارد کن.', '/login') : say('401', 401);
       if (post && P === '/logout' && ownForm(req, u)) { await env.DB.prepare('DELETE FROM sessions WHERE h = ?').bind(await sha(token(req))).run(); return new Response(null, { status: 303, headers: { location: '/' } }); }
       const json = x => Response.json(x, { headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
+      if (P === '/api/notices') { const bad = post ? await announce(req, env, u) : null; return bad || json({ at: Date.now(), notices: await news(env) }); }
       if (P === '/api/live') return json(await live(env));
       if (P === '/api/stats') {
         if (Date.now() - Number(await kv(env, 'gh_at') || 0) > 10 * 6e4) ctx.waitUntil(downloads(env).catch(e => console.log(String(e))));
