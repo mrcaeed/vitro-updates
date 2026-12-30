@@ -147,7 +147,7 @@ def page(lang):
     k = t["js"]["k"]
     btn = lambda act, ic, lab, c="", pid="", p=False: f'<button class="b {c}"{pid} data-act="{act}" aria-label="{e(lab)}" title="{e(lab)}"{" aria-pressed=false" if p else ""}>{use(ic)}</button>'
     ths = "".join(f'<button class="th" data-i="{i}" aria-label="{e(c["n"])}"><img src="{a}tv/{f}-s.jpg" alt="" width="320" height="180"></button>' for i, (c, f) in enumerate(zip(t["ch"], CLIPS)))
-    dls = "".join(f'<a class="d g" data-dev="{d}" href="{dl(d)}"><i class="rim"></i><i class="ln"></i><span class="dv" style="background-image:url({a}{asset("dev-" + d + ".webp")})"></span><span><strong>{e(x[0])}</strong><small>{e(x[1])}</small></span><span class="gt">{use("down")}</span></a>' for d, x in t["dls"].items())
+    dls = "".join(f'<a class="d g" data-dev="{d}" href="{dl(d)}"><i class="rim"></i><i class="ln"></i><span class="ic"><span class="dv" style="background-image:url({a}{asset("ic-" + d + ".webp")})"></span></span><span><strong>{e(x[0])}</strong><small>{e(x[1])}</small></span>{use("down")}</a>' for d, x in t["dls"].items())
     gets = "".join(f'<div class="g rv"><span class="big">{use(ICONS[d])}</span><h3>{e(x["h"])}</h3><p>{e(x["p"])}</p><ol>{"".join(f"<li>{e(s)}</li>" for s in x["s"])}</ol><a class="go" data-get="{d}" href="{dl(d)}">{use("down")}{e(x["b"])}</a></div>' for d, x in t["get"].items())
     faq = "".join(f'<details class="g"><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in t["faq"])
     gds = "".join(f'<a class="gd g rv" href="guide/{g}/{IX}">{use(x["i"])}<h3>{e(x["h"])}</h3><p>{e(x["s"])}</p></a>' for g, x in t["guides"].items())
@@ -228,7 +228,7 @@ if __name__ == "__main__":
             (p / "index.html").write_text(text)
             urls.append((path, SITE + t["path"] + path))
     (OUT / "assets/icon.svg").write_text(ICON)
-    for f in ("style.css", "app.js", "menu.js", "scene.js", "stats.js", "intro.js", "dev-tv.webp", "dev-phone.webp", "dev-win.webp"):
+    for f in ("style.css", "app.js", "menu.js", "scene.js", "stats.js", "intro.js", "ic-tv.webp", "ic-phone.webp", "ic-win.webp"):
         shutil.copy(HERE / f, OUT / "assets" / f)
     (OUT / "assets/style.css").write_text(armour((HERE / "style.css").read_text()))
     if OUT == DOCS:
