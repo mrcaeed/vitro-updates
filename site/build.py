@@ -14,7 +14,7 @@ DL = "https://github.com/mrcaeed/vitro-updates/releases/latest/download/"
 NAVIRU = "https://godl.asia/vitro?ref=vitro_landing"
 FILES = {"tv": "Vitro.apk", "phone": "Vitro.apk", "win": "Vitro-Setup.exe"}
 ICONS = {"tv": "tv", "phone": "and", "win": "win"}
-CLIPS = ["night", "dusk", "basket", "city", "desert"]
+CLIPS = ["night", "dusk", "day", "space", "desert"]
 
 HERE = pathlib.Path(__file__).parent
 DOCS = HERE.parent / "docs"
@@ -115,7 +115,7 @@ def page(lang):
     code = '<div id="code" aria-hidden="true">' + "".join(f"<b>{fa(t, n)}</b>" for n in "482917") + "</div>"
     dev = f'<div class="dev" aria-hidden="true"><div>{pic("night")}</div><div>{pic("night")}</div><div>{pic("night")}</div></div>'
     chips = '<ul class="chips">' + "".join(f"<li>{e(x)}</li>" for x in t["chips"]) + "</ul>"
-    hm = '<div class="hm">' + "".join(f"<figure>{pic(n)}<figcaption>{e(x)}</figcaption></figure>" for n, x in zip(["city", "dusk", "desert", "basket"], t["hm"])) + "</div>"
+    hm = '<div class="hm">' + "".join(f"<figure>{pic(n)}<figcaption>{e(x)}</figcaption></figure>" for n, x in zip(["desert", "dusk", "space", "day"], t["hm"])) + "</div>"
     nh, np, nb = t["naviru"]; T1 = t["sec"]
     pre = f'<link rel="preload" href="{a}tv/night.jpg" as="image" fetchpriority="high">\n'
     return head(t, lang, "", t["title"], t["desc"], up, lds, pre) + f"""<canvas id="gl" aria-hidden="true"></canvas>
