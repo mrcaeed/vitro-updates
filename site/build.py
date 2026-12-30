@@ -49,6 +49,8 @@ def head(t, lang, path, title, desc, up, lds, extra="", kind="website"):
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="{SITE}{t["path"]}{path}">
 {alt}<link rel="alternate" hreflang="x-default" href="{SITE}en/{path}">
+<meta name="darkreader-lock">
+<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070d24">
 <meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="Vitro">
