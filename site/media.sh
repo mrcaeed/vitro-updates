@@ -14,6 +14,7 @@ make_() { # name, longest length in seconds, clip ids in playing order
   done
   ffmpeg -v error -y $in -filter_complex "$f${c}concat=n=$k:v=1[o]" -map "[o]" -t "$len" -an \
     -c:v libx264 -preset slow -crf 26 -maxrate 2800k -bufsize 5600k -movflags +faststart "$OUT/$n.mp4"
+  ffmpeg -v error -y -i "$OUT/$n.mp4" -vf scale=480:-2 -an -c:v libx264 -preset slow -crf 30 -movflags +faststart "$OUT/$n-p.mp4" # floating window
   ffmpeg -v error -y -ss 1 -i "$OUT/$n.mp4" -frames:v 1 -q:v 4 "$OUT/$n.jpg"
   ffmpeg -v error -y -ss 1 -i "$OUT/$n.mp4" -frames:v 1 -vf scale=320:-1 -q:v 5 "$OUT/$n-s.jpg"
 }

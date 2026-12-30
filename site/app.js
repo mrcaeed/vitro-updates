@@ -89,7 +89,7 @@ async function tune(n, first) {
   t0 = v.currentTime; tv.classList.remove('load', 'boot'); loops = 0; lastT = 0; state();
   for (let i = 1; i <= (weak ? 1 : 3); i++) { await wait(380); if (my !== tok) return; setQ(i); }
 }
-function mini() { const c = C[pc]; pv.poster = L.a + 'tv/' + c.f + '-s.jpg'; pv.src = src(c); $('#pn').textContent = c.n; if (pip && want) { const r = pv.play(); r && r.catch(() => {}); } }
+function mini() { const c = C[pc]; pv.poster = L.a + 'tv/' + c.f + '-s.jpg'; pv.src = src({ f: c.f + '-p' }); $('#pn').textContent = c.n; if (pip && want) { const r = pv.play(); r && r.catch(() => {}); } }
 let loops = 0, lastT = 0;
 const now = () => pos[ch] + loops * (v.duration || 0) + v.currentTime;
 v.addEventListener('timeupdate', () => { if (v.currentTime + .4 < lastT) loops++; lastT = v.currentTime; bar(); });
