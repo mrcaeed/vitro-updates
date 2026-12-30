@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.500
+Xtream: Three details: a server address, a username and a password.
+
+00:00:06.500 --> 00:00:12.000
+M3U: One link to a file that lists the channels.
+
+00:00:12.000 --> 00:00:17.000
+Open Vitro and choose to add an account.
+
+00:00:17.000 --> 00:00:22.000
+Pick Xtream or M3U.
+
+00:00:22.000 --> 00:00:29.000
+Type the details exactly as your service gave them, including http or https and the port number.
+
+00:00:29.000 --> 00:00:35.000
+Wait a moment while the list is read.
+
+00:00:35.000 --> 00:00:42.000
+Look for extra spaces, capital letters and the port number first.

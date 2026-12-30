@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.500
+Xtream: Tre dati: indirizzo del server, nome utente e password.
+
+00:00:06.500 --> 00:00:12.000
+M3U: Un link a un file con l’elenco dei canali.
+
+00:00:12.000 --> 00:00:17.000
+Apri Vitro e scegli di aggiungere un account.
+
+00:00:17.000 --> 00:00:22.000
+Scegli Xtream o M3U.
+
+00:00:22.000 --> 00:00:29.000
+Scrivi i dati esattamente come li ha dati il servizio, con http o https e il numero di porta.
+
+00:00:29.000 --> 00:00:35.000
+Attendi un momento mentre la lista viene letta.
+
+00:00:35.000 --> 00:00:42.000
+Controlla prima gli spazi in più, le maiuscole e il numero di porta.
