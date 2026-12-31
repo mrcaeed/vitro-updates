@@ -319,7 +319,7 @@ def plain(lang, key):
         tab = '<table class="cmp"><thead><tr>' + "".join(f'<th scope="col">{e(x)}</th>' for x in hd) + "</tr></thead><tbody>" + "".join(f'<tr><th scope="row">{e(x[0])}</th>' + "".join(f'<td data-h="{e(l)}">{e(c)}</td>' for l, c in zip(hd[1:], x[1:])) + "</tr>" for x in rows) + "</tbody></table>"
     src = f'<p class="upd">{e(P[lang]["off"])}: ' + ", ".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in LINKS) + "</p>" if key == "compare" else ""
     lds = [article(t, lang, path, h, s, "AboutPage" if key == "about" else "Article"), software(t, lang), crumbs(t, path, h)]
-    return head(t, lang, path, h if "Vitro" in h else h + " | Vitro", s, up, lds, kind="article") + f"""<div id="bg" aria-hidden="true"></div>
+    return head(t, lang, path, h + " " + t["title"].split(" | ")[1] if key == "about" else h if "Vitro" in h else h + " | Vitro", s, up, lds, kind="article") + f"""<div id="bg" aria-hidden="true"></div>
 {top(lang, home + IX, up, path, 3)}<main class="w"><article class="art g"><p class="crumb"><a href="{home}{IX}">Vitro</a> / {e(t["gh"])}</p><h1>{e(h)}</h1><p>{e(lead)}</p>{tab}{prose(sections)}{src}<a class="go" href="{home}{IX}#download">{use("down")}{e(t["dlk"])}</a>{more(t, lang, home, key)}</article></main>
 {foot(t, lang, home)}
 {menu(up + "assets/")}
