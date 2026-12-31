@@ -197,3 +197,7 @@ footer{padding:44px 0 34px;color:var(--mut);font-size:15px;display:grid;gap:4px}
 /* rest: parts out of sight stop moving; on phones the glass keeps its look without blurring the page behind it on every frame */
 .zz *,.zz ::before,.zz ::after{animation-play-state:paused!important}
 @media (pointer:coarse),(max-width:860px){.g{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+.art table{width:100%;margin-top:26px;border-collapse:collapse;text-align:start;color:#dbe4f8}.art th,.art td{padding:12px 14px;border-bottom:1px solid rgb(140 170 255/.18);text-align:start;vertical-align:top}.art th{font-weight:700;color:var(--ink)}.art thead th{font-size:15px;color:var(--mut)}.facts th{width:34%}
+.nxt ul{list-style:none;padding:0;display:grid;gap:4px}.nxt h2{font-size:20px}.nxt a,.upd a{text-decoration:underline;text-underline-offset:4px}.art .upd{color:var(--mut);font-size:15px;margin-top:22px}
+@media(max-width:700px){.cmp thead{position:absolute;clip-path:inset(50%)}.cmp tr{display:block;padding:14px 0;border-bottom:1px solid rgb(140 170 255/.18)}.cmp th,.cmp td{display:block;padding:3px 0;border:0}.cmp tbody th{font-size:19px}.cmp td::before{content:attr(data-h) ": ";color:var(--mut)}.facts th,.facts td{padding:10px 4px}}

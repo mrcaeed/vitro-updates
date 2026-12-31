@@ -1,0 +1,28 @@
+name: Announce site changes
+
+# After the website changes: wait until it is live, check every page, and tell Bing and
+# the other IndexNow search engines about the new and changed pages.
+
+on:
+  push:
+    branches: [main]
+    paths: [docs/sitemap.xml]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Send every page, not only today's changes
+        type: boolean
+        default: false
+
+concurrency:
+  group: announce
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 site/announce.py ${{ inputs.all && 'all' || '' }}

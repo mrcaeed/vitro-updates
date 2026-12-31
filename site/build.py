@@ -5,11 +5,12 @@ Persian and English texts live in texts.py, the others in lang_*.py, the look in
 Run:  python3 site/build.py            the real site
       python3 site/build.py DIR        a copy that opens from plain files (links end in index.html)
 """
-import hashlib, html, json, os, pathlib, re, shutil, sys
+import datetime, hashlib, html, json, os, pathlib, re, shutil, sys
 from langs import T
+from pages import P, SLUG, LINKS
 
 SITE = "https://vitroplayer.com/"
-VERSION = "7.30"  # shown until the page has read the newest one from update.json
+VERSION = json.loads((pathlib.Path(__file__).parent.parent / "update.json").read_text())["versionName"]  # release.yml rebuilds the site for every new version
 DL = "https://github.com/mrcaeed/vitro-updates/releases/latest/download/"
 NAVIRU = "https://naviruvpn.com/vitro?ref=vitro_landing"
 FILES = {"tv": "Vitro.apk", "phone": "Vitro.apk", "win": "Vitro-Setup.exe"}
@@ -126,11 +127,40 @@ def menu(a):
 
 def foot(t, lang, home):
     g = "".join(f'<a href="{home}guide/{k}/{IX}">{e(x["h"])}</a>' for k, x in t["guides"].items())
+    g += "".join(f'<a href="{home}{SLUG[k]}{IX}">{e(P[lang][k][0])}</a>' for k in SLUG)
     return f"""<footer class="w"><nav aria-label="{e(t["gh"])}">{g}</nav><p>{e(t["foot"])}</p><p>{e(t["only"])}</p><p>{e(t["made"])}</p></footer>"""
 
 
 def dl(k):
     return DL + FILES[k]
+
+
+ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "Vitro", "url": SITE, "logo": SITE + "assets/icon.png", "sameAs": ["https://github.com/mrcaeed/vitro-updates"]}
+
+
+def article(t, lang, path, h, s, kind="Article"):
+    return {"@context": "https://schema.org", "@type": kind, "headline": h, "description": s, "inLanguage": lang, "image": SITE + "assets/og.jpg", "datePublished": "@@NEW@@", "dateModified": "@@MOD@@",
+            "mainEntityOfPage": SITE + t["path"] + path, "about": {"@id": SITE + "#app"}, "author": ORG, "publisher": ORG}
+
+
+def crumbs(t, path, h):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Vitro", "item": SITE + t["path"]}, {"@type": "ListItem", "position": 2, "name": h, "item": SITE + t["path"] + path}]}
+
+
+def prose(sections):
+    out = ""
+    for h, items in sections:
+        out += f"<h2>{e(h)}</h2>"
+        for x in items:
+            out += "<ol>" + "".join(f"<li>{e(i)}</li>" for i in x) + "</ol>" if isinstance(x, list) else f"<p>{e(x)}</p>"
+    return out
+
+
+def more(t, lang, home, key):
+    """Links to the other guides and pages, and the day this one last changed."""
+    p = P[lang]
+    ls = [(f"guide/{k}/", g["h"]) for k, g in t["guides"].items() if k != key] + [(SLUG[k], p[k][0]) for k in SLUG if k != key]
+    return f'<nav class="nxt" aria-label="{e(p["nxt"])}"><h2>{e(p["nxt"])}</h2><ul>' + "".join(f'<li><a href="{home}{u}{IX}">{e(h)}</a></li>' for u, h in ls) + f'</ul></nav><p class="upd">{e(p["upd"])} <time dir="ltr" datetime="@@MOD@@">@@MOD@@</time></p>'
 
 
 def software(t, lang):
@@ -139,7 +169,8 @@ def software(t, lang):
             "applicationCategory": "MultimediaApplication", "applicationSubCategory": "IPTV player", "operatingSystem": "Android 6.0+, Android TV, Google TV, Windows 64-bit",
             "softwareVersion": VERSION, "image": SITE + "assets/og.jpg", "downloadUrl": [dl("phone"), dl("win")], "isAccessibleForFree": True,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": [f[0] for f in t["feats"].values()],
-            "publisher": {"@type": "Organization", "name": "Naviru", "url": SITE}}
+            "sameAs": ["https://github.com/mrcaeed/vitro-updates"], "releaseNotes": "https://github.com/mrcaeed/vitro-updates/releases/latest",
+            "publisher": ORG}
 
 
 def install(t):
@@ -262,18 +293,13 @@ def page(lang):
 
 def guide(lang, key):
     t = T[lang]; g = t["guides"][key]; path = f"guide/{key}/"; home = "../../"; up = home + t["up"]
-    body = ""
-    for h, items in g["body"]:
-        body += f"<h2>{e(h)}</h2>"
-        for x in items:
-            body += "<ol>" + "".join(f"<li>{e(i)}</li>" for i in x) + "</ol>" if isinstance(x, list) else f"<p>{e(x)}</p>"
-    lds = [{"@context": "https://schema.org", "@type": "Article", "headline": g["h"], "description": g["s"], "inLanguage": lang, "image": SITE + "assets/og.jpg",
-            "mainEntityOfPage": SITE + t["path"] + path, "about": {"@id": SITE + "#app"}, "author": {"@type": "Organization", "name": "Vitro"}, "publisher": {"@type": "Organization", "name": "Vitro", "logo": SITE + "assets/icon.png"}},
+    body = prose(g["body"])
+    lds = [article(t, lang, path, g["h"], g["s"]),
            {"@context": "https://schema.org", "@type": "VideoObject", "name": g["h"], "description": g["s"], "inLanguage": lang, "thumbnailUrl": f"{SITE}assets/vid/{key}.jpg", "contentUrl": f"{SITE}assets/vid/{key}.mp4", "uploadDate": "2026-12-30T00:00:00+00:00", "duration": f"PT{round(STEPS[key][-1])}S"},
-           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Vitro", "item": SITE + t["path"]}, {"@type": "ListItem", "position": 2, "name": g["h"], "item": SITE + t["path"] + path}]}]
+           crumbs(t, path, g["h"])]
     foots = foot(t, lang, home)
     return head(t, lang, path, g["h"] + " | Vitro", g["s"], up, lds, kind="article") + f"""<div id="bg" aria-hidden="true"></div>
-{top(lang, home + IX, up, path, 3)}<main class="w"><article class="art g"><p class="crumb"><a href="{home}{IX}">Vitro</a> / {e(t["gh"])}</p><h1>{e(g["h"])}</h1><p>{e(g["lead"])}</p>{tutorial(t, lang, key, up + "assets/")}{body}<a class="go" href="{home}{IX}#download">{use("down")}{e(t["dlk"])}</a></article></main>
+{top(lang, home + IX, up, path, 3)}<main class="w"><article class="art g"><p class="crumb"><a href="{home}{IX}">Vitro</a> / {e(t["gh"])}</p><h1>{e(g["h"])}</h1><p>{e(g["lead"])}</p>{tutorial(t, lang, key, up + "assets/")}{body}<a class="go" href="{home}{IX}#download">{use("down")}{e(t["dlk"])}</a>{more(t, lang, home, key)}</article></main>
 {foots}
 <script src="{up}assets/{asset("tutorial.js")}" defer></script>
 {menu(up + "assets/")}
@@ -282,14 +308,48 @@ def guide(lang, key):
 """
 
 
+def plain(lang, key):
+    """The pages of pages.py: a table when there is one, then short sections."""
+    t = T[lang]; h, s, lead, table, sections = P[lang][key]; path = SLUG[key]; home = "../" * path.count("/"); up = home + t["up"]
+    tab = ""
+    if key == "about":
+        tab = '<table class="facts"><tbody>' + "".join(f'<tr><th scope="row">{e(a)}</th><td>{e(b.replace("{v}", fa(t, VERSION)))}</td></tr>' for a, b in table) + "</tbody></table>"
+    elif table:
+        hd, *rows = table
+        tab = '<table class="cmp"><thead><tr>' + "".join(f'<th scope="col">{e(x)}</th>' for x in hd) + "</tr></thead><tbody>" + "".join(f'<tr><th scope="row">{e(x[0])}</th>' + "".join(f'<td data-h="{e(l)}">{e(c)}</td>' for l, c in zip(hd[1:], x[1:])) + "</tr>" for x in rows) + "</tbody></table>"
+    src = f'<p class="upd">{e(P[lang]["off"])}: ' + ", ".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in LINKS) + "</p>" if key == "compare" else ""
+    lds = [article(t, lang, path, h, s, "AboutPage" if key == "about" else "Article"), software(t, lang), crumbs(t, path, h)]
+    return head(t, lang, path, h if "Vitro" in h else h + " | Vitro", s, up, lds, kind="article") + f"""<div id="bg" aria-hidden="true"></div>
+{top(lang, home + IX, up, path, 3)}<main class="w"><article class="art g"><p class="crumb"><a href="{home}{IX}">Vitro</a> / {e(t["gh"])}</p><h1>{e(h)}</h1><p>{e(lead)}</p>{tab}{prose(sections)}{src}<a class="go" href="{home}{IX}#download">{use("down")}{e(t["dlk"])}</a>{more(t, lang, home, key)}</article></main>
+{foot(t, lang, home)}
+{menu(up + "assets/")}
+</body>
+</html>
+"""
+
+
+def dated(url, text):
+    """Fills in when a page first appeared and last changed. Only its words count, not a new style or version number."""
+    seen = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style|svg|footer|header|nav)\b.*?</\1>", " ", text, flags=re.S))).replace(fa(T["fa"], VERSION), "").replace(VERSION, "")
+    k = hashlib.sha1(seen.encode()).hexdigest()[:12]; old = DATES.get(url)
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    if not old or old[0] != k:
+        DATES[url] = [k, old[1] if old else today, today]
+    return text.replace("@@NEW@@", DATES[url][1]).replace("@@MOD@@", DATES[url][2])
+
+
+DATES_FILE = HERE / "dates.json"
+DATES = json.loads(DATES_FILE.read_text()) if DATES_FILE.exists() else {}
+
+
 ICON = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3fe0c5"/><stop offset="1" stop-color="#5aa9ff"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="#0a1d27"/><g transform="translate(13 12) scale(.8)"><rect x="10" y="20" width="72" height="72" rx="22" fill="url(#g)"/><rect x="36" y="28" width="72" height="72" rx="22" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><path d="M63 50 85 64 63 78Z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></g></svg>'''
 
 
 def llms():
     f, n = T["en"], T["fa"]
-    out = f"# Vitro\n\n> {f['desc']}\n\nVitro (ویترو) is a free IPTV player app for Android 6+, Android TV / Google TV and 64-bit Windows. It contains no channels, films or subscriptions: people add the Xtream or M3U list they already have. There is no iPhone, Samsung or LG version yet.\n\n## Features\n"
+    out = f"# Vitro\n\n> {f['desc']}\n\nVitro (ویترو) is a free IPTV player app for Android 6+, Android TV / Google TV and 64-bit Windows. It contains no channels, films or subscriptions: people add the Xtream or M3U list they already have. There is no iPhone, Samsung or LG version yet. Current version: {VERSION}.\n\n## Features\n"
     out += "".join(f"- {h}: {p}\n" for h, p in f["feats"].values())
-    out += "\n## Pages\n" + "".join(f"- [{T[l]['title']}]({SITE}{T[l]['path']})\n" + "".join(f"- [{g['h']}]({SITE}{T[l]['path']}guide/{k}/): {g['s']}\n" for k, g in T[l]["guides"].items()) for l in T)
+    out += "\n## Pages\n" + "".join(f"- [{T[l]['title']}]({SITE}{T[l]['path']})\n" + "".join(f"- [{g['h']}]({SITE}{T[l]['path']}guide/{k}/): {g['s']}\n" for k, g in T[l]["guides"].items()) + "".join(f"- [{P[l][k][0]}]({SITE}{T[l]['path']}{SLUG[k]}): {P[l][k][1]}\n" for k in SLUG) for l in T)
     out += f"\n## Downloads\n- Android and Android TV (APK): {dl('phone')}\n- Windows installer: {dl('win')}\n\n## Questions\n" + "".join(f"### {q}\n{x}\n\n" for q, x in f["faq"])
     return out + f"## فارسی\n{n['desc']}\n"
 
@@ -300,10 +360,10 @@ if __name__ == "__main__":
     (OUT / "assets/vid").mkdir(parents=True, exist_ok=True)
     urls = []
     for lang, t in T.items():
-        for path, text in [("", page(lang))] + [(f"guide/{k}/", guide(lang, k)) for k in t["guides"]]:
+        for path, text in [("", page(lang))] + [(f"guide/{k}/", guide(lang, k)) for k in t["guides"]] + [(SLUG[k], plain(lang, k)) for k in SLUG]:
             p = OUT / t["path"] / path
             p.mkdir(parents=True, exist_ok=True)
-            (p / "index.html").write_text(text)
+            (p / "index.html").write_text(dated(SITE + t["path"] + path, text))
             urls.append((path, SITE + t["path"] + path))
         for k in STEPS:
             (OUT / f"assets/vid/{k}.{lang}.vtt").write_text(vtt(t, k))
@@ -312,12 +372,13 @@ if __name__ == "__main__":
         shutil.copy(HERE / f, OUT / "assets" / f)
     (OUT / "assets/style.css").write_text(armour((HERE / "style.css").read_text()))
     if OUT == DOCS:
+        DATES_FILE.write_text(json.dumps(DATES, indent=0) + "\n")
         (OUT / ".nojekyll").touch()
         (OUT / "fc5186c72f91a099dada7b737c2f0cb3.txt").write_text("fc5186c72f91a099dada7b737c2f0cb3")  # IndexNow: lets Bing accept page updates without an account
         (OUT / "CNAME").write_text(SITE.split("/")[2] + "\n")
-        bots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Bingbot"])
+        bots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Bingbot"])
         (OUT / "robots.txt").write_text(bots + f"Sitemap: {SITE}sitemap.xml\n")
         (OUT / "llms.txt").write_text(llms())
         alts = lambda p: "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{T[l]["path"]}{p}"/>' for l in T)
         (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
-            + "".join(f"<url><loc>{u}</loc>{alts(p)}</url>\n" for p, u in urls) + "</urlset>\n")
+            + "".join(f"<url><loc>{u}</loc><lastmod>{DATES[u][2]}</lastmod>{alts(p)}</url>\n" for p, u in urls) + "</urlset>\n")
