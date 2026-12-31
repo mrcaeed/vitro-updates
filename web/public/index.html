@@ -13,11 +13,11 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header>
-  <img src="icon.svg" alt="" width="34" height="34"><b>Vitro</b><span class="tag">تست آیفون</span>
+  <img src="icon.svg" alt="" width="34" height="34"><b>Vitro</b><span class="tag">تست آیفون، نسخه ۳</span>
   <button id="logout" class="quiet" hidden>خروج</button>
 </header>
 
@@ -59,9 +59,10 @@
   <div class="top"><h2 id="title" dir="auto"></h2><button id="close" class="quiet">بستن</button></div>
   <video id="video" controls playsinline hidden></video>
   <p id="videoState" class="note" role="status"></p>
+  <pre id="seen" class="seen" dir="ltr" hidden></pre>
   <div id="methods"></div>
 </dialog>
 
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

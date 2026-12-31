@@ -30,3 +30,6 @@ export function playUrl(base, account, kind, id, ext) {
 export const safariPlays = (ext) => ["m3u8", "mp4", "m4v", "mov"].includes(String(ext).toLowerCase());
 
 export const vlcUrl = (url) => "vlc-x-callback://x-callback-url/stream?url=" + encodeURIComponent(url);
+
+/** VLC's older scheme. Browsers break "vlc://http://", and VLC assumes http without it. */
+export const vlcPlainUrl = (url) => "vlc://" + url.replace(/^http:\/\//, "");
