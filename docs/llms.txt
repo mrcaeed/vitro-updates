@@ -2,7 +2,7 @@
 
 > Vitro is a free IPTV player for your own Xtream and M3U lists: live channels, movies and series, voice search and steady playback on weak internet, on Android phones, Android TV and Windows.
 
-Vitro (ویترو) is a free IPTV player app for Android 6+, Android TV / Google TV and 64-bit Windows. It contains no channels, films or subscriptions: people add the Xtream or M3U list they already have. There is no iPhone, Samsung or LG version yet.
+Vitro (ویترو) is a free IPTV player app for Android 6+, Android TV / Google TV and 64-bit Windows. It contains no channels, films or subscriptions: people add the Xtream or M3U list they already have. There is no iPhone, Samsung or LG version yet. Current version: 7.32.
 
 ## Features
 - Weak internet, steady playback: Quality moves up and down with your connection speed, and after a drop playback reconnects by itself.
@@ -18,42 +18,72 @@ Vitro (ویترو) is a free IPTV player app for Android 6+, Android TV / Google
 - [نصب پلیر IPTV روی Android TV](https://vitroplayer.com/guide/android-tv/): نصب Vitro روی تلویزیون یا باکس اندرویدی با مرورگر یا فلش، و ورود به اکانت با کد ۶ رقمی.
 - [فرق Xtream و M3U و وارد کردن لیست](https://vitroplayer.com/guide/xtream-m3u/): تفاوت مشخصات Xtream Codes و لینک M3U، و اینکه هر کدام را چطور در Vitro وارد کنید.
 - [چرا IPTV قطع و وصل می‌شود؟](https://vitroplayer.com/guide/buffering/): دلیل‌های رایج بافر شدن IPTV و چند کار ساده برای پخش روان‌تر روی تلویزیون، گوشی و کامپیوتر.
+- [Vitro چیست؟](https://vitroplayer.com/about/): Vitro (ویترو) پلیر رایگان IPTV برای اندروید، Android TV و ویندوز است. اینجا ببینید چه می‌کند، چه نمی‌کند و از کجا باید دانلودش کرد.
+- [پلیر IPTV برای ویندوز](https://vitroplayer.com/guide/windows/): نصب Vitro روی کامپیوتر یا لپ‌تاپ ویندوزی و وارد کردن لیست Xtream یا M3U، قدم به قدم.
+- [بهترین پلیر رایگان IPTV: مقایسهٔ Vitro، TiviMate، Kodi و VLC](https://vitroplayer.com/guide/free-iptv-player/): مقایسهٔ کوتاه و منصفانهٔ چهار پلیر IPTV از نظر قیمت، دستگاه و نوع لیست، و اینکه هر کدام به درد چه کسی می‌خورد.
 - [Vitro | Smart, free IPTV player for Android, Android TV and Windows](https://vitroplayer.com/en/)
 - [How to install an IPTV player on Android TV](https://vitroplayer.com/en/guide/android-tv/): Install Vitro on an Android TV or box with a browser or USB stick, then sign in with a 6-digit code.
 - [Xtream or M3U: the difference, and how to add a list](https://vitroplayer.com/en/guide/xtream-m3u/): What Xtream Codes details and M3U links are, and how to add either one to Vitro.
 - [Why does IPTV keep buffering?](https://vitroplayer.com/en/guide/buffering/): Common reasons IPTV stops and buffers, and simple steps for smoother playback on a TV, phone or computer.
+- [What is Vitro?](https://vitroplayer.com/en/about/): Vitro is a free IPTV player for Android, Android TV and Windows. See what it does, what it doesn’t do, and where to download it safely.
+- [A free IPTV player for Windows](https://vitroplayer.com/en/guide/windows/): How to install Vitro on a Windows PC or laptop and add your Xtream or M3U list, step by step.
+- [Best free IPTV player: Vitro, TiviMate, Kodi and VLC compared](https://vitroplayer.com/en/guide/free-iptv-player/): A short, fair comparison of four IPTV players by price, devices and playlist type, and who each one suits.
 - [Vitro | Android, Android TV ve Windows için akıllı ve ücretsiz IPTV oynatıcı](https://vitroplayer.com/tr/)
 - [Android TV’ye IPTV oynatıcı nasıl kurulur?](https://vitroplayer.com/tr/guide/android-tv/): Vitro’yu tarayıcı ya da USB bellekle Android TV’ye veya kutuya kurun, 6 haneli kodla giriş yapın.
 - [Xtream mi M3U mu: farkı ve liste ekleme](https://vitroplayer.com/tr/guide/xtream-m3u/): Xtream Codes bilgileri ve M3U bağlantısı nedir, ikisi Vitro’ya nasıl eklenir?
 - [IPTV neden donuyor?](https://vitroplayer.com/tr/guide/buffering/): IPTV’nin durmasının ve donmasının yaygın nedenleri, TV, telefon ve bilgisayarda daha akıcı oynatma için basit adımlar.
+- [Vitro nedir?](https://vitroplayer.com/tr/about/): Vitro; Android, Android TV ve Windows için ücretsiz bir IPTV oynatıcıdır. Ne yaptığını, ne yapmadığını ve nereden güvenle indirileceğini görün.
+- [Windows için ücretsiz IPTV oynatıcı](https://vitroplayer.com/tr/guide/windows/): Vitro’yu Windows bilgisayara kurma ve Xtream ya da M3U listesini ekleme, adım adım.
+- [En iyi ücretsiz IPTV oynatıcı: Vitro, TiviMate, Kodi ve VLC karşılaştırması](https://vitroplayer.com/tr/guide/free-iptv-player/): Dört IPTV oynatıcının fiyat, cihaz ve liste türüne göre kısa ve dürüst karşılaştırması ve hangisinin kime uygun olduğu.
 - [Vitro | مشغل IPTV ذكي ومجاني لأندرويد وAndroid TV وويندوز](https://vitroplayer.com/ar/)
 - [طريقة تثبيت مشغل IPTV على Android TV](https://vitroplayer.com/ar/guide/android-tv/): ثبّت Vitro على تلفزيون أو جهاز Android TV بالمتصفح أو ذاكرة USB، ثم سجّل الدخول برمز من 6 أرقام.
 - [الفرق بين Xtream وM3U وطريقة إضافة القائمة](https://vitroplayer.com/ar/guide/xtream-m3u/): ما بيانات Xtream Codes وروابط M3U، وكيف تضيف أيًا منهما إلى Vitro.
 - [لماذا يتقطع IPTV؟](https://vitroplayer.com/ar/guide/buffering/): الأسباب الشائعة لتوقف IPTV وتقطعه، وخطوات بسيطة لتشغيل أكثر سلاسة على التلفزيون والهاتف والكمبيوتر.
+- [ما هو Vitro؟](https://vitroplayer.com/ar/about/): Vitro مشغل IPTV مجاني لأندرويد وAndroid TV وويندوز. تعرّف على ما يفعله وما لا يفعله، ومن أين تنزّله بأمان.
+- [مشغل IPTV مجاني لويندوز](https://vitroplayer.com/ar/guide/windows/): طريقة تثبيت Vitro على كمبيوتر ويندوز وإضافة قائمة Xtream أو M3U خطوة بخطوة.
+- [أفضل مشغل IPTV مجاني: مقارنة بين Vitro وTiviMate وKodi وVLC](https://vitroplayer.com/ar/guide/free-iptv-player/): مقارنة قصيرة ومنصفة بين أربعة مشغلات IPTV من حيث السعر والأجهزة ونوع القائمة، ولمن يناسب كل منها.
 - [Vitro | Умный бесплатный IPTV-плеер для Android, Android TV и Windows](https://vitroplayer.com/ru/)
 - [Как установить IPTV-плеер на Android TV](https://vitroplayer.com/ru/guide/android-tv/): Установите Vitro на телевизор или приставку Android TV через браузер или флешку и войдите по коду из 6 цифр.
 - [Xtream или M3U: в чём разница и как добавить список](https://vitroplayer.com/ru/guide/xtream-m3u/): Что такое данные Xtream Codes и ссылки M3U и как добавить их в Vitro.
 - [Почему IPTV тормозит?](https://vitroplayer.com/ru/guide/buffering/): Частые причины остановок IPTV и простые шаги к плавному просмотру на телевизоре, телефоне и компьютере.
+- [Что такое Vitro?](https://vitroplayer.com/ru/about/): Vitro — бесплатный IPTV-плеер для Android, Android TV и Windows. Что он умеет, чего не делает и где его безопасно скачать.
+- [Бесплатный IPTV-плеер для Windows](https://vitroplayer.com/ru/guide/windows/): Как установить Vitro на компьютер или ноутбук с Windows и добавить список Xtream или M3U, шаг за шагом.
+- [Лучший бесплатный IPTV-плеер: сравнение Vitro, TiviMate, Kodi и VLC](https://vitroplayer.com/ru/guide/free-iptv-player/): Короткое и честное сравнение четырёх IPTV-плееров по цене, устройствам и типу списка: кому какой подойдёт.
 - [Vitro | Reproductor IPTV inteligente y gratis para Android, Android TV y Windows](https://vitroplayer.com/es/)
 - [Cómo instalar un reproductor IPTV en Android TV](https://vitroplayer.com/es/guide/android-tv/): Instala Vitro en un televisor o caja Android TV con el navegador o una memoria USB y entra con un código de 6 dígitos.
 - [Xtream o M3U: diferencias y cómo añadir una lista](https://vitroplayer.com/es/guide/xtream-m3u/): Qué son los datos Xtream Codes y los enlaces M3U, y cómo añadirlos a Vitro.
 - [¿Por qué se corta el IPTV?](https://vitroplayer.com/es/guide/buffering/): Causas habituales de que el IPTV se pare y pasos sencillos para verlo con fluidez en la tele, el móvil o el ordenador.
+- [¿Qué es Vitro?](https://vitroplayer.com/es/about/): Vitro es un reproductor IPTV gratis para Android, Android TV y Windows. Mira qué hace, qué no hace y dónde descargarlo con seguridad.
+- [Reproductor IPTV gratis para Windows](https://vitroplayer.com/es/guide/windows/): Cómo instalar Vitro en un PC o portátil con Windows y añadir tu lista Xtream o M3U, paso a paso.
+- [El mejor reproductor IPTV gratis: comparativa de Vitro, TiviMate, Kodi y VLC](https://vitroplayer.com/es/guide/free-iptv-player/): Una comparación breve y honesta de cuatro reproductores IPTV por precio, dispositivos y tipo de lista, y a quién le conviene cada uno.
 - [Vitro | Lecteur IPTV intelligent et gratuit pour Android, Android TV et Windows](https://vitroplayer.com/fr/)
 - [Installer un lecteur IPTV sur Android TV](https://vitroplayer.com/fr/guide/android-tv/): Installez Vitro sur un téléviseur ou un boîtier Android TV avec le navigateur ou une clé USB, puis connectez-vous avec un code à 6 chiffres.
 - [Xtream ou M3U : la différence et l’ajout d’une liste](https://vitroplayer.com/fr/guide/xtream-m3u/): Ce que sont les identifiants Xtream Codes et les liens M3U, et comment les ajouter à Vitro.
 - [Pourquoi l’IPTV se coupe-t-elle ?](https://vitroplayer.com/fr/guide/buffering/): Les causes courantes des coupures IPTV et des gestes simples pour une lecture plus fluide sur télé, téléphone ou ordinateur.
+- [Qu’est-ce que Vitro ?](https://vitroplayer.com/fr/about/): Vitro est un lecteur IPTV gratuit pour Android, Android TV et Windows. Ce qu’il fait, ce qu’il ne fait pas et où le télécharger en sécurité.
+- [Lecteur IPTV gratuit pour Windows](https://vitroplayer.com/fr/guide/windows/): Installer Vitro sur un PC Windows et ajouter votre liste Xtream ou M3U, étape par étape.
+- [Meilleur lecteur IPTV gratuit : Vitro, TiviMate, Kodi et VLC comparés](https://vitroplayer.com/fr/guide/free-iptv-player/): Une comparaison courte et honnête de quatre lecteurs IPTV selon le prix, les appareils et le type de liste, et à qui chacun convient.
 - [Vitro | Smarter, kostenloser IPTV-Player für Android, Android TV und Windows](https://vitroplayer.com/de/)
 - [IPTV-Player auf Android TV installieren](https://vitroplayer.com/de/guide/android-tv/): Installiere Vitro mit Browser oder USB-Stick auf Android TV und melde dich mit einem 6-stelligen Code an.
 - [Xtream oder M3U: Unterschied und Liste hinzufügen](https://vitroplayer.com/de/guide/xtream-m3u/): Was Xtream-Codes-Daten und M3U-Links sind und wie du beides in Vitro hinzufügst.
 - [Warum ruckelt IPTV?](https://vitroplayer.com/de/guide/buffering/): Häufige Gründe für Aussetzer bei IPTV und einfache Schritte für flüssige Wiedergabe auf TV, Handy und Computer.
+- [Was ist Vitro?](https://vitroplayer.com/de/about/): Vitro ist ein kostenloser IPTV-Player für Android, Android TV und Windows. Was er kann, was er nicht ist und wo du ihn sicher herunterlädst.
+- [Kostenloser IPTV-Player für Windows](https://vitroplayer.com/de/guide/windows/): So installierst du Vitro auf einem Windows-PC und fügst deine Xtream- oder M3U-Liste hinzu, Schritt für Schritt.
+- [Bester kostenloser IPTV-Player: Vitro, TiviMate, Kodi und VLC im Vergleich](https://vitroplayer.com/de/guide/free-iptv-player/): Ein kurzer, fairer Vergleich von vier IPTV-Playern nach Preis, Geräten und Listentyp, und für wen welcher passt.
 - [Vitro | Lettore IPTV intelligente e gratuito per Android, Android TV e Windows](https://vitroplayer.com/it/)
 - [Come installare un lettore IPTV su Android TV](https://vitroplayer.com/it/guide/android-tv/): Installa Vitro su un televisore o box Android TV con il browser o una chiavetta USB e accedi con un codice di 6 cifre.
 - [Xtream o M3U: differenze e come aggiungere una lista](https://vitroplayer.com/it/guide/xtream-m3u/): Cosa sono i dati Xtream Codes e i link M3U e come aggiungerli a Vitro.
 - [Perché l’IPTV si blocca?](https://vitroplayer.com/it/guide/buffering/): Le cause comuni dei blocchi IPTV e passi semplici per una visione più fluida su TV, telefono e computer.
+- [Che cos’è Vitro?](https://vitroplayer.com/it/about/): Vitro è un lettore IPTV gratuito per Android, Android TV e Windows. Scopri cosa fa, cosa non fa e dove scaricarlo in sicurezza.
+- [Lettore IPTV gratuito per Windows](https://vitroplayer.com/it/guide/windows/): Come installare Vitro su un PC Windows e aggiungere la tua lista Xtream o M3U, passo dopo passo.
+- [Il miglior lettore IPTV gratuito: Vitro, TiviMate, Kodi e VLC a confronto](https://vitroplayer.com/it/guide/free-iptv-player/): Un confronto breve e onesto tra quattro lettori IPTV per prezzo, dispositivi e tipo di lista, e a chi conviene ciascuno.
 - [Vitro | Player IPTV inteligente e grátis para Android, Android TV e Windows](https://vitroplayer.com/pt/)
 - [Como instalar um player IPTV na Android TV](https://vitroplayer.com/pt/guide/android-tv/): Instale o Vitro em uma TV ou aparelho Android TV pelo navegador ou pen drive e entre com um código de 6 números.
 - [Xtream ou M3U: a diferença e como adicionar uma lista](https://vitroplayer.com/pt/guide/xtream-m3u/): O que são os dados Xtream Codes e os links M3U e como adicionar cada um no Vitro.
 - [Por que o IPTV trava?](https://vitroplayer.com/pt/guide/buffering/): Motivos comuns para o IPTV parar e passos simples para assistir sem travar na TV, no celular ou no computador.
+- [O que é o Vitro?](https://vitroplayer.com/pt/about/): O Vitro é um player IPTV grátis para Android, Android TV e Windows. Veja o que ele faz, o que não faz e onde baixar com segurança.
+- [Player IPTV grátis para Windows](https://vitroplayer.com/pt/guide/windows/): Como instalar o Vitro em um PC ou notebook com Windows e adicionar sua lista Xtream ou M3U, passo a passo.
+- [Melhor player IPTV grátis: comparação entre Vitro, TiviMate, Kodi e VLC](https://vitroplayer.com/pt/guide/free-iptv-player/): Uma comparação curta e honesta de quatro players IPTV por preço, aparelhos e tipo de lista, e para quem cada um serve.
 
 ## Downloads
 - Android and Android TV (APK): https://github.com/mrcaeed/vitro-updates/releases/latest/download/Vitro.apk
