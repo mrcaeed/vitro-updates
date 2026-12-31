@@ -124,6 +124,7 @@ for path, name, weight, kw in LEAGUES:
         time.sleep(0.3)
 
 out.sort(key=lambda m: ({"in": 0, "pre": 1}.get(m["state"], 2), -m["weight"], m["start"]))
-with open("scores.json", "w", encoding="utf-8") as f:
-    json.dump({"updatedAt": int(time.time() * 1000), "matches": out[:80], "sources": src}, f, ensure_ascii=False, separators=(",", ":"))
+data = json.dumps({"updatedAt": int(time.time() * 1000), "matches": out[:80], "sources": src}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")  # fails here, before the file is emptied
+with open("scores.json", "wb") as f:
+    f.write(data)
 print(len(out), "matches")
