@@ -16,5 +16,6 @@ with open("notices.json", encoding="utf-8") as f:
 now = time.time() * 1000
 new = page + [n for n in old if not n["id"].startswith("p-") and (not n.get("until") or n["until"] > now)]
 if new != old:
-    with open("notices.json", "w", encoding="utf-8") as f:
-        json.dump({"notices": new}, f, ensure_ascii=False, indent=1); f.write("\n")
+    data = (json.dumps({"notices": new}, ensure_ascii=False, indent=1) + "\n").encode("utf-8")  # fails here, before the file is emptied
+    with open("notices.json", "wb") as f:
+        f.write(data)

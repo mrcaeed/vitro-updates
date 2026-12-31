@@ -23,11 +23,11 @@ const SOURCES = [
 /** Where a visitor came from: a tag in the link (?from= or ?utm_source=) wins over the page they came from. */
 function source(ref, tag) {
   let host = '', full = '';
-  try { const u = new URL(ref); host = u.hostname.toLowerCase().replace(/^www\./, ''); full = (u.protocol === 'https:' || u.protocol === 'http:' ? '' : u.protocol + '//') + host + (u.pathname === '/' ? '' : u.pathname); } catch {}
+  try { const u = new URL(ref); host = u.hostname.toLowerCase().replace(/^www\./, ''); if (/^(https?|android-app):$/.test(u.protocol)) full = (u.protocol === 'android-app:' ? 'android-app://' : '') + host + (u.pathname === '/' ? '' : u.pathname); else host = ''; } catch {}
   if (host === 'vitroplayer.com' || host.endsWith('.vitroplayer.com')) host = full = '';
   tag = cut(tag, 40).toLowerCase().replace(/[^\p{L}\p{N}._-]/gu, '');
   const named = h => SOURCES.find(s => s[1].test(h) || s[0] === h)?.[0];
-  return { src: tag ? named(tag) || tag : host ? named(host) || host : 'direct', ref: cut(full, 160) };
+  return { src: tag ? named(tag) || tag : host ? named(host) || cut(host, 80) : 'direct', ref: cut(full, 160) };
 }
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|whatsapp\/|curl|wget|python|axios|node-fetch|okhttp|ktor|GPTBot|ChatGPT-User|ClaudeBot|Perplexity-User|uptime|monitor/i;
 function agent(ua) {
@@ -48,11 +48,21 @@ async function visitor(env, req, day, ua) {
 
 const open = () => ({ 'access-control-allow-origin': SITE, 'cache-control': 'no-store' });
 const done = (status = 204) => new Response(null, { status, headers: open() });
-async function body(req) { const t = await req.text(); if (t.length > 2000) return null; try { const j = JSON.parse(t); return j && typeof j === 'object' ? j : null; } catch { return null; } }
+async function body(req) { if (Number(req.headers.get('content-length')) > 4000) return null; const t = await req.text(); if (t.length > 2000) return null; try { const j = JSON.parse(t); return j && typeof j === 'object' ? j : null; } catch { return null; } }
+
+/** A flood from one address is dropped before it costs a database write (the free plan has a daily limit). Counted per running copy of the Worker,
+ *  so it is a brake, not a wall. Generous, because whole mobile networks can share one address. */
+const ipOf = req => { const ip = req.headers.get('cf-connecting-ip') || ''; return ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip; };
+let seen = new Map(), seenAt = 0;
+function flood(req, max = 300) {
+  const t = Date.now(); if (t - seenAt > 10 * 6e4 || seen.size > 20000) { seen = new Map(); seenAt = t; }
+  const ip = ipOf(req), n = (seen.get(ip) || 0) + 1; seen.set(ip, n); return n > max;
+}
 
 /** A page view ({p, r, f, l}) or a press on a download button ({d}) on the site. */
 async function web(req, env) {
   if (req.headers.get('origin') !== SITE) return done(403);
+  if (flood(req)) return done(429);
   const j = await body(req), ua = cut(req.headers.get('user-agent'), 400);
   if (!j) return done(400);
   if (!ua || BOT.test(ua)) return done();
@@ -65,15 +75,16 @@ async function web(req, env) {
   const path = cut(j.p, 80); if (!/^\/[\w./-]*$/.test(path)) return done(400);
   const s = source(cut(j.r, 500), j.f), a = agent(ua), cf = req.cf || {};
   const r = await env.DB.prepare('INSERT INTO visits (day, vid, first, last, views, src, ref, page, dev, os, br, country, city, lang) VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (day, vid) DO UPDATE SET views = views + 1, last = excluded.last WHERE views < 300')
-    .bind(day, vid, t, t, s.src, s.ref, path, a.dev, a.os, a.br, cut(cf.country, 2), cut(cf.city, 60), cut(j.l, 5)).run();
+    .bind(day, vid, t, t, s.src, s.ref, path, a.dev, a.os, a.br, cut(cf.country, 2), cut(cf.city, 60), /^[a-z]{2,3}(-[A-Za-z]{2})?$/.test(j.l) ? cut(j.l, 5) : '').run();
   if (r.meta.changes) await env.DB.prepare('INSERT INTO pages (day, path, n) VALUES (?, ?, 1) ON CONFLICT (day, path) DO UPDATE SET n = n + 1').bind(day, path).run();
   return done();
 }
 
 /** The app says "I'm open" every ten minutes: {id, p, v, on, m, fresh}. Nothing about the account or what is watched. */
 async function app(req, env) {
+  if (flood(req)) return done(429);
   const j = await body(req);
-  if (!j || !/^[a-f0-9]{32}$/.test(j.id) || !['tv', 'phone', 'desktop'].includes(j.p) || !/^\d{1,3}(\.\d{1,5}){1,2}$/.test(j.v)) return done(400);
+  if (!j || typeof j.id !== 'string' || typeof j.v !== 'string' || !/^[a-f0-9]{32}$/.test(j.id) || !['tv', 'phone', 'desktop'].includes(j.p) || !/^\d{1,3}(\.\d{1,5}){1,2}$/.test(j.v)) return done(400);
   const t = Date.now(), day = dayOf(t), m = Math.min(15, Math.max(0, Math.round(Number(j.m) || 0))), on = j.on === true ? 1 : 0;
   await env.DB.batch([
     env.DB.prepare('INSERT INTO app (day, id, plat, ver, country, first, last, mins, playing) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (day, id) DO UPDATE SET ver = excluded.ver, country = excluded.country, last = excluded.last, mins = min(1440, mins + excluded.mins), playing = excluded.playing')
@@ -125,16 +136,23 @@ async function numbers(env, range) {
     p('SELECT day, asset AS k, n FROM gh'), p("SELECT k, v FROM kv WHERE k IN ('gh_at', 'since')"),
   ]);
   const o = { from, to, today: dayOf(t), yest: y, at: t }; names.forEach((n, i) => o[n] = r[i].results);
-  if (env.SYNC) try { o.sync = await env.SYNC.prepare('SELECT count(*) AS total, sum(updated > ?) AS d1, sum(updated > ?) AS d7 FROM sync').bind(t - DAY, t - 7 * DAY).first(); } catch {}
-  return o;
+  let cost = read(r);
+  if (env.SYNC) try { const q = await env.SYNC.prepare('SELECT count(*) AS total, sum(updated > ?) AS d1, sum(updated > ?) AS d7 FROM sync').bind(t - DAY, t - 7 * DAY).all(); o.sync = q.results[0]; cost += read([q]); } catch {}
+  return [o, cost];
+}
+const read = r => r.reduce((n, x) => n + (x.meta?.rows_read || 0), 0);
+/** Keeps an answer for a while: the more rows it took to make, the longer. An open page then never uses up the free plan's 5 million rows a day. */
+async function kept(env, key, budget, make) {
+  const t = Date.now(); try { const c = JSON.parse(await kv(env, key)); if (c.until > t) return c.v; } catch {}
+  const [v, cost] = await make(); await put(env, key, JSON.stringify({ until: t + Math.max(50e3, cost / budget * DAY), v })); return v;
 }
 async function live(env) {
   const t = Date.now();
-  const [a, b] = await env.DB.batch([
+  const all = await env.DB.batch([
     env.DB.prepare('SELECT count(*) AS n FROM visits WHERE day >= ? AND last > ?').bind(dayOf(t - 5 * 6e4), t - 5 * 6e4),
     env.DB.prepare('SELECT plat AS k, count(DISTINCT id) AS n, count(DISTINCT CASE WHEN playing THEN id END) AS w FROM app WHERE day >= ? AND last > ? GROUP BY 1').bind(dayOf(t - 12 * 6e4), t - 12 * 6e4),
   ]);
-  return { site: a.results[0].n, app: b.results };
+  return [{ site: all[0].results[0].n, app: all[1].results }, read(all)];
 }
 
 /* ---------- Saeed's private door: a password chosen by Saeed, opened once with a one-time link ---------- */
@@ -151,7 +169,7 @@ async function enter(env) {
   h.append('set-cookie', 'vitro_me=1; Domain=vitroplayer.com; Path=/; Max-Age=31536000; Secure; SameSite=Lax'); // the owner's own visits aren't counted
   return new Response(null, { status: 303, headers: h });
 }
-const SAFE = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'same-origin', 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff',
+const SAFE = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'same-origin', 'x-frame-options': 'DENY', 'strict-transport-security': 'max-age=31536000', 'x-content-type-options': 'nosniff',
   'content-security-policy': `default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src ${SITE}; img-src data: ${SITE}; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'` };
 const door = (title, note, act, status = 200) => new Response(`<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="darkreader-lock"><title>آمار ویترو</title><style>@font-face{font-family:V;src:url(${SITE}/assets/vazirmatn-medium.woff2)}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070b1f;color:#eef4ff;font:16px/1.8 V,system-ui}form{width:min(380px,90vw);padding:28px;border-radius:22px;background:#0f1638;border:1px solid #26305f}h1{font-size:22px;margin:0 0 6px}p{margin:0 0 18px;color:#aebbd8}input,button{width:100%;font:inherit;border-radius:12px;padding:10px 14px}input{direction:ltr;background:#070b1f;color:#fff;border:1px solid #3b4780;margin-bottom:12px}button{border:0;background:#4fe3ff;color:#04101f;font-weight:700;cursor:pointer}</style><form method="post" action="${act}"><h1>${title}</h1><p>${note}</p><input name="user" value="vitro" autocomplete="username" hidden><input type="password" name="pw" aria-label="رمز" minlength="${act === '/login' ? 1 : 10}" maxlength="200" required autofocus autocomplete="${act === '/login' ? 'current' : 'new'}-password"><button>ورود</button></form></html>`, { status, headers: SAFE });
 const say = (text, status) => new Response(text, { status, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
@@ -160,12 +178,14 @@ const ownForm = (req, u) => req.headers.get('origin') === u.origin;
 
 async function login(req, env, u) {
   if (!ownForm(req, u)) return say('403', 403);
-  const [n, at] = (await kv(env, 'fails') || '0|0').split('|').map(Number), recent = Date.now() - at < 15 * 6e4;
-  if (recent && n >= 8) return door('کمی صبر کن', 'رمز چند بار اشتباه وارد شد. ۱۵ دقیقه دیگر دوباره امتحان کن.', '/login', 429);
+  // Every try is counted before the password is looked at, per address: guesses sent together can't slip through, and a stranger can't lock Saeed out.
+  const me = 'fail:' + Math.floor(Date.now() / (15 * 6e4)) + ':' + (await sha(ipOf(req))).slice(0, 20);
+  const { v: n } = await env.DB.prepare("INSERT INTO kv (k, v) VALUES (?, '1') ON CONFLICT (k) DO UPDATE SET v = CAST(v AS INTEGER) + 1 RETURNING v").bind(me).first();
+  if (Number(n) > 8) return door('کمی صبر کن', 'رمز چند بار اشتباه وارد شد. ۱۵ دقیقه دیگر دوباره امتحان کن.', '/login', 429);
   const saved = await kv(env, 'pw'); if (!saved) return say('Not set up yet', 403);
   const [s, h] = saved.split(':');
-  if (!same(await slow(await formPw(req), s), h)) { await put(env, 'fails', (recent ? n + 1 : 1) + '|' + Date.now()); return door('رمز درست نبود', 'دوباره امتحان کن.', '/login', 401); }
-  await env.DB.prepare("DELETE FROM kv WHERE k = 'fails'").run();
+  if (!same(await slow(await formPw(req), s), h)) return door('رمز درست نبود', 'دوباره امتحان کن.', '/login', 401);
+  await env.DB.prepare('DELETE FROM kv WHERE k = ?').bind(me).run();
   return enter(env);
 }
 /** /setup/<code>: works once. The code is made by the Worker itself and read from the database (kv, key "setup"). */
@@ -184,7 +204,7 @@ async function setup(req, env, u) {
 const news = async env => JSON.parse(await kv(env, 'notices') || '[]');
 /** What the Action reads (public, like notices.json itself): only messages that are still running. */
 const feed = async env => Response.json({ notices: (await news(env)).filter(n => n.until > Date.now()).map(({ id, title, body, url, until }) => ({ id, title, body, ...(url && { url }), until })) }, { headers: { 'cache-control': 'no-store' } });
-const line = (s, n) => cut(s, n + 1).replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim();
+const line = (s, n) => cut(s, n + 1).toWellFormed().replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim();
 /** {title, body, url} sends a message to everyone; {stop: id} ends one early. */
 async function announce(req, env, u) {
   if (!ownForm(req, u)) return say('403', 403);
@@ -206,6 +226,7 @@ async function announce(req, env, u) {
 export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url), P = u.pathname, post = req.method === 'POST';
+    if (u.protocol === 'http:') return new Response(null, { status: 301, headers: { location: 'https://' + u.host + (post ? '/' : P) } });
     try {
       if (post && P === '/v') return await web(req, env);
       if (post && P === '/a') return await app(req, env);
@@ -218,10 +239,11 @@ export default {
       if (post && P === '/logout' && ownForm(req, u)) { await env.DB.prepare('DELETE FROM sessions WHERE h = ?').bind(await sha(token(req))).run(); return new Response(null, { status: 303, headers: { location: '/' } }); }
       const json = x => Response.json(x, { headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
       if (P === '/api/notices') { const bad = post ? await announce(req, env, u) : null; return bad || json({ at: Date.now(), notices: await news(env) }); }
-      if (P === '/api/live') return json(await live(env));
+      if (P === '/api/live') return json(await kept(env, 'keep:live', 1e6, () => live(env)));
       if (P === '/api/stats') {
         if (Date.now() - Number(await kv(env, 'gh_at') || 0) > 10 * 6e4) ctx.waitUntil(downloads(env).catch(e => console.log(String(e))));
-        return json(await numbers(env, u.searchParams.get('range') || '30'));
+        const g = u.searchParams.get('range'), range = g === 'today' || g === 'yesterday' ? g : String(Math.min(365, Math.max(1, parseInt(g) || 30)));
+        return json(await kept(env, 'keep:' + range, 2.5e6, () => numbers(env, range)));
       }
       if (P === '/') { const r = await fetch(PAGE, { cf: { cacheTtl: 120 } }); return r.ok ? new Response(r.body, { headers: SAFE }) : say('صفحهٔ آمار الان باز نشد. چند دقیقه دیگر دوباره امتحان کن.', 502); }
       return say('404', 404);
@@ -231,6 +253,7 @@ export default {
     const t = Date.now();
     await env.DB.batch([
       env.DB.prepare("DELETE FROM kv WHERE k LIKE 'salt:%' AND k < ?").bind('salt:' + dayOf(t - DAY)),
+      env.DB.prepare("DELETE FROM kv WHERE k = 'fails' OR (k LIKE 'fail:%' AND k < ?)").bind('fail:' + (Math.floor(t / (15 * 6e4)) - 1)),
       env.DB.prepare('DELETE FROM sessions WHERE until < ?').bind(t),
       env.DB.prepare("INSERT OR IGNORE INTO kv (k, v) VALUES ('since', ?)").bind(dayOf(t)),
       env.DB.prepare("INSERT INTO kv (k, v) SELECT 'setup', ? WHERE NOT EXISTS (SELECT 1 FROM kv WHERE k IN ('setup', 'pw'))").bind(rnd()),

@@ -45,6 +45,15 @@ for (const b of [{ title: ' ' }, { title: 'x'.repeat(81) }, { title: 'x', body: 
 const sent = await (await tell({ title: 'سلام', body: 'خط ۱\nخط ۲', url: 'https://vitroplayer.com/' })).json(); assert.equal(sent.notices.length, 1); assert.equal((await tell({ title: 'سلام', body: 'خط ۱\nخط ۲', url: 'https://vitroplayer.com/' })).status, 409);
 const f1 = await feed(); assert.deepEqual(Object.keys(f1[0]), ['id', 'title', 'body', 'url', 'until']); assert.equal(f1[0].body, 'خط ۱\nخط ۲');
 await tell({ stop: f1[0].id }); assert.deepEqual(await feed(), []); assert.equal((await (await go('/api/notices', H)).json()).notices.length, 1);
-for (let i = 0; i < 8; i++) await form('/login', 'wrong'); assert.equal((await form('/login', 'long-enough-pw')).status, 429);
-assert.equal((await (await go('/api/stats?range=yesterday', H)).json()).src.length, 0); assert.equal((await (await go('/api/stats?range=today', H)).json()).src.length, 4);
+assert.equal((await tell({ title: 'half \ud83d' })).status, 200); assert.ok(!(await feed())[0].title.includes('\ud83d')); // half an emoji can't break notices.json
+// guesses: 8 per address, also when sent together; another address still gets in
+const from = (pw, ip) => go('/login', { method: 'POST', body: 'pw=' + pw, headers: { origin: B, 'content-type': 'application/x-www-form-urlencoded', 'cf-connecting-ip': ip } });
+const burst = (await Promise.all(Array.from({ length: 60 }, () => from('wrong', '7.7.7.7')))).map(r => r.status); assert.equal(burst.filter(x => x === 401).length, 8); assert.equal(burst.filter(x => x === 429).length, 52);
+assert.equal((await from('long-enough-pw', '7.7.7.7')).status, 429); assert.equal((await from('long-enough-pw', '8.8.8.8')).status, 303);
+const plain = await mf.dispatchFetch('http://stats.vitroplayer.com/login', { method: 'POST', redirect: 'manual', body: 'pw=x' }); assert.equal(plain.status, 301); assert.equal(plain.headers.get('location'), B + '/');
+// a flood from one address stops costing writes; junk types are refused; an open page reads the kept answer
+const many = []; for (let i = 0; i < 320; i++) many.push((await hit({ p: '/' }, WIN + i, '6.6.6.6')).status); assert.equal(many.filter(x => x === 204).length, 300); assert.equal((await hit({ p: '/' }, WIN, '6.6.6.7')).status, 204);
+assert.equal((await ap({ id: [id], p: 'tv', v: '7.31' })).status, 400); assert.equal((await ap({ id, p: 'tv', v: [7.31] })).status, 400);
+assert.equal((await (await go('/api/live', H)).json()).site, 4);
+assert.equal((await (await go('/api/stats?range=yesterday', H)).json()).src.length, 0); assert.equal((await (await go('/api/stats?range=today', H)).json()).src.length, 5);
 console.log('all good'); await mf.dispose();
